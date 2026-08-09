@@ -6,7 +6,7 @@
           { "name": "Séance découverte", "price": 20 },
           { "name": "Pack 2 séances découverte", "price": 35 },
           { "name": "1 Séance pour 1 baigneur", "price": 25 },
-          { "name": "Leçon privée", "price": 35 }
+          { "name": "Leçon privée", "price": 40 }
         ],
         "formula": [
           {
@@ -29,8 +29,8 @@
           },
           {
             "name": "Pack 12 mois | 50 séances",
-            "price": 12,
-            "totalPrice": 600,
+            "price": 13,
+            "totalPrice": 650,
             "validity": "Valable 12 mois à partir de la 1ère séance",
             "installments": "Paiement en 6 fois sans frais",
             "badge": "Meilleure valeur"
@@ -88,8 +88,8 @@
           },
           {
             "name": "Pack 12 mois | 50 séances",
-            "price": 12,
-            "totalPrice": 600,
+            "price": 13,
+            "totalPrice": 650,
             "validity": "Valable 12 mois à partir de la 1ère séance",
             "installments": "Paiement en 6 fois sans frais",
             "badge": "Meilleure valeur"
