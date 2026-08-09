@@ -5,7 +5,7 @@ interface Message {
   content: string;
 }
 
-const WHATSAPP_NUMBER = import.meta.env.PUBLIC_WHATSAPP_NUMBER ?? '+33695358644';
+const WHATSAPP_NUMBER = import.meta.env.PUBLIC_WHATSAPP_NUMBER ?? '+33677007584';
 const SESSION_KEY = 'mb-chat-messages';
 const SESSION_COUNTER_KEY = 'mb-chat-count';
 const MAX_QUESTIONS = 5;
