@@ -2,13 +2,14 @@ import type { UseFormRegister } from 'react-hook-form';
 
 const HoneyPot = ({ register }: { register: UseFormRegister<any> }) => {
   return (
-    <div style={{ display: 'none' }}>
-      <label htmlFor="honeypot">Leave this field empty:</label>
+    <div className="visually-hidden" aria-hidden="true">
+      <label htmlFor="honeypot">Ne pas remplir ce champ</label>
       <input
         type="text"
         id="honeypot"
-        autoComplete="off"
         tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
         {...register('honeypot')}
       />
     </div>

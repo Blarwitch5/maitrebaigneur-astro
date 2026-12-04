@@ -6,64 +6,13 @@ import { useState } from 'react';
 import SubmitBtn from './SubmitBtn.tsx';
 import HoneyPot from '@components/forms/HoneyPot/HoneyPot.tsx';
 import SubmissionStatusModal from '@components/forms/SubmissionStatusModal/SubmissionStatusModal.tsx';
-import { FORMCARRY_ENDPOINTS, submitForm, validateEndpoints } from '../../utils/formcarry.js';
+import { contactSchema } from './schema.ts';
+import { FORMCARRY_ENDPOINTS, hasFormEndpoint, submitIfHuman } from '../../utils/formcarry.ts';
 
-const FormSchema = z.object({
-  name: z
-    .string()
-    .min(2, { message: 'Le nom doit contenir minimum 2 lettres.' })
-    .max(30, {
-      message: 'Le nom ne doit pas excéder 30 lettres.',
-    })
-    .regex(
-      /^[a-zA-ZÀ-ÿ\- ]+$/,
-      'Le nom ne doit contenir que des lettres, des tirets (-) et/ou des espaces'
-    ),
-  firstName: z
-    .string()
-    .min(2, { message: 'Le prénom doit contenir minimum 2 lettres.' })
-    .max(30, {
-      message: 'Le prénom ne doit pas excéder 30 lettres.',
-    })
-    .regex(/^[a-zA-ZÀ-ÿ\- ]+$/, 'Le prénom ne doit contenir que des lettres, des tirets (-) et/ou des espaces'),
-  email: z.string().email({
-    message: 'Email invalide. Veuillez entrer une adresse mail valide',
-  }),
-  tel: z
-    .string()
-    .min(7, {
-      message: 'Le numéro de téléphone doit contenir 10 chiffres ou plus',
-    })
-    .max(15, {
-      message: 'Le numéro de téléphone ne doit pas excéder 15 caractères.',
-    })
-    .regex(
-      /^\+?[0-9]+$/,
-      "Le numéro de téléphone ne doit contenir que des chiffres et/ou le signe + pour l'indicatif du pays"
-    ),
-  message: z.string().min(5, {
-    message: 'Le message doit contenir un minimum de 5 caractères.',
-  }),
-
-  rgpd: z.boolean().refine((value) => value === true, {
-    message: "Vous devez accepter les conditions d'utilisation.",
-  }),
-  honeypot: z.string().refine((value) => value === '', {
-    message: 'Honey pot doit être vide.',
-  }),
-});
-
-type FormInput = z.infer<typeof FormSchema>;
+type ContactInput = z.input<typeof contactSchema>;
+type ContactOutput = z.output<typeof contactSchema>;
 
 const ContactForm = () => {
-  if (!validateEndpoints()) {
-    return (
-      <div className="error-message">
-        <p>Configuration des endpoints FormCarry manquante. Veuillez contacter l'administrateur.</p>
-      </div>
-    );
-  }
-
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isSubmissionSuccessful, setIsSubmissionSuccessful] = useState(false);
 
@@ -72,8 +21,8 @@ const ContactForm = () => {
     handleSubmit,
     formState: { errors, isSubmitting },
     reset,
-  } = useForm<FormInput>({
-    resolver: zodResolver(FormSchema),
+  } = useForm<ContactInput, unknown, ContactOutput>({
+    resolver: zodResolver(contactSchema),
     defaultValues: {
       name: '',
       firstName: '',
@@ -85,48 +34,30 @@ const ContactForm = () => {
     },
   });
 
-  const onSubmit = async (data: FormInput) => {
-    try {
-      if (!FORMCARRY_ENDPOINTS.CONTACT) {
-        console.error('Endpoint CONTACT manquant');
-        setIsSubmissionSuccessful(false);
-        setIsModalOpen(true);
-        return;
-      }
-
-      const result = await submitForm(FORMCARRY_ENDPOINTS.CONTACT, data);
-
-      if (result.success) {
-        setIsSubmissionSuccessful(true);
-        reset();
-      } else {
-        console.error('Erreur de soumission:', result.error);
-        setIsSubmissionSuccessful(false);
-      }
-      setIsModalOpen(true);
-    } catch (error) {
-      console.error('Erreur lors de la soumission:', error);
-      setIsSubmissionSuccessful(false);
-      setIsModalOpen(true);
-    }
+  const onSubmit = async (data: ContactOutput) => {
+    const status = await submitIfHuman(FORMCARRY_ENDPOINTS.CONTACT, data);
+    setIsSubmissionSuccessful(status !== 'failed');
+    if (status !== 'failed') reset();
+    setIsModalOpen(true);
   };
 
   const closeModal = () => {
     setIsModalOpen(false);
   };
 
-  const handleFormSubmit = (data: FormInput) => {
-    if (data.honeypot !== '') {
-      return;
-    }
-    onSubmit(data);
-  };
+  if (!hasFormEndpoint('CONTACT')) {
+    return (
+      <div className="error-message">
+        <p>Configuration des endpoints FormCarry manquante. Veuillez contacter l'administrateur.</p>
+      </div>
+    );
+  }
 
   return (
     <>
       <form
         method="POST"
-        onSubmit={handleSubmit(handleFormSubmit)}
+        onSubmit={handleSubmit(onSubmit)}
         aria-labelledby="questions-legend"
         autoComplete="on"
       >
@@ -180,13 +111,14 @@ const ContactForm = () => {
             <input
               id="tel"
               type="tel"
+              inputMode="tel"
               aria-required="true"
               aria-invalid={!!errors.tel}
               aria-describedby={`tel-hint${errors.tel ? ' tel-error' : ''}`}
               {...register('tel')}
               autoComplete="tel"
             />
-            <small id="tel-hint">Exemple: +33612121212, 0033612121212 ou 0612121212</small>
+            <small id="tel-hint">Exemple : 06 12 12 12 12 ou +33 6 12 12 12 12</small>
             {errors?.tel?.message && (
               <p id="tel-error" className="error-message" role="alert">
                 {errors.tel.message}
@@ -201,6 +133,7 @@ const ContactForm = () => {
             <input
               id="email"
               type="email"
+              spellCheck={false}
               aria-required="true"
               aria-invalid={!!errors.email}
               aria-describedby={errors.email ? 'email-error' : undefined}

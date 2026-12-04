@@ -1,4 +1,3 @@
-// Configuration des endpoints FormCarry
 export const FORMCARRY_ENDPOINTS = {
   CONTACT: import.meta.env.PUBLIC_FORMCARRY_CONTACTFORM_ENDPOINT,
   AQUAVERSAIRE: import.meta.env.PUBLIC_FORMCARRY_AQUAVERSAIREFORM_ENDPOINT,
@@ -6,22 +5,16 @@ export const FORMCARRY_ENDPOINTS = {
   SWIMMING: import.meta.env.PUBLIC_FORMCARRY_SWIMMINGFORM_ENDPOINT,
 } as const;
 
-// Vérification des endpoints
-export const validateEndpoints = () => {
-  const missingEndpoints = Object.entries(FORMCARRY_ENDPOINTS)
-    .filter(([_, endpoint]) => !endpoint)
-    .map(([name]) => name);
+const SUBMIT_TIMEOUT_MS = 12_000;
 
-  if (missingEndpoints.length > 0) {
-    console.error('Endpoints FormCarry manquants:', missingEndpoints);
-    return false;
-  }
+export function hasFormEndpoint(name: keyof typeof FORMCARRY_ENDPOINTS): boolean {
+  return Boolean(FORMCARRY_ENDPOINTS[name]);
+}
 
-  return true;
-};
+export const submitForm = async (endpoint: string, data: Record<string, unknown>) => {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), SUBMIT_TIMEOUT_MS);
 
-// Fonction utilitaire pour envoyer un formulaire
-export const submitForm = async (endpoint: string, data: any) => {
   try {
     const response = await fetch(endpoint, {
       method: 'POST',
@@ -30,18 +23,30 @@ export const submitForm = async (endpoint: string, data: any) => {
         'Content-Type': 'application/json',
         Accept: 'application/json',
       },
+      signal: controller.signal,
     });
 
-    if (response.ok) {
-      const responseData = await response.text();
-      return { success: true, data: responseData };
-    } else {
-      const errorData = await response.text();
-      console.error('Erreur HTTP:', response.status, errorData);
-      return { success: false, error: `HTTP ${response.status}: ${errorData}` };
+    if (!response.ok) {
+      return { success: false, error: `HTTP ${response.status}` };
     }
+
+    return { success: true };
   } catch (error) {
-    console.error('Erreur réseau:', error);
-    return { success: false, error: error instanceof Error ? error.message : 'Erreur inconnue' };
+    const timedOut = error instanceof Error && error.name === 'AbortError';
+    return { success: false, error: timedOut ? 'Délai dépassé' : 'Erreur réseau' };
+  } finally {
+    clearTimeout(timer);
   }
 };
+
+export async function submitIfHuman<T extends { honeypot: string }>(
+  endpoint: string | undefined,
+  data: T
+): Promise<'sent' | 'bot' | 'failed'> {
+  if (data.honeypot !== '') return 'bot';
+  if (!endpoint) return 'failed';
+
+  const { honeypot: _honeypot, ...payload } = data;
+  const result = await submitForm(endpoint, payload);
+  return result.success ? 'sent' : 'failed';
+}
