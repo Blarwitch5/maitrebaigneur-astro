@@ -37,13 +37,6 @@ export default defineConfig({
 		optimizeDeps: {
 			exclude: ['react/jsx-dev-runtime'],
 		},
-		build: {
-			rollupOptions: {
-				output: {
-					assetFileNames: "assets/styles/[name][extname]",
-				},
-			},
-		},
 	},
 	//changed because conflict in local with Local by Flywheel for port 3000
 	server: {
@@ -53,7 +46,6 @@ export default defineConfig({
 		icon({ iconDir: "src/assets/images/icons" }),
 		react(),
 		sitemap({
-			lastmod: new Date(),
 			changefreq: "weekly",
 		}),
 	],

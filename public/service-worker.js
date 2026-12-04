@@ -1,4 +1,4 @@
-const CACHE = 'mb-v1';
+const CACHE = 'mb-v2';
 
 self.addEventListener('install', () => self.skipWaiting());
 
@@ -16,19 +16,18 @@ self.addEventListener('fetch', (event) => {
 
 	if (url.origin !== location.origin || request.method !== 'GET') return;
 
-	const isAsset =
-		request.destination === 'style' ||
-		request.destination === 'script' ||
-		request.destination === 'font' ||
-		request.destination === 'image';
+	const hashed = /[-.][a-f0-9]{8,}\./i.test(url.pathname);
+	const isAsset = ['style', 'script', 'font', 'image'].includes(request.destination);
 
-	if (isAsset) {
+	if (isAsset && hashed) {
 		event.respondWith(
 			caches.match(request).then((cached) => {
 				if (cached) return cached;
 				return fetch(request).then((response) => {
-					const clone = response.clone();
-					caches.open(CACHE).then((cache) => cache.put(request, clone));
+					if (response.ok) {
+						const clone = response.clone();
+						caches.open(CACHE).then((cache) => cache.put(request, clone));
+					}
 					return response;
 				});
 			})
@@ -39,13 +38,7 @@ self.addEventListener('fetch', (event) => {
 	if (request.mode === 'navigate') {
 		event.respondWith(
 			fetch(request)
-				.then((response) => {
-					if (response.ok) {
-						const clone = response.clone();
-						caches.open(CACHE).then((cache) => cache.put(request, clone));
-					}
-					return response;
-				})
+				.then((response) => response)
 				.catch(() => caches.match(request))
 		);
 	}
