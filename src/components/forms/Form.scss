@@ -258,12 +258,19 @@
         & > li {
           list-style-type: none;
           border-radius: var(--regular-border-radius);
-          transition: all 0.3s ease-in-out;
           flex-basis: calc(50% - var(--space-md));
-          transition: all 0.3s ease-in-out;
+          transition: transform 0.3s ease-in-out;
 
           &:hover {
             transform: translateX(1rem);
+          }
+
+          @media (prefers-reduced-motion: reduce) {
+            transition: none;
+
+            &:hover {
+              transform: none;
+            }
           }
 
           @media screen and (max-width: 767px) {
