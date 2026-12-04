@@ -1,23 +1,55 @@
-<p class='copyright'>
-  © <span id='year'>2022</span> – <strong>Maître-Baigneur</strong> – Tous droits réservés<br
-  />Siret : 939 560 330 00010
-</p>
-<style lang='scss'>
-  .copyright {
-    font-size: 1rem;
-    text-align: center;
-    padding: var(--space-sm);
-    margin-bottom: 0;
+<div class="copyright">
+  <p>© <time id="year" datetime="2026">2026</time> Maître-Baigneur</p>
+  <p>Siret 939 560 330 00010</p>
+  <a href="/mentions-legales">Mentions légales</a>
+</div>
 
-    strong {
-      font-family: var(--ff-pacifico);
-      font-weight: 500;
+<style lang="scss">
+  .copyright {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: var(--space-3xs) var(--space-sm);
+    margin-top: var(--space-md);
+    padding-top: 0;
+    color: var(--color-white-a75);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    text-align: center;
+
+    p {
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 0.18em;
+
+      &:hover {
+        color: var(--color-white);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--color-white);
+        outline-offset: 3px;
+        border-radius: 2px;
+      }
     }
   }
 </style>
 
-<script is:inline>
-  let currentYear = new Date().getFullYear();
-  let yearElement = document.getElementById('year');
-  yearElement.innerHTML = currentYear;
+<script>
+  const setCopyrightYear = () => {
+    const yearElement = document.getElementById("year");
+    if (!yearElement) return;
+
+    const year = String(new Date().getFullYear());
+    yearElement.textContent = year;
+    yearElement.setAttribute("datetime", year);
+  };
+
+  setCopyrightYear();
+  document.addEventListener("astro:page-load", setCopyrightYear);
 </script>

@@ -80,7 +80,7 @@
       { "href": "/faq", "name": "FAQ", "icon": "faq" },
       { "href": "/contact", "name": "Nous contacter", "icon": "contact" },
       {
-        "href": "https://maitrebaigneur.liberfit.fr/customportal/login#%0A",
+        "href": "https://maitrebaigneur.liberfit.fr/customportal/login",
         "name": "Réservation",
         "inNewTab": true,
         "icon": "calendar"
@@ -89,12 +89,7 @@
 
     "footerMenu": [
       {
-        "href": "/contact",
-        "name": "Contactez-nous",
-        "classes": "btn"
-      },
-      {
-        "href": "https://maitrebaigneur.liberfit.fr/customportal/login#%0A",
+        "href": "https://maitrebaigneur.liberfit.fr/customportal/login",
         "name": "Réserver un cours",
         "inNewTab": true,
         "classes": "btn"
@@ -105,18 +100,18 @@
         "classes": "btn"
       },
       {
-        "href": "/faq",
-        "name": "FAQ",
+        "href": "/contact",
+        "name": "Contactez-nous",
         "classes": "btn"
       },
       {
-        "href": "/mentions-legales",
-        "name": "Mentions légales",
+        "href": "/faq",
+        "name": "FAQ",
         "classes": "btn"
       }
     ]
   },
-  "reservationLink": "https://maitrebaigneur.liberfit.fr/customportal/login#%0A",
+  "reservationLink": "https://maitrebaigneur.liberfit.fr/customportal/login",
   "googleRating": 4.9,
   "googleReviewCount": 174
 }

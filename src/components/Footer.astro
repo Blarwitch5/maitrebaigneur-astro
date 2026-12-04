@@ -9,13 +9,15 @@ import GoToTop from '@components/ui/GoToTop.astro';
 import StickyBtns from '@components/ui/StickyBtns.astro';
 
 import site from '@assets/data/data.json';
-import Title from './ui/Title.astro';
 import { Image } from 'astro:assets';
 import logo from '@assets/images/logo.svg';
 
 import services from '@assets/data/services.ts';
 const { siteLinks, googleRating, googleReviewCount } = site;
 const footerMenu = siteLinks.footerMenu;
+
+const serviceLabel = (href: string, name: string) =>
+  href === '/prestations/evenement-securite' ? 'Événements et sécurité' : name;
 
 const GOOGLE_REVIEW_URL = 'https://www.google.com/search?q=maitre+baigneur#lrd=0x12c98f133b663547:0xd4550e7a8de92771,3,,,,';
 const FACEBOOK_REVIEW_URL = 'https://www.facebook.com/MaitreBaigneur/reviews';
@@ -29,48 +31,40 @@ const FACEBOOK_REVIEW_URL = 'https://www.facebook.com/MaitreBaigneur/reviews';
         <Image class='logo' width={300} height={250} src={logo} alt='Logo Maître-Baigneur' />
 
         <p class='slogan'>"...Nager, c'est toute l'année..."</p>
-        <ul class='info'>
-          <li>
-            <Button class='btn' href='tel:+33677007584'>
-              <span class='icon'>
-                <Icon name='call' />
-              </span>
-              <span class='visually-hidden'>Appelez Maître Baigneur au +33 6 77 00 75 84</span>
-              +33 6 77 00 75 84
-            </Button>
-          </li>
-          <li>
-            <Button class='btn' href='mailto:contact@maitrebaigneur.com'>
-              <span class='icon'><Icon name='mail' /></span><span class='visually-hidden'
-                >Écrivez-nous à contact@maitrebaigneur.com</span
-              >contact@maitrebaigneur.com
-            </Button>
-          </li>
-          <li>
-            <span class='icon'><Icon name='location' /></span>Aix-en-Provence et ses alentours
-          </li>
-        </ul>
+        <address>
+          <ul class='info'>
+            <li>
+              <Button class='btn' href='tel:+33677007584' aria-label='Appeler le +33 6 77 00 75 84'>
+                <span class='icon' aria-hidden='true'>
+                  <Icon name='call' />
+                </span>
+                +33 6 77 00 75 84
+              </Button>
+            </li>
+            <li>
+              <Button
+                class='btn'
+                href='mailto:contact@maitrebaigneur.com'
+                aria-label='Écrire à contact@maitrebaigneur.com'
+              >
+                <span class='icon' aria-hidden='true'><Icon name='mail' /></span>
+                contact@maitrebaigneur.com
+              </Button>
+            </li>
+            <li>
+              <a class='info__place' href='/bassins'>
+                <span class='icon' aria-hidden='true'><Icon name='location' /></span>
+                Aix-en-Provence et ses alentours
+              </a>
+            </li>
+          </ul>
+        </address>
         <Socials iconVersion='light' />
       </div>
 
-      <div class='footer__col services' data-aos='zoom-in'>
-        <Title level='3' class='title'>Nos prestations</Title>
-        <ul>
-          {
-            services.map((service) => (
-              <li>
-                <Button class='btn' href={service.href}>
-                  {service.name}
-                </Button>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-      <div class='footer__col useful-links' data-aos='zoom-in'>
-        <Title level='3' class='title'>Besoin d'aide ?</Title>
-
-        <ul>
+      <nav class='footer__col useful-links' aria-label='Infos pratiques'>
+        <p class='footer__title'>Infos pratiques</p>
+        <ul class='footer__links'>
           {
             footerMenu.map((item) => (
               <li>
@@ -81,10 +75,25 @@ const FACEBOOK_REVIEW_URL = 'https://www.facebook.com/MaitreBaigneur/reviews';
             ))
           }
         </ul>
-      </div>
+      </nav>
 
-      <div class='footer__col reviews' data-aos='zoom-in'>
-        <Title level='3' class='title'>Donnez votre avis</Title>
+      <nav class='footer__col services' aria-label='Prestations'>
+        <p class='footer__title'>Nos prestations</p>
+        <ul class='footer__links'>
+          {
+            services.map((service) => (
+              <li>
+                <Button class='btn' href={service.href}>
+                  {serviceLabel(service.href, service.name)}
+                </Button>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <nav class='footer__col reviews' aria-label='Avis'>
+        <p class='footer__title'>Avis</p>
         <ul>
           <li>
             <a href={GOOGLE_REVIEW_URL} target='_blank' rel='noopener noreferrer' class='review-link'>
@@ -109,11 +118,11 @@ const FACEBOOK_REVIEW_URL = 'https://www.facebook.com/MaitreBaigneur/reviews';
             </a>
           </li>
         </ul>
-      </div>
-      <div class='footer__col pools' data-aos='zoom-in'>
-        <Title level='3' class='title'>Nos bassins</Title>
+      </nav>
+      <nav class='footer__col pools' aria-label='Bassins'>
+        <p class='footer__title'>Nos bassins</p>
         <PoolList />
-      </div>
+      </nav>
     </div>
     <Copyright />
   </div>
@@ -123,104 +132,100 @@ const FACEBOOK_REVIEW_URL = 'https://www.facebook.com/MaitreBaigneur/reviews';
 
 <style lang='scss'>
   .footer {
+    --footer-star: #f0c14a;
+
     background-color: var(--color-primary);
     color: var(--color-white);
     position: relative;
+    padding-bottom: var(--space-lg);
 
-    &* {
-      color: inherit;
-    }
-    .title {
-      font-size: var(--fs-md);
-      margin-bottom: var(--space-md);
-      @media screen and (max-width: 576px) {
-        margin-bottom: 1rem;
-      }
+    &__title {
+      color: var(--color-white);
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0 0 var(--space-xs);
+      text-align: left;
     }
 
     &__sections {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: var(--space-md);
+      grid-template-columns: 1fr;
+      row-gap: var(--space-lg);
+      align-items: start;
     }
+
     &__col {
+      min-width: 0;
+
+      &.brand,
+      &.pools {
+        grid-column: 1 / -1;
+      }
+
       &.brand {
-        grid-column: 1 / span 6;
+        position: relative;
+        z-index: 2;
         display: flex;
         flex-direction: column;
+        align-items: center;
         gap: var(--space-sm);
-        margin-bottom: 2rem;
-        margin-top: -100px;
+        margin-top: calc(var(--space-logo-overlap) * -1);
         text-align: center;
-        z-index: 2;
       }
-      &.pools {
-        text-align: center;
-        grid-column: 1 / span 6;
-      }
-      &.services {
-        grid-column: 1 / span 2;
-        @media screen and (max-width: 992px) {
-          grid-column: 1 / span 3;
-        }
-      }
-      &.useful-links {
-        grid-column: 3 / span 2;
-        @media screen and (max-width: 992px) {
-          grid-column: 4 / span 3;
-        }
-      }
-      &.reviews {
-        grid-column: 5 / span 2;
-        @media screen and (max-width: 992px) {
-          grid-column: 1 / span 6;
-        }
-      }
+
       &.services,
       &.useful-links,
-      &.reviews {
+      &.reviews,
+      &.pools {
         display: flex;
-        justify-content: flex-start;
         flex-direction: column;
+        align-items: stretch;
+      }
+    }
 
-        .title {
-          text-align: center;
+    &__links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-5xs);
+
+      a {
+        padding: var(--space-3xs) 0;
+        min-height: 2.75rem;
+        text-decoration: none;
+        border-radius: 2px;
+
+        &:hover {
+          text-decoration: underline;
+          text-underline-offset: 0.18em;
         }
-        ul {
-          text-align: left;
-          padding: 0;
-          display: flex;
-          flex-direction: column;
-          gap: var(--space-2xs);
 
-          a {
-            padding: 0;
-            min-height: unset;
-
-            &:hover {
-              text-decoration: underline;
-              text-underline-offset: 3px;
-            }
-          }
-        }
-        @media screen and (max-width: 576px) {
-          text-align: center;
-          grid-column: 1 / span 6;
+        &:focus-visible {
+          outline: 2px solid var(--color-white);
+          outline-offset: 3px;
         }
       }
+    }
 
-      &.reviews ul {
-        list-style: none;
+    .reviews ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xs);
 
-        li {
-          padding: 0.5rem 0.75rem !important;
-          margin-inline: -0.75rem;
-          border-radius: 0.5rem;
-          transition: background-color 0.15s ease;
+      li {
+        margin: 0;
+        border-radius: var(--small-border-radius);
+        transition: background-color 0.15s ease;
 
-          &:hover {
-            background-color: var(--color-white-a25);
-          }
+        &:hover {
+          background-color: var(--color-white-a25);
         }
       }
     }
@@ -229,11 +234,20 @@ const FACEBOOK_REVIEW_URL = 'https://www.facebook.com/MaitreBaigneur/reviews';
       display: flex;
       align-items: center;
       gap: var(--space-xs);
+      min-height: 3.25rem;
+      margin-inline: calc(var(--space-2xs) * -1);
+      padding: var(--space-3xs) var(--space-2xs);
       color: var(--color-white);
-      text-decoration: none !important;
+      text-decoration: none;
+      border-radius: inherit;
 
       &:hover {
-        text-decoration: none !important;
+        text-decoration: none;
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--color-white);
+        outline-offset: 3px;
       }
     }
 
@@ -242,100 +256,145 @@ const FACEBOOK_REVIEW_URL = 'https://www.facebook.com/MaitreBaigneur/reviews';
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      width: 2rem;
-      height: 2rem;
+      width: 1.75rem;
+      height: 1.75rem;
 
       svg {
-        width: 2rem;
-        height: 2rem;
+        width: 1.75rem;
+        height: 1.75rem;
       }
     }
 
     .review-body {
       display: flex;
       flex-direction: column;
-      gap: 0.1rem;
+      gap: var(--space-5xs);
+      min-width: 0;
     }
 
     .review-platform {
       font-weight: 700;
       font-size: var(--fs-base);
+      line-height: 1.2;
     }
 
     .review-rating {
       display: flex;
       align-items: center;
-      gap: 0.25rem;
+      gap: var(--space-4xs);
       font-size: 0.875rem;
+      line-height: 1.2;
 
       svg {
-        width: 1rem;
-        height: 1rem;
-        color: #facc15;
+        width: 0.9rem;
+        height: 0.9rem;
+        color: var(--footer-star);
       }
     }
 
-    .review-count {
-      opacity: 0.75;
-    }
-
+    .review-count,
     .review-subtitle {
       font-size: 0.875rem;
-      opacity: 0.75;
+      color: var(--color-white-a75);
     }
 
     .logo {
-      max-height: 250px;
+      width: 300px;
+      max-width: 100%;
+      height: 250px;
       background-color: transparent;
       margin-inline: auto;
     }
+
     .slogan {
-      margin-block: -2rem 0;
+      margin: 0;
+      max-width: 18em;
       font-family: var(--ff-pacifico);
-      font-size: var(--fs-lg);
+      font-size: var(--fs-md);
+      font-weight: 400;
+      line-height: 1.25;
     }
+
+    address {
+      font-style: normal;
+    }
+
     .info {
+      margin: 0;
       padding: 0;
       list-style: none;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: var(--space-md);
+      gap: var(--space-xs);
 
-      @media screen and (max-width: 992px) {
-        flex-direction: column;
-        gap: var(--space-xs);
-      }
-      & > * {
-        margin: 0;
+      @media (min-width: 768px) {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: var(--space-xs) var(--space-md);
       }
 
-      & > li {
+      > li {
         display: flex;
-        flex-wrap: nowrap;
         align-items: center;
-        gap: var(--space-xs);
+        margin: 0;
+        gap: var(--space-2xs);
 
         .btn {
           display: flex;
-          flex-wrap: nowrap;
           align-items: center;
-          justify-content: center;
-          gap: var(--space-xs);
+          gap: var(--space-2xs);
+          min-height: 2.75rem;
+          padding: var(--space-4xs) 0;
         }
+
         .icon {
           display: flex;
           align-items: center;
           justify-content: center;
-          width: 2.25rem;
-          height: 2.25rem;
+          width: 1.5rem;
+          height: 1.5rem;
           flex-shrink: 0;
 
           svg {
-            width: 2.25rem;
-            height: 2.25rem;
+            width: 1.5rem;
+            height: 1.5rem;
           }
         }
+      }
+
+      .info__place {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2xs);
+        min-height: 2.75rem;
+        color: inherit;
+        text-decoration: none;
+
+        &:hover {
+          text-decoration: underline;
+          text-underline-offset: 0.18em;
+        }
+      }
+
+      a:focus-visible {
+        outline: 2px solid var(--color-white);
+        outline-offset: 3px;
+        border-radius: 2px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      &__sections {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        column-gap: var(--space-lg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reviews li {
+        transition: none;
       }
     }
   }
