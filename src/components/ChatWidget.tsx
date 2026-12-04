@@ -192,7 +192,7 @@ export default function ChatWidget() {
   return (
     <>
       <button
-        className={`chat-toggle${open ? ' chat-toggle--open' : ''}${visible ? ' is-visible' : ''}`}
+        className={`chat-toggle${open ? ' chat-toggle--open' : ''}${visible || open ? ' is-visible' : ''}`}
         onClick={() => setOpen(o => !o)}
         aria-label={open ? 'Fermer le chat' : 'Ouvrir le chat'}
         aria-expanded={open}

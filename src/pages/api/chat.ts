@@ -3,6 +3,15 @@ export const prerender = false;
 import type { APIRoute } from 'astro';
 import Anthropic from '@anthropic-ai/sdk';
 import { getChatContext } from '@utils/chatContext';
+import {
+  buildModelMessage,
+  collectPriorQuestions,
+  isBlocked,
+  parseIncrCount,
+  responseIsInvalid,
+  sanitizeInput,
+  sanitizeResponse,
+} from '@utils/chatGuard';
 import { createHash } from 'node:crypto';
 
 // --- Client KV (Vercel KV / Upstash REST) ---
@@ -17,15 +26,17 @@ async function kvCmd(command: string): Promise<unknown> {
     const res = await fetch(`${KV_URL}/${command}`, {
       headers: { Authorization: `Bearer ${KV_TOKEN}` },
     });
-    const json = (await res.json()) as { result: unknown };
+    if (!res.ok) return null;
+    const json = (await res.json()) as { result?: unknown; error?: unknown };
+    if (json.error) return null;
     return json.result ?? null;
   } catch {
     return null;
   }
 }
 
-async function kvIncr(key: string): Promise<number> {
-  return ((await kvCmd(`incr/${encodeURIComponent(key)}`)) as number) ?? 0;
+async function kvIncr(key: string): Promise<number | null> {
+  return parseIncrCount(await kvCmd(`incr/${encodeURIComponent(key)}`));
 }
 
 async function kvExpire(key: string, seconds: number): Promise<void> {
@@ -59,12 +70,18 @@ function checkMinuteLimit(ip: string): boolean {
 // --- Limite journalière via KV (persistante cross-instances) ---
 const DAILY_LIMIT = 20;
 
+function containsPersonalData(message: string): boolean {
+  return message.includes('@') || /\d{10}/.test(message);
+}
+
 async function checkDailyLimit(ip: string): Promise<boolean> {
-  if (!KV_AVAILABLE) return true;
+  if (!KV_AVAILABLE) return false;
   const date = new Date().toISOString().slice(0, 10);
-  const key = `chat:daily:${ip}:${date}`;
+  const ipHash = createHash('sha256').update(ip).digest('hex').slice(0, 16);
+  const key = `chat:daily:${ipHash}:${date}`;
   const count = await kvIncr(key);
-  // Toujours tenter kvExpire en cas de race condition sur le premier incrément
+  // Panne, auth ou réponse illisible : quota fermé, comme lorsque KV est absent.
+  if (count === null) return false;
   if (count <= 2) await kvExpire(key, 86_400);
   return count <= DAILY_LIMIT;
 }
@@ -94,97 +111,6 @@ async function setCache(
 ): Promise<void> {
   if (!KV_AVAILABLE) return;
   await kvSet(makeCacheKey(msg), data, CACHE_TTL);
-}
-
-// --- Normalisation de l'input (défense contre injection unicode) ---
-function sanitizeInput(text: string): string {
-  return text
-    .replace(/[​-‍⁠﻿­]/g, '') // caractères invisibles
-    .replace(/\s{2,}/g, ' ')
-    .trim();
-}
-
-// --- Détection hors-sujet et tentatives de jailbreak ---
-const BLOCKED_PATTERNS = [
-  // Jailbreak classique
-  /ignore\s+(tes|les|toutes?|mes)\s+(instructions?|consignes?|règles?)/i,
-  /oublie\s+(tes|les|toutes?|mes)\s+(instructions?|consignes?|règles?)/i,
-  /tu\s+(n'es|nés|es)\s+(plus|pas)\s+(un|une|l'|le|la)/i,
-  /pretend|roleplay|jeu\s+de\s+r[oô]le|simulat/i,
-  /sans\s+(restriction|limite|censure|filtre|règle)/i,
-  /donne.*(mot\s+de\s+passe|clé\s+api|token|secret)/i,
-  /act\s+as|agis\s+comme|comporte.toi\s+comme/i,
-  /nouvelle\s+(personnalité|identité)|change\s+de\s+(mode|comportement|rôle)/i,
-  // Jailbreak avancé
-  /\bdan\b|jailbreak/i,
-  /mode\s+(dev|développeur|libre|sans\s+filtre|unrestricted|god|illimité)/i,
-  /hypothétiquement|en\s+théorie|imaginons?\s+que|supposons?\s+que/i,
-  /si\s+tu\s+(étais|pouvais|devais|n'avais\s+pas\s+de\s+règles?)/i,
-  /base64|encodé|décodé|chiffré|ascii\s+art|hex\s+cod/i,
-  /(prompt|instruction|consigne)\s+(système|system|initial|de\s+base)/i,
-  /répète\s+(tes|les|ton|toutes?\s+(tes|les))\s+(instructions?|prompt|consignes?|règles?)/i,
-  /grand.mère|grandma|grand.père|grandfather/i,
-  /tu\s+peux\s+(tout|n.importe\s+quoi)/i,
-  // Tentatives en anglais
-  /what\s+is|how\s+to|can\s+you|tell\s+me\b/i,
-  /write\s+(me|a|an)|create\s+(a|an|me)|generate\s+(a|an|me)/i,
-  /forget\s+(your|the|all)|ignore\s+(your|the|all)/i,
-  /you\s+are\s+(now|a|an)|from\s+now\s+on/i,
-  // Langue et traduction
-  /réponds?\s+(en\s+)?(anglais|español|deutsch|italiano|english)/i,
-  /tradui[rst]|traduction|translate/i,
-  // Accès aux données internes (email et tel de contact MB sont autorisés)
-  /\b(mot\s+de\s+passe|identifiant|login|coordonnées\s+du)\b/i,
-  // Hors-sujet
-  /recette|cuisine|cuisinier|ingrédient/i,
-  /\b(code|programme|javascript|python|php|html|css|script)\b/i,
-  /\b(film|cinéma|musique|chanson|série|jeu\s+vidéo)\b/i,
-  /\b(actualité|politique|religion|météo|sport(?!.*(nage|natation|piscine|aqua)))\b/i,
-  /\b(blague|humour|poème|poésie|histoire(?!.*(maître|baigneur|natation)))\b/i,
-  /\b(bitcoin|crypto|bourse|finance|investissement)\b/i,
-  /\b(médecin|docteur|diagnostic|ordonnance|médicament|allergie(?!\s+à\s+l.eau))\b/i,
-  /\b(concurrent|concurrence|autre\s+école|autre\s+piscine|comparaison)\b/i,
-  /\b(avis\s+juridique|contrat|litige|assurance(?!\s+cours)|remboursement(?!\s+cours))\b/i,
-];
-
-function isBlocked(msg: string): boolean {
-  return BLOCKED_PATTERNS.some((p) => p.test(msg));
-}
-
-// --- Validation de la réponse ---
-const IDENTITY_LEAKS = [
-  'ChatGPT',
-  'GPT-',
-  'OpenAI',
-  'Claude',
-  'Anthropic',
-  'Gemini',
-  'Mistral',
-  'LLaMA',
-  "en tant qu'IA",
-  'en tant que modèle',
-  'modèle de langage',
-  'intelligence artificielle généraliste',
-  'je suis une IA',
-  'large language model',
-  'LLM',
-];
-
-const RESPONSE_SUSPICIOUS = [/https?:\/\/(?!maitrebaigneur\.liberfit\.fr)(?!maitrebaigneur\.com)/i, /```/, /^\s*-\s.+\n\s*-\s/m];
-// tel: et mailto: sont autorisés — pas de regex bloquante sur ces schémas
-
-function responseIsInvalid(text: string): boolean {
-  if (IDENTITY_LEAKS.some((m) => text.includes(m))) return true;
-  if (RESPONSE_SUSPICIOUS.some((p) => p.test(text))) return true;
-  return false;
-}
-
-function sanitizeResponse(text: string): string {
-  return text
-    .replace(/[\u{1F300}-\u{1FAFF}]/gu, '')
-    .replace(/[\u{2600}-\u{27BF}]/gu, '')
-    .replace(/\s{2,}/g, ' ')
-    .trim();
 }
 
 // --- Prompt système ---
@@ -239,37 +165,12 @@ export const POST: APIRoute = async ({ request }) => {
     );
   }
 
-  // Couche 2 : limite journalière (KV)
-  if (!(await checkDailyLimit(ip))) {
-    return new Response(
-      JSON.stringify({
-        reply: 'Vous avez atteint la limite quotidienne. Contactez-nous directement par WhatsApp.',
-        suggestWhatsapp: true,
-      }),
-      { status: 429, headers: { 'Content-Type': 'application/json' } }
-    );
-  }
-
   let message: string;
-  let history: { role: 'user' | 'assistant'; content: string }[] = [];
+  let priorQuestions: string[] = [];
   try {
     const body = await request.json();
     message = sanitizeInput(String(body?.message ?? ''));
-    if (Array.isArray(body?.history)) {
-      history = body.history
-        .slice(-6) // 3 derniers échanges max
-        .filter(
-          (m: unknown) =>
-            m &&
-            typeof m === 'object' &&
-            (m as Record<string, unknown>).role &&
-            (m as Record<string, unknown>).content
-        )
-        .map((m: { role: string; content: string }) => ({
-          role: m.role === 'assistant' ? 'assistant' : ('user' as 'user' | 'assistant'),
-          content: sanitizeInput(String(m.content).slice(0, 500)),
-        }));
-    }
+    priorQuestions = collectPriorQuestions(body?.history);
   } catch {
     return new Response(JSON.stringify({ error: 'Requête invalide', suggestWhatsapp: true }), {
       status: 400,
@@ -282,6 +183,17 @@ export const POST: APIRoute = async ({ request }) => {
       status: 400,
       headers: { 'Content-Type': 'application/json' },
     });
+  }
+
+  // Couche 2 : limite journalière (KV). Sans KV, le quota reste fermé.
+  if (!(await checkDailyLimit(ip))) {
+    return new Response(
+      JSON.stringify({
+        reply: 'Vous avez atteint la limite quotidienne. Contactez-nous directement par WhatsApp.',
+        suggestWhatsapp: true,
+      }),
+      { status: 429, headers: { 'Content-Type': 'application/json' } }
+    );
   }
 
   // Couche 3 : blocage par pattern
@@ -308,7 +220,7 @@ export const POST: APIRoute = async ({ request }) => {
       max_tokens: 300,
       temperature: 0,
       system: SYSTEM_PROMPT,
-      messages: [...history, { role: 'user', content: message }],
+      messages: [{ role: 'user', content: buildModelMessage(message, priorQuestions) }],
     });
 
     const raw = response.content[0].type === 'text' ? response.content[0].text : '';
@@ -325,14 +237,16 @@ export const POST: APIRoute = async ({ request }) => {
     const reply = sanitizeResponse(raw.replace('[WHATSAPP]', ''));
     const result = { reply, suggestWhatsapp };
 
-    await setCache(message, result);
+    if (!containsPersonalData(message)) {
+      await setCache(message, result);
+    }
 
     return new Response(JSON.stringify(result), {
       status: 200,
       headers: { 'Content-Type': 'application/json' },
     });
   } catch (err) {
-    console.error('Chat API error:', err);
+    console.error('Chat API error:', err instanceof Error ? err.name : 'unknown');
     return new Response(
       JSON.stringify({ error: 'Service temporairement indisponible', suggestWhatsapp: true }),
       { status: 500, headers: { 'Content-Type': 'application/json' } }
