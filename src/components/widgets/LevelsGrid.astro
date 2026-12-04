@@ -1,228 +1,798 @@
 ---
-import Title from '@components/ui/Title.astro';
-import { getImage } from 'astro:assets';
+import { Picture } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import Button from '@components/ui/Button.astro';
 import levels from '@assets/data/levels.ts';
 
-// Optimiser les images de fond au build
-const optimizedBackgrounds = await Promise.all(
-  levels.map(async (level) => {
-    const optimized = await getImage({
-      src: level.image.path,
-      format: 'webp',
-      width: 800,
-      height: 600,
-    });
-    return {
-      ...level,
-      backgroundImage: optimized.src,
-    };
-  })
-);
+// Le parcours enfant est une progression : du petit bain au grand bain.
+// L'adulte n'en fait pas partie : il a sa propre carte, sous la frise.
+const ADULT_SLUG = 'adulte';
+const kids = levels.filter((level) => level.slug !== ADULT_SLUG);
+const adult = levels.find((level) => level.slug === ADULT_SLUG);
+const ordered = adult ? [...kids, adult] : kids;
+const BOOKING_URL = 'https://maitrebaigneur.liberfit.fr/customportal/login';
+
+// Lignes de la colonne « frise » sur bureau : les deux repères, chaque groupe enfant, la carte adulte.
+const timelineRows = ordered.length + 2;
 ---
 
-<div class='levels__grid'>
+<div class="lv" data-levels style={`--lv-rows: ${timelineRows}; --lv-span: ${timelineRows + 1}`}>
+  <span class="lv__track" aria-hidden="true">
+    <span class="lv__fill"></span>
+  </span>
+
+  <p class="lv__marker lv__marker--top" aria-hidden="true">Petit bain</p>
+
   {
-    optimizedBackgrounds.map((level) => (
-      <div
-        class='level panel'
-        role='button'
-        tabindex='0'
-        aria-expanded='false'
-        aria-label={level.name}
-        style={`background-image:
-          linear-gradient(180deg, hsla(var(--link-color-primary-hsl), 0.55) 0%, hsla(var(--link-color-primary-hsl), 0) 38%),
-          linear-gradient(0deg, hsla(var(--link-color-primary-hsl), 1) 0%, hsla(var(--link-color-primary-hsl), 1) 7%, hsla(var(--link-color-white-hsl), 0) 75%),
-          url('${level.backgroundImage}');`}
-      >
-        <p class=' vertical-txt' aria-hidden='true'>{level.name}</p>
-        <div class='level__content details'>
-          <Title level='3' class='level__title'>
-            {level.name}
-          </Title>
-          <p class='level__desc' set:html={level.desc} />
-          <ul class='hints'>
-            {level.hints.map((hint) => (
-              <li class='hint'>{hint}</li>
-            ))}
-          </ul>
+    ordered.map((level, index) => {
+      const isAdult = level.slug === ADULT_SLUG;
+      const open = index === 0;
+      const buttonId = `level-btn-${level.slug}`;
+      const panelId = `level-panel-${level.slug}`;
+
+      return (
+        <>
+        <div class:list={['lv__item', { 'lv__item--adult': isAdult }]}>
+          <h3 class="lv__heading">
+            <button
+              type="button"
+              class:list={['lv__toggle', { 'lv__toggle--adult': isAdult }]}
+              id={buttonId}
+              aria-expanded={open ? 'true' : 'false'}
+              aria-controls={panelId}
+              data-slug={level.slug}
+              data-step={isAdult ? -1 : index}
+            >
+              {isAdult ? (
+                <>
+                  <span class="lv__badge" aria-hidden="true">
+                    <Icon name="swimmer" />
+                  </span>
+                  <span class="lv__toggle-name">Vous êtes adulte ?</span>
+                  <span class="sr-only"> </span>
+                  <span class="lv__toggle-crit">Cours adulte, à tout âge</span>
+                </>
+              ) : (
+                <>
+                  <span class="lv__node" aria-hidden="true" />
+                  <span class="lv__toggle-name">{level.name}</span>
+                  <span class="sr-only">, </span>
+                  <span class="lv__toggle-crit">{level.criterion}</span>
+                </>
+              )}
+              <Icon name="arrow_down" class="lv__chevron" aria-hidden="true" />
+            </button>
+          </h3>
+
+          <div class="lv__panel" id={panelId} role="region" aria-labelledby={buttonId} hidden={!open}>
+            <div class="lv__head">
+              <p class="lv__step">
+                {isAdult
+                  ? 'Cours adulte'
+                  : `Étape ${index + 1} sur ${kids.length} du parcours enfant`}
+              </p>
+              {/* Le nom est déjà annoncé par le bouton : ici, c'est un rappel visuel sur bureau. */}
+              <p class="lv__name" aria-hidden="true">
+                {level.name}
+              </p>
+              {level.age && <p class="lv__age">{level.age}</p>}
+            </div>
+
+            <div class="lv__fit">
+              <p class="lv__fit-title">C’est le bon groupe si…</p>
+              <ul class="lv__checks">
+                {level.hints.map((hint) => (
+                  <li>
+                    <span class="lv__check" aria-hidden="true">
+                      <Icon name="check" />
+                    </span>
+                    <span>{hint}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="lv__media">
+              <Picture
+                src={level.image.path}
+                alt={level.image.alt}
+                formats={['avif', 'webp']}
+                widths={[480, 800]}
+                sizes="(min-width: 992px) 40rem, 90vw"
+                loading={open ? 'eager' : 'lazy'}
+                class="lv__photo"
+              />
+
+              <div class="lv__overlay">
+                <p class="lv__desc">{level.desc}</p>
+              </div>
+            </div>
+
+            <div class="lv__actions">
+              <Button
+                class:list={['btn', 'btn__regular']}
+                href={BOOKING_URL}
+                newTab
+                aria-label="Réserver une séance (ouvre un nouvel onglet)"
+              >
+                Réserver une séance
+              </Button>
+              <Button class:list={['btn', 'btn__outline']} href="#tarifs">
+                Voir les tarifs
+              </Button>
+            </div>
+          </div>
         </div>
-      </div>
-    ))
+        {index === kids.length - 1 && (
+          <p class="lv__marker lv__marker--bottom" aria-hidden="true">
+            Grand bain
+          </p>
+        )}
+        </>
+      );
+    })
   }
 </div>
 
-<style lang='scss'>
-  .levels__grid {
-    display: flex;
-    width: 100%;
+<style lang="scss">
+  .lv {
+    --lv-line: hsla(var(--link-color-primary-hsl), 0.18);
+    --lv-muted: hsla(var(--link-color-txt-hsl), 0.74); /* ≈ 7:1 sur blanc, ≈ 6:1 sur --color-bg-light */
+    --lv-surface: var(--color-bg-light);
+    --lv-node: 1.25rem;
+    --lv-indent: calc(var(--space-3xs) + var(--lv-node) + var(--space-base));
+    --lv-ease: cubic-bezier(0.25, 0.75, 0.2, 1);
 
-    @media (max-width: 992px) {
-      display: flex;
-      flex-direction: column;
-      height: 100vh;
+    position: relative;
+    display: grid;
+    margin-top: var(--space-lg);
+    color: var(--color-txt);
+  }
+
+  /* ---------- Frise : corde de couloir ---------- */
+
+  .lv__track {
+    position: absolute;
+    top: var(--track-start, 0);
+    left: calc(var(--space-3xs) + var(--lv-node) / 2 - 2px);
+    width: 4px;
+    height: calc(var(--track-end, 0px) - var(--track-start, 0px));
+    border-radius: var(--border-radius);
+    background: repeating-linear-gradient(180deg, var(--lv-line) 0 8px, transparent 8px 13px);
+    pointer-events: none;
+    /* Au-dessus du fond des fiches ouvertes : la corde reste continue. */
+    z-index: 1;
+  }
+
+  .lv__fill {
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--fill, 0px);
+    border-radius: inherit;
+    background-color: var(--color-secondary);
+    transition: height 0.5s var(--lv-ease);
+  }
+
+  /* Repères de profondeur : des étiquettes posées sur la corde, pas des titres.
+     Plus petites, graisse normale, sur une pastille : on ne les confond pas avec un groupe. */
+  /* Mobile et tablette : centrées, elles bornent la liste. Bureau : alignées sur les noms. */
+  .lv__marker {
+    justify-self: center;
+    margin: 0 0 var(--space-xs);
+    padding: var(--space-5xs) var(--space-3xs);
+    border-radius: var(--border-radius);
+    background-color: hsla(var(--link-color-secondary-hsl), 0.12);
+    color: var(--color-primary);
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  .lv__marker--bottom {
+    margin-top: var(--space-xs);
+    margin-bottom: 0;
+  }
+
+  .lv__heading {
+    margin: 0;
+    font: inherit;
+  }
+
+  /* ---------- Une ligne de la frise ---------- */
+
+  .lv__toggle {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--lv-node) minmax(0, 1fr) auto;
+    column-gap: var(--space-base);
+    row-gap: var(--space-5xs);
+    align-items: start;
+    width: 100%;
+    min-height: 3rem;
+    margin: 0;
+    padding: var(--space-xs) var(--space-3xs);
+    border: 0;
+    border-radius: var(--small-border-radius);
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color 0.2s ease;
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: hsla(var(--link-color-bg-light-hsl), 0.7);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
+    }
+
+    /* Mobile : la ligne ouverte et sa fiche forment une seule carte. */
+    &[aria-expanded='true'] {
+      border-radius: var(--small-border-radius) var(--small-border-radius) 0 0;
+      background-color: var(--lv-surface);
     }
   }
 
-  .level {
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    height: 600px;
-    border-radius: var(--regular-border-radius);
-    color: #fff;
-    cursor: pointer;
-    flex: 0.5;
-    margin: 10px;
+  .lv__node {
     position: relative;
+    z-index: 2;
+    grid-row: 1 / span 2;
+    width: var(--lv-node);
+    height: var(--lv-node);
+    margin-top: 0.1rem;
+    border-radius: 50%;
+    border: 2px solid hsla(var(--link-color-primary-hsl), 0.4);
+    background-color: var(--color-white);
     transition:
-      flex 0.7s ease-in,
-      filter 0.7s ease-in;
-    display: flex;
-    flex-direction: column;
-    filter: grayscale(0.75);
-    box-shadow:
-      0 10px 15px -3px hsla(var(--link-color-primary-hsl), 0.3),
-      0 4px 6px -4px hsla(var(--link-color-primary-hsl), 0.3);
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
 
-    .vertical-txt {
-      font-weight: bold;
-      white-space: nowrap;
-      position: absolute;
-      z-index: 30;
+  .lv__toggle[data-passed='true'] .lv__node {
+    border-color: var(--color-secondary);
+    background-color: var(--color-secondary);
+  }
+
+  .lv__toggle[aria-expanded='true'] .lv__node {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary);
+    transform: scale(1.15);
+    box-shadow: 0 0 0 4px hsla(var(--link-color-secondary-hsl), 0.35);
+  }
+
+  .lv__toggle--adult .lv__node {
+    border-style: dashed;
+  }
+
+  .lv__toggle-name {
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--color-primary);
+    text-wrap: balance;
+  }
+
+  .lv__toggle-crit {
+    grid-column: 2;
+    font-size: var(--fs-base);
+    line-height: 1.35;
+    color: var(--lv-muted);
+    text-wrap: pretty;
+  }
+
+  /* Le chevron dit « ça s'ouvre » ; il pivote quand la fiche est ouverte. */
+  .lv__chevron {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    align-self: center;
+    width: 2rem;
+    height: 2rem;
+    color: var(--color-primary);
+    transition:
+      transform 0.25s var(--lv-ease),
+      opacity 0.2s ease;
+  }
+
+  .lv__toggle[aria-expanded='true'] .lv__chevron {
+    transform: rotate(180deg);
+  }
+
+  /* ---------- L'adulte : une carte à part, hors de la frise ---------- */
+
+  .lv__item--adult {
+    margin-top: var(--space-md);
+  }
+
+  .lv__item--adult .lv__toggle {
+    grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+    align-items: center;
+    padding: var(--space-xs) var(--space-sm);
+    border: 1px solid var(--lv-line);
+    border-radius: var(--regular-border-radius);
+    background-color: var(--color-white);
+
+    @media (hover: hover) {
+      &:hover {
+        border-color: hsla(var(--link-color-primary-hsl), 0.35);
+        background-color: var(--color-white);
+      }
+    }
+
+    &[aria-expanded='true'] {
+      border-color: transparent;
+      border-radius: var(--regular-border-radius) var(--regular-border-radius) 0 0;
+      background-color: var(--lv-surface);
+    }
+  }
+
+  .lv__badge {
+    grid-row: 1 / span 2;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background-color: hsla(var(--link-color-secondary-hsl), 0.14);
+    color: var(--color-primary);
+
+    :global(svg) {
+      width: 1.75rem;
+      height: 1.75rem;
+    }
+  }
+
+  .lv__item--adult .lv__panel {
+    padding-left: var(--space-sm);
+  }
+
+  /* ---------- Fiche du groupe ---------- */
+
+  .lv__panel {
+    display: grid;
+    grid-template-areas:
+      'head'
+      'fit'
+      'photo'
+      'desc'
+      'actions';
+    gap: var(--space-sm);
+    align-content: start;
+    min-width: 0;
+    margin-bottom: var(--space-3xs);
+    padding: var(--space-3xs) var(--space-sm) var(--space-sm) var(--lv-indent);
+    border-radius: 0 0 var(--regular-border-radius) var(--regular-border-radius);
+    background-color: var(--lv-surface);
+    animation: lv-in 0.3s var(--lv-ease) both;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  @keyframes lv-in {
+    from {
+      opacity: 0;
+      transform: translateY(-0.375rem);
+    }
+    to {
       opacity: 1;
-      transition:
-        top 0.35s,
-        opacity 0.3s ease-in 0.5s;
-      transform-origin: 0 0;
-      font-size: 1.5rem;
-      font-family: var(--ff-pacifico);
-      letter-spacing: 2px;
-      margin: 0;
+      transform: none;
+    }
+  }
 
-      top: calc(100% - 2rem);
-      left: 50%;
-      transform: translate(-20px, -50%) rotate(-90deg);
+  .lv__head {
+    grid-area: head;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3xs) var(--space-sm);
+  }
 
-      @media only screen and (max-width: 992px) {
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%) rotate(0deg);
-      }
+  /* L'étape est une précision, pas un titre : graisse normale, couleur atténuée. */
+  .lv__step {
+    margin: 0;
+    font-size: var(--fs-base);
+    font-weight: 400;
+    color: var(--lv-muted);
+  }
+
+  /* Rappel du nom : inutile sur mobile, la ligne ouverte est juste au-dessus. */
+  .lv__name {
+    display: none;
+    margin: 0;
+    font-family: var(--ff-pacifico);
+    font-weight: 400;
+    font-size: var(--fs-lg);
+    line-height: 1.2;
+    color: var(--color-primary);
+    text-wrap: balance;
+  }
+
+  /* #012441 sur #0096fa : ≈ 4,8:1. */
+  .lv__age {
+    margin: 0;
+    padding: var(--space-4xs) var(--space-sm);
+    border-radius: var(--border-radius);
+    background-color: var(--color-secondary);
+    color: var(--color-primary);
+    font-size: var(--fs-base);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+    /* Sans fond : le bleu nuit est réservé au voile de la photo, deux blocs sombres empilés
+     se feraient concurrence. Les coches bleues et la taille du texte portent la mise en avant. */
+  .lv__fit {
+    grid-area: fit;
+    color: var(--color-primary);
+  }
+
+  .lv__fit-title {
+    margin: 0 0 var(--space-xs);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+  }
+
+  .lv__checks {
+    display: grid;
+    gap: var(--space-xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: start;
+      gap: var(--space-3xs);
+      font-size: var(--fs-xs);
+      line-height: 1.4;
+      text-wrap: pretty;
+    }
+  }
+
+  .lv__check {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-top: 0.05em;
+    border-radius: 50%;
+    background-color: var(--color-secondary);
+
+    :global(svg) {
+      width: 1rem;
+      height: 1rem;
+    }
+  }
+
+  /* Toutes les photos sont en 4:3 : ratio conservé, aucun recadrage. */
+  .lv__panel :global(picture) {
+    grid-area: photo;
+    display: block;
+    margin: 0;
+  }
+
+  .lv__photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--small-border-radius);
+    background-color: var(--color-white);
+  }
+
+  .lv__desc {
+    grid-area: desc;
+    margin: 0;
+    max-width: 60ch;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  .lv__actions {
+    grid-area: actions;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3xs) var(--space-base);
+    color: var(--color-primary);
+  }
+
+  /* ---------- Grand mobile et tablette : prérequis et photo côte à côte ---------- */
+
+  /* Mobile : les conteneurs du bloc photo s'effacent, chaque élément suit l'ordre de la fiche. */
+  .lv__media,
+  .lv__overlay {
+    display: contents;
+  }
+
+  @media (min-width: 576px) {
+    /* Lecture : étape et nom, la photo qui montre le cours (avec son texte), puis
+       « est-ce le bon groupe ? » et l'action, côte à côte avec la décision. */
+    .lv__panel {
+      grid-template-areas:
+        'head'
+        'media'
+        'fit'
+        'actions';
+      row-gap: var(--space-md);
+      padding-right: var(--space-md);
+      padding-bottom: var(--space-md);
     }
 
-    &__content {
+    /* 16:9 est une hauteur minimale : si le texte est plus long, le bloc grandit au lieu de
+       recouvrir toute la photo. Les visages sont en haut du cadre : on rogne surtout le bas. */
+    .lv__media {
+      grid-area: media;
+      position: relative;
+      display: grid;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: var(--small-border-radius);
+      background-color: var(--color-primary);
+    }
+
+    /* La photo remplit le cadre sans dicter sa hauteur : seuls le 16:9 et le texte la fixent. */
+    .lv__media :global(picture) {
+      grid-area: auto;
       position: absolute;
-      bottom: var(--space-md);
-      left: var(--space-md);
-      right: var(--space-md);
-      visibility: hidden;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      max-height: 100%;
-      align-items: flex-start;
-      justify-content: flex-end;
-      height: calc(100% - 2 * var(--space-md));
-
-      @media (max-width: 992px) {
-        bottom: var(--space-sm);
-        left: var(--space-sm);
-        right: var(--space-sm);
-      }
-      @media (max-width: 576px) {
-        bottom: var(--space-2xs);
-        left: var(--space-2xs);
-        right: var(--space-2xs);
-      }
+      inset: 0;
     }
-    &__title {
-      font-size: 24px;
-      opacity: 0;
+
+    .lv__photo {
+      height: 100%;
+      aspect-ratio: auto;
+      object-position: 50% 30%;
+      border-radius: 0;
+    }
+
+    /* Dégradé bleu nuit du site : transparent en haut, presque opaque derrière le texte.
+       Blanc sur ce fond : ≥ 7:1 même au-dessus d'une eau très claire. */
+    .lv__overlay {
+      position: relative;
+      display: block;
+      align-self: end;
+      padding: var(--space-xl) var(--space-md) var(--space-md);
+      background: linear-gradient(
+        to top,
+        hsla(var(--link-color-primary-hsl), 0.94) 0%,
+        hsla(var(--link-color-primary-hsl), 0.86) 55%,
+        hsla(var(--link-color-primary-hsl), 0) 100%
+      );
+    }
+
+    .lv__desc {
+      max-width: 62ch;
       color: var(--color-white);
-      font-family: var(--ff-pacifico);
-      font-size: var(--fs-lg);
-      margin: 0;
-      display: flex;
-      flex-grow: 1;
     }
-    &__desc {
-      font-size: var(--fs-base);
+  }
+
+  /* ---------- Bureau : frise transparente à gauche, fiche bleue à droite ---------- */
+
+  @media (min-width: 992px) {
+    .lv {
+      grid-template-columns: minmax(15rem, 17rem) minmax(0, 1fr);
+      /* Une ligne par entrée de la frise, puis une ligne souple qui absorbe la hauteur de la fiche. */
+      grid-template-rows: repeat(var(--lv-rows), auto) 1fr;
+      column-gap: var(--space-lg);
+    }
+
+    .lv__item {
+      display: contents;
+    }
+
+    .lv__marker,
+    .lv__heading {
+      grid-column: 1;
+    }
+
+    .lv__marker {
+      justify-self: start;
+      margin-left: calc(var(--lv-indent) - var(--space-3xs));
+    }
+
+    .lv__item--adult .lv__heading {
+      margin-top: var(--space-md);
+    }
+
+    .lv__item--adult .lv__toggle[aria-expanded='true'] {
+      border-radius: var(--regular-border-radius);
+    }
+
+    .lv__item--adult .lv__panel {
+      padding-left: var(--space-md);
+    }
+
+    .lv__toggle[aria-expanded='true'] {
+      border-radius: var(--small-border-radius);
+    }
+
+    .lv__panel {
+      grid-column: 2;
+      grid-row: 1 / span var(--lv-span);
+      align-self: start;
+      position: sticky;
+      top: var(--space-section);
+      margin: 0;
+      padding: var(--space-md);
+      border-radius: var(--regular-border-radius);
+      animation-name: lv-in-side;
+    }
+
+    @keyframes lv-in-side {
+      from {
+        opacity: 0;
+        transform: translateX(0.5rem);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* Le chevron pointe vers la fiche affichée, et disparaît ailleurs. */
+    .lv__chevron,
+    .lv__toggle[aria-expanded='true'] .lv__chevron {
+      transform: rotate(-90deg);
+    }
+
+    .lv__chevron {
       opacity: 0;
-      margin: 0;
-    }
-    .hints {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      padding: 0;
-      .hint {
-        list-style: none;
-        padding: 0.2rem 2rem;
-        margin: 0;
-        background-color: hsla(var(--link-color-white-hsl), 0.2);
-        border-radius: var(--border-radius);
-        width: fit-content;
-        opacity: 0;
-      }
     }
 
-    //open tab
-    &.active {
-      flex: 5;
-      filter: grayscale(0);
+    .lv__toggle[aria-expanded='true'] .lv__chevron {
+      opacity: 1;
+    }
 
-      .vertical-txt {
-        opacity: 0;
-        top: 200%;
-      }
+    .lv__step {
+      flex-basis: 100%;
+    }
 
-      .level__content {
-        transition: visibility 0.3s ease-in 0.4s;
-        visibility: visible;
-      }
-      .level__title {
-        opacity: 1;
-        transition: opacity 0.3s ease-in 0.7s;
-      }
-      .level__desc {
-        opacity: 1;
-        transition: opacity 0.3s ease-in 0.8s;
-      }
-      .hint {
-        transition: opacity 0.3s ease-in 0.9s;
-        opacity: 1 !important;
-      }
+    .lv__name {
+      display: block;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lv__fill,
+    .lv__node,
+    .lv__toggle,
+    .lv__chevron {
+      transition: none;
+    }
+
+    .lv__panel {
+      animation: none;
     }
   }
 </style>
+
 <script>
-  function levelsGridSetup() {
-    const levels = document.querySelectorAll('.level');
+  function setupLevels() {
+    const root = document.querySelector<HTMLElement>('[data-levels]');
+    if (!root || root.dataset.bound === 'true') return;
+    root.dataset.bound = 'true';
 
-    function activate(level: Element) {
-      levels.forEach((l) => {
-        l.classList.remove('active');
-        l.setAttribute('aria-expanded', 'false');
-      });
-      level.classList.add('active');
-      level.setAttribute('aria-expanded', 'true');
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('.lv__toggle')];
+    const kidButtons = buttons.filter((button) => Number(button.dataset.step) >= 0);
+    const sideBySide = window.matchMedia('(min-width: 992px)');
+    if (!kidButtons.length) return;
+
+    let current: HTMLButtonElement | null = buttons[0] ?? null;
+
+    function panelOf(button: HTMLButtonElement) {
+      const id = button.getAttribute('aria-controls');
+      return id ? document.getElementById(id) : null;
     }
 
-    if (levels.length > 0) {
-      activate(levels[0]);
+    // Centre vertical d'un nœud, dans le repère de la section.
+    function center(button: HTMLButtonElement) {
+      const node = button.querySelector<HTMLElement>('.lv__node');
+      if (!node) return 0;
+      const box = node.getBoundingClientRect();
+      return box.top + box.height / 2 - root!.getBoundingClientRect().top;
     }
 
-    levels.forEach((level) => {
-      level.addEventListener('click', () => activate(level));
-      level.addEventListener('keydown', (e) => {
-        const key = (e as KeyboardEvent).key;
-        if (key === 'Enter' || key === ' ') {
-          e.preventDefault();
-          activate(level);
+    function paintRope() {
+      const start = center(kidButtons[0]!);
+      const end = center(kidButtons[kidButtons.length - 1]!);
+      const onRope = current !== null && Number(current.dataset.step) >= 0;
+      root!.style.setProperty('--track-start', `${start}px`);
+      root!.style.setProperty('--track-end', `${end}px`);
+      root!.style.setProperty('--fill', onRope ? `${center(current!) - start}px` : '0px');
+    }
+
+    // Ouvre un groupe et ferme les autres. `null` ferme tout (mobile uniquement).
+    function open(target: HTMLButtonElement | null, updateHash: boolean) {
+      current = target;
+      const step = target ? Number(target.dataset.step) : -1;
+
+      for (const button of buttons) {
+        const expanded = button === target;
+        const buttonStep = Number(button.dataset.step);
+        button.setAttribute('aria-expanded', String(expanded));
+        button.dataset.passed = String(step >= 0 && buttonStep >= 0 && buttonStep < step);
+        const panel = panelOf(button);
+        if (panel) panel.hidden = !expanded;
+      }
+
+      paintRope();
+
+      if (!updateHash) return;
+      const url = new URL(window.location.href);
+      url.hash = target?.dataset.slug ?? '';
+      history.replaceState(null, '', url);
+    }
+
+    buttons.forEach((button, index) => {
+      button.addEventListener('click', () => {
+        const isOpen = button.getAttribute('aria-expanded') === 'true';
+        // Bureau : un groupe reste toujours affiché. Mobile : un second tap referme.
+        if (isOpen && sideBySide.matches) return;
+
+        // Garder la ligne touchée sous le doigt quand une fiche au-dessus se referme.
+        const before = button.getBoundingClientRect().top;
+        open(isOpen ? null : button, true);
+        if (!sideBySide.matches) {
+          const shift = button.getBoundingClientRect().top - before;
+          if (shift !== 0) window.scrollBy({ top: shift, behavior: 'instant' });
         }
       });
+
+      button.addEventListener('keydown', (event) => {
+        let next = -1;
+        if (event.key === 'ArrowDown') next = (index + 1) % buttons.length;
+        else if (event.key === 'ArrowUp') next = (index - 1 + buttons.length) % buttons.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = buttons.length - 1;
+        else return;
+
+        event.preventDefault();
+        const target = buttons[next];
+        if (!target) return;
+        target.focus();
+        // Bureau : les flèches parcourent les groupes comme des onglets. Mobile : elles déplacent
+        // seulement le focus, pour ne pas ouvrir et refermer des fiches au passage.
+        if (sideBySide.matches) open(target, true);
+      });
     });
+
+    // Passage mobile → bureau : il faut toujours une fiche affichée à droite.
+    sideBySide.addEventListener('change', () => {
+      if (sideBySide.matches && !current) open(buttons[0]!, false);
+      paintRope();
+    });
+
+    // Les photos des fiches fermées ne se chargent qu'à l'ouverture. Quand la section approche,
+    // on les demande toutes pour qu'une ouverture n'affiche jamais de cadre vide.
+    const preload = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        preload.disconnect();
+        root!.querySelectorAll<HTMLImageElement>('.lv__photo').forEach((img) => {
+          img.loading = 'eager';
+        });
+      },
+      { rootMargin: '600px 0px' },
+    );
+    preload.observe(root);
+
+    new ResizeObserver(paintRope).observe(root);
+    document.fonts?.ready.then(paintRope);
+
+    const hash = window.location.hash.replace('#', '');
+    const fromHash = buttons.find((button) => button.dataset.slug === hash);
+    open(fromHash ?? buttons[0]!, false);
   }
-  levelsGridSetup();
-  document.addEventListener('astro:after-swap', levelsGridSetup);
+
+  setupLevels();
+  document.addEventListener('astro:after-swap', setupLevels);
 </script>

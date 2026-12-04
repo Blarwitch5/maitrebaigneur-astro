@@ -11,6 +11,9 @@ import superBaigneurImg from '../images/niveaux/7_super-baigneurs.jpg';
 interface Level {
   slug: string;
   name: string;
+  /** Présent seulement quand le site le dit déjà. Pas d'âge inventé. */
+  age?: string;
+  criterion: string;
   image: {
     path: ImageMetadata;
     alt: string;
@@ -23,79 +26,95 @@ const levels: Level[] = [
   {
     slug: 'baigneur-en-douceur',
     name: 'Baigneur en douceur',
+    age: 'Dès 3 ans',
+    criterion: 'Peur de la piscine',
     image: {
       path: endouceurImg,
-      alt: 'Petit baigneur reposant sa tête sur ses mains aux bord de la piscine et portant ses lunettes sur la tête',
+      alt: 'Petit baigneur reposant sa tête sur ses mains au bord de la piscine, lunettes sur la tête',
     },
-    desc: "Découverte du milieu aquatique dès l'âge de 3 ans !",
-    hints: ["Mon enfant a peur de la piscine?", "Mon enfant ne met pas la tête dans l'eau ?"],
+    desc: 'Découverte du milieu aquatique dès l’âge de 3 ans !',
+    hints: [
+      'Mon enfant a peur de la piscine\u00A0?',
+      'Mon enfant ne met pas la tête dans l’eau\u00A0?',
+    ],
   },
   {
     slug: 'mini-baigneur',
     name: 'Mini Baigneur',
+    age: 'Dès 3 ans',
+    criterion: 'Nage encore avec des brassards',
     image: {
       path: miniBaigneurImg,
-      alt: 'Petit baigneur avec ses lunettes sur la tête tout sourire accroché au bord de la piscine',
+      alt: 'Petit baigneur souriant, lunettes sur la tête, accroché au bord de la piscine',
     },
-    desc: 'Pour les premiers "ploufs" des Mini-Baigneurs, dites <span>« au revoir aux brassards » !</span>. Dès 3 ans, nous vous proposons les réflexes anti-noyade avec <span>« Savoir Se Sauver ! »</span>.',
-    hints: ["Mon enfant nage avec les brassards ?", "Mon enfant ne met pas la tête dans l'eau ?"],
+    desc: 'Pour les premiers «\u00A0ploufs\u00A0» des Mini-Baigneurs, dites «\u00A0au revoir aux brassards\u00A0» ! Dès 3 ans, nous vous proposons les réflexes anti-noyade avec «\u00A0Savoir Se Sauver\u00A0!\u00A0».',
+    hints: [
+      'Mon enfant nage avec les brassards\u00A0?',
+      'Mon enfant ne met pas la tête dans l’eau\u00A0?',
+    ],
   },
   {
     slug: 'petit-baigneur',
     name: 'Petit Baigneur',
+    criterion: 'À l’aise, saute et met la tête sous l’eau',
     image: {
       path: petitBaigneurImg,
-      alt: "Enfant de dos s'apprêtant à sauter dans la piscine",
+      alt: 'Enfant de dos s’apprêtant à sauter dans la piscine',
     },
-    desc: "<span>« Le sourire des enfants »</span> restera toujours notre priorité ! Nous pensons qu'apprendre à nager c'est bien, mais apprendre en s'amusant c'est mieux !",
+    desc: '«\u00A0Le sourire des enfants\u00A0» restera toujours notre priorité ! Nous pensons qu’apprendre à nager c’est bien, mais apprendre en s’amusant c’est mieux !',
     hints: [
-      "Mon enfant est à l'aise dans l'eau ?",
-      'Mon enfant saute seul dans la piscine ?',
-      "Mon enfant met la tête sous l'eau ?",
+      'Mon enfant est à l’aise dans l’eau\u00A0?',
+      'Mon enfant saute seul dans la piscine\u00A0?',
+      'Mon enfant met la tête sous l’eau\u00A0?',
     ],
   },
   {
     slug: 'moyen-baigneur',
     name: 'Moyen Baigneur',
+    criterion: 'Nage quelques mètres sans matériel',
     image: {
       path: moyenBaigneurImg,
-      alt: "Petite fille sous l'eau passant dans un cerceau",
+      alt: 'Petite fille sous l’eau passant dans un cerceau',
     },
-    desc: "Vos enfants sont à l'aise dans l'eau, mais quelques leçons sont nécessaires pour la mise en place des bons mouvements de la brasse et du dos crawlé.",
+    desc: 'Vos enfants sont à l’aise dans l’eau, mais quelques leçons sont nécessaires pour la mise en place des bons mouvements de la brasse et du dos crawlé.',
     hints: [
-      'Mon enfant se débrouille sans matériel ?',
-      'Mon enfant est capable de nager seul sur quelques mètres ?',
+      'Mon enfant se débrouille sans matériel\u00A0?',
+      'Mon enfant est capable de nager seul sur quelques mètres\u00A0?',
     ],
   },
   {
     slug: 'grand-baigneur',
     name: 'Grand Baigneur',
+    criterion: 'Sait nager et veut le crawl',
     image: {
       path: grandBaigneurImg,
       alt: 'Garçon au bord de la piscine portant des palmes',
     },
-    desc: "Laissez-nous confirmer votre nage, travailler le geste juste pour plus d'aisance et de confort. <span>Mise en place des 3 nages codifiées, dos, brasse et crawl.</span>",
-    hints: ["Je sais nager mais je veux améliorer mes nages, en particulier le crawl ?"],
+    desc: 'Laissez-nous confirmer votre nage, travailler le geste juste pour plus d’aisance et de confort. Mise en place des 3 nages codifiées, dos, brasse et crawl.',
+    hints: ['Je sais nager mais je veux améliorer mes nages, en particulier le crawl\u00A0?'],
   },
   {
     slug: 'super-baigneur',
     name: 'Super Baigneur',
+    criterion: 'Vise les quatre nages',
     image: {
       path: superBaigneurImg,
-      alt: "Jeune femme nageant sous l'eau dans une piscine",
+      alt: 'Quatre enfants nagent le crawl dans un bassin, entre deux lignes d’eau',
     },
-    desc: "Je travaille le perfectionnement du crawl, de la brasse et du dos, ainsi que l'initiation au papillon. L'apprentissage se fait de manière progressive, avec des exercices adaptés à l'âge et au niveau de chacun. L'objectif est de développer la technique, la confiance dans l'eau et l'autonomie du baigneur.",
-    hints: ['Objectif 4 nages !'],
+    desc: 'Je travaille le perfectionnement du crawl, de la brasse et du dos, ainsi que l’initiation au papillon. L’apprentissage se fait de manière progressive, avec des exercices adaptés à l’âge et au niveau de chacun. L’objectif est de développer la technique, la confiance dans l’eau et l’autonomie du baigneur.',
+    hints: ['Objectif 4 nages\u00A0!'],
   },
   {
     slug: 'adulte',
     name: 'Adulte',
+    age: 'Tout âge',
+    criterion: 'Veut confirmer sa nage',
     image: {
       path: adulteImg,
-      alt: "Jeune femme nageant sous l'eau dans une piscine",
+      alt: 'Femme adulte au bonnet bleu, dans l’eau, appuyée au bord du bassin',
     },
-    desc: "Laissez-nous confirmer votre nage, travailler le geste juste pour plus d'aisance et de confort.<span> « Il n'y a pas d'âge pour apprendre les 4 nages »</span>. Découvrez ou redécouvrez le plaisir de nager quel que soit votre âge…",
-    hints: ["Je sais nager mais je veux perfectionner ma nage ?"],
+    desc: 'Laissez-nous confirmer votre nage, travailler le geste juste pour plus d’aisance et de confort. «\u00A0Il n’y a pas d’âge pour apprendre les 4 nages\u00A0». Découvrez ou redécouvrez le plaisir de nager quel que soit votre âge…',
+    hints: ['Je sais nager mais je veux perfectionner ma nage\u00A0?'],
   },
 ];
 
