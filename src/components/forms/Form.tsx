@@ -32,21 +32,25 @@ const Form = ({ poolsList = [] }: { poolsList?: PoolItem[] }) => {
   const [shouldScroll, setShouldScroll] = useState(false);
   const formRef = useRef<HTMLDivElement>(null);
 
-  const updateURL = (slug: string) => {
-    const newUrl = `/contact?option=${slug}`;
-    window.history.pushState({}, "", newUrl);
-    setSelectedOption(slug);
-    setShouldScroll(true);
+  const readOption = () => {
+    const option = new URLSearchParams(window.location.search).get("option") ?? "";
+    const known = optionsData.some((item: Option) => item.slug === option);
+    return known ? option : "";
   };
 
   useEffect(() => {
-    const urlParams = new URLSearchParams(window.location.search);
-    const optionFromURL = urlParams.get("option");
-
-    if (optionFromURL) {
-      setSelectedOption(optionFromURL);
-    }
+    const sync = () => setSelectedOption(readOption());
+    sync();
+    window.addEventListener("popstate", sync);
+    return () => window.removeEventListener("popstate", sync);
   }, []);
+
+  const updateURL = (slug: string) => {
+    if (slug === selectedOption) return;
+    window.history.pushState({ option: slug }, "", `/contact?option=${slug}`);
+    setSelectedOption(slug);
+    setShouldScroll(true);
+  };
 
   useEffect(() => {
     if (shouldScroll && formRef.current) {

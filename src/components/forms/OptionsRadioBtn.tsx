@@ -25,9 +25,6 @@ const OptionsRadioBtn: React.FC<OptionsRadioBtnProps> = ({
       className={`${option.className} ${isSelected ? "selected" : ""}`}
     >
       <input
-        onClick={() => {
-          onSelect();
-        }}
         type="radio"
         name="option"
         data-option={option.slug}
