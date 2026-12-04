@@ -1,8 +1,8 @@
 import { z } from 'zod';
 
 const LETTER = /[a-zA-ZÀ-ÿŒœ]/;
-const PERSON = /^[a-zA-ZÀ-ÿŒœ''\- ]+$/;
-const CHILDREN = /^[a-zA-ZÀ-ÿŒœ''\- ,]+$/;
+const PERSON = /^[a-zA-ZÀ-ÿŒœ'’\- ]+$/;
+const CHILDREN = /^[a-zA-ZÀ-ÿŒœ'’\- ,]+$/;
 
 function withLetters(value: string) {
   return LETTER.test(value);
