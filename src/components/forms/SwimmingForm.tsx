@@ -21,7 +21,7 @@ const PARENT_ENFANT = {
   slug: 'parent-enfant',
   name: 'Parent-enfant',
   desc: "Pour les enfants de moins de 3 ans accompagnés d'un parent. Découverte de l'eau en toute sécurité et complicité.",
-  hints: ["Mon enfant a moins de 3 ans ?", "Je souhaite accompagner mon enfant dans l'eau ?"],
+  hints: ['Mon enfant a moins de 3 ans ?', "Je souhaite accompagner mon enfant dans l'eau ?"],
 };
 
 function formatSwimmers(swimmers: { name: string; dob: string; level: string }[]) {
@@ -310,14 +310,14 @@ const SwimmingForm = () => {
               </p>
             )}
           </div>
-          <div className="col-100 ">
+          <div className="col-100 swimmers">
             {Array.from({ length: swimmerCount }, (_, index) => (
-              <div className="fieldgroup" key={`swimmer-${index}`}>
-                <div>
-                  <p className="fieldgroup__title">Baigneur {index + 1}</p>
+              <fieldset className="fieldgroup" key={`swimmer-${index}`}>
+                <legend className="fieldgroup__title">Baigneur {index + 1}</legend>
+                <div className="fieldgroup__fields">
                   <div className={`form__field ${errors?.swimmers?.[index]?.name ? 'error' : ''}`}>
                     <label htmlFor={`swimmers.${index}.name`}>
-                      Nom du nageur {index + 1} <span className="required">*</span>
+                      Nom <span className="required">*</span>
                     </label>
                     <input
                       type="text"
@@ -338,7 +338,7 @@ const SwimmingForm = () => {
                   </div>
                   <div className={`form__field ${errors?.swimmers?.[index]?.dob ? 'error' : ''}`}>
                     <label htmlFor={`swimmers.${index}.dob`}>
-                      Date de naissance du nageur {index + 1} <span className="required">*</span>
+                      Date de naissance <span className="required">*</span>
                     </label>
                     <input
                       type="date"
@@ -360,14 +360,16 @@ const SwimmingForm = () => {
                   </div>
                   <div className={`form__field ${errors?.swimmers?.[index]?.level ? 'error' : ''}`}>
                     <label htmlFor={`swimmers.${index}.level`}>
-                      Niveau du nageur {index + 1} <span className="required">*</span>
+                      Niveau <span className="required">*</span>
                     </label>
                     <select
                       id={`swimmers.${index}.level`}
                       aria-required="true"
                       aria-invalid={!!errors?.swimmers?.[index]?.level}
                       aria-describedby={
-                        errors?.swimmers?.[index]?.level ? `swimmer-${index}-level-error` : undefined
+                        errors?.swimmers?.[index]?.level
+                          ? `swimmer-${index}-level-error`
+                          : undefined
                       }
                       {...register(`swimmers.${index}.level` as const)}
                     >
@@ -390,8 +392,8 @@ const SwimmingForm = () => {
                       const info = getLevelInfo(levelByIndex[index]!);
                       if (!info) return null;
                       return (
-                        <div className="level-detail">
-                          <div className="level-detail__header" aria-hidden="true">
+                        <details className="level-detail">
+                          <summary className="level-detail__header">
                             <svg
                               xmlns="http://www.w3.org/2000/svg"
                               width="16"
@@ -402,13 +404,29 @@ const SwimmingForm = () => {
                               strokeWidth="2"
                               strokeLinecap="round"
                               strokeLinejoin="round"
+                              aria-hidden="true"
                             >
                               <circle cx="12" cy="12" r="10" />
                               <path d="M12 16v-4" />
                               <path d="M12 8h.01" />
                             </svg>
                             <span>Aide au choix du niveau</span>
-                          </div>
+                            <svg
+                              className="level-detail__chevron"
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="16"
+                              height="16"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="m6 9 6 6 6-6" />
+                            </svg>
+                          </summary>
                           <p dangerouslySetInnerHTML={{ __html: info.desc }} />
                           <span className="level-detail__label">Ce niveau correspond si :</span>
                           <ul className="level-detail__hints">
@@ -433,11 +451,11 @@ const SwimmingForm = () => {
                               </li>
                             ))}
                           </ul>
-                        </div>
+                        </details>
                       );
                     })()}
                 </div>
-              </div>
+              </fieldset>
             ))}
           </div>
         </fieldset>

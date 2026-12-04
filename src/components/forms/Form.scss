@@ -77,7 +77,7 @@
       background-color: var(--color-white);
     }
 
-    button[type="submit"] {
+    button[type='submit'] {
       margin-top: 0;
     }
   }
@@ -155,7 +155,7 @@
           display: flex;
 
           &::before {
-            content: "";
+            content: '';
             display: inline-block;
             width: 1rem;
             height: 1rem;
@@ -172,91 +172,78 @@
     *.col-100 {
       flex: 0 0 100%;
     }
+    /* Les baigneurs dépendent du champ « Nombre de nageurs » : retrait et filet pour le montrer. */
+    .swimmers {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      padding-left: var(--space-xs);
+      border-left: 2px solid var(--color-dark-gray);
+
+      @media screen and (min-width: 768px) {
+        padding-left: var(--space-sm);
+      }
+    }
+
     .fieldgroup {
-      position: relative;
+      margin: 0;
+      min-width: 0;
       padding: var(--space-sm);
       background-color: var(--color-white);
       border: none;
       border-radius: var(--regular-border-radius);
-      overflow: hidden;
-      margin-bottom: var(--space-sm);
-
-      &::before {
-        content: "";
-        position: absolute;
-        top: var(--space-sm);
-        left: var(--space-sm);
-        width: 5.5rem;
-        height: 5.5rem;
-        background-repeat: no-repeat;
-        background-position: center;
-        background-size: contain;
-        opacity: 1;
-        z-index: 2;
-        pointer-events: none;
-      }
-
-      @media screen and (max-width: 576px) {
-        &::before {
-          width: 4rem;
-          height: 4rem;
-        }
-      }
-
-      &:first-child::before {
-        background-image: url("../../assets/images/icons/single.svg");
-      }
-      &:nth-child(2)::before {
-        background-image: url("../../assets/images/icons/duo.svg");
-      }
-      &:nth-child(3)::before {
-        background-image: url("../../assets/images/icons/trio.svg");
-      }
 
       &__title {
-        font-family: var(--ff-pacifico);
-        font-size: var(--fs-md);
-        color: var(--color-primary);
-        margin: 0;
-        margin-bottom: var(--space-sm);
-        grid-column: 1 / span 2;
-        padding-left: 6.75rem;
-        min-height: 5.5rem;
+        /* float : sort la legend du bord du fieldset pour qu'elle suive le padding. */
+        float: left;
+        width: 100%;
         display: flex;
         align-items: center;
+        gap: var(--space-xs);
+        padding: 0;
+        margin: 0 0 var(--space-sm);
+        font-family: var(--ff-pacifico);
+        font-size: var(--fs-md);
+        line-height: 1.25;
+        color: var(--color-primary);
 
-        @media screen and (max-width: 576px) {
-          padding-left: 5rem;
-          min-height: 4rem;
+        /* Icône décorative : les baigneurs précédents sont grisés dans duo/trio.svg. */
+        &::after {
+          content: '';
+          flex-shrink: 0;
+          /* Le SVG a beaucoup de marge interne : on l'agrandit sans gonfler la ligne de titre. */
+          width: 4.5rem;
+          height: 4.5rem;
+          margin-block: -1.25rem;
+          margin-left: calc(-1 * var(--space-2xs));
+          background: url('../../assets/images/icons/single.svg') center / contain no-repeat;
         }
       }
+      &:nth-child(2) .fieldgroup__title::after {
+        background-image: url('../../assets/images/icons/duo.svg');
+      }
+      &:nth-child(3) .fieldgroup__title::after {
+        background-image: url('../../assets/images/icons/trio.svg');
+      }
 
-      & > * {
+      &__fields {
+        clear: both;
         display: flex;
         flex-direction: column;
         gap: var(--form-gap);
-        position: relative;
-        z-index: 1;
 
         @media screen and (min-width: 767px) {
           display: grid;
-          grid-gap: var(--form-gap);
-          grid-template-columns: calc(50% - calc(var(--form-gap) / 2)) calc(
-              50% - calc(var(--form-gap) / 2)
-            );
-        }
+          grid-template-columns: repeat(2, minmax(0, 1fr));
 
-        & > .form__field {
-          &:nth-child(2) {
-            @media screen and (min-width: 767px) {
-              grid-column: 1 / span 2;
-            }
+          & > .form__field:first-child {
+            grid-column: 1 / -1;
           }
         }
       }
     }
 
-    input:not([name="option"]),
+    input:not([name='option']),
     textarea,
     select {
       width: 100%;
@@ -430,10 +417,22 @@
         display: flex;
         align-items: center;
         gap: var(--space-3xs);
+        min-height: 2.75rem;
+        cursor: pointer;
+        list-style: none;
         background-color: var(--color-bg-light-alt);
         margin: calc(-1 * var(--space-xs)) calc(-1 * var(--space-xs)) var(--space-xs);
         padding: var(--space-2xs) var(--space-xs);
         border-radius: var(--small-border-radius) var(--small-border-radius) 0 0;
+
+        &::-webkit-details-marker {
+          display: none;
+        }
+
+        &:focus-visible {
+          outline: 2px solid var(--color-primary);
+          outline-offset: -2px;
+        }
 
         span {
           font-size: 0.75rem;
@@ -447,6 +446,24 @@
           flex-shrink: 0;
           color: var(--color-secondary);
         }
+      }
+
+      &__chevron {
+        margin-left: auto;
+        transition: transform 0.2s ease-out;
+
+        @media (prefers-reduced-motion: reduce) {
+          transition: none;
+        }
+      }
+
+      &[open] .level-detail__chevron {
+        transform: rotate(180deg);
+      }
+
+      &:not([open]) .level-detail__header {
+        margin-bottom: calc(-1 * var(--space-xs));
+        border-radius: var(--small-border-radius);
       }
 
       p {
@@ -523,7 +540,7 @@
         input + label::before {
           border: 2px solid var(--color-primary);
           background-color: var(--color-white);
-          content: "";
+          content: '';
           height: 1.5rem;
           left: 0;
           position: absolute;
@@ -532,7 +549,7 @@
           border-radius: 6px;
         }
         input + label::after {
-          content: "";
+          content: '';
           height: 1.5rem;
           width: 1.5rem;
           left: 0;
@@ -540,7 +557,7 @@
           position: absolute;
           top: 0;
           background-color: var(--color-primary);
-          background-image: url("../../assets/images/icons/check.svg");
+          background-image: url('../../assets/images/icons/check.svg');
           background-repeat: no-repeat;
           background-position: center;
           background-size: 1.5rem;
