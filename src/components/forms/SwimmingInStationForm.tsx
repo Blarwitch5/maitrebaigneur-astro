@@ -1,16 +1,11 @@
+import type { ReactNode } from "react";
+
 import data from '../../assets/data/data.json';
 import "./Form.scss";
 
-interface PoolItem {
-  name: string;
-  href: string;
-  imageSrc: string;
-  imageAlt: string;
-}
-
 const reservationLink = data.reservationLink;
 
-const SwimmingInStationForm = ({ poolsList = [] }: { poolsList?: PoolItem[] }) => {
+const SwimmingInStationForm = ({ pools }: { pools?: ReactNode }) => {
   return (
     <fieldset className="form__section no-inputs" id="swimming-station">
       <legend>Cours de natation en bassin d'apprentissage</legend>
@@ -28,21 +23,12 @@ const SwimmingInStationForm = ({ poolsList = [] }: { poolsList?: PoolItem[] }) =
       >
         Je réserve maintenant
       </a>
-      {poolsList.length > 0 && (
+      {pools ? (
         <div className="pools">
           <h3>Nos bassins d'apprentissage</h3>
-          <ul>
-            {poolsList.map((item) => (
-              <li key={item.name}>
-                <a href={item.href}>
-                  <img loading="lazy" src={item.imageSrc} alt={item.imageAlt} />
-                  <span>{item.name}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          {pools}
         </div>
-      )}
+      ) : null}
     </fieldset>
   );
 };

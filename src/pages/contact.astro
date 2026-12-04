@@ -27,10 +27,9 @@ const page = {
 };
 
 import Form from '@components/forms/Form.tsx';
-import pools from '@assets/data/pools.ts';
-const poolsList = pools
-  .filter((p) => p.name !== 'Domicile')
-  .map((p) => ({ name: p.name, href: p.href, imageSrc: p.image.path.src, imageAlt: p.image.alt }));
+import PoolList from '@components/widgets/PoolList.astro';
+
+const initialOption = Astro.url.searchParams.get('option') ?? '';
 ---
 
 <BaseLayout title={page.title} description={page.description}>
@@ -52,7 +51,9 @@ const poolsList = pools
           Vous êtes au bon endroit, n'hésitez pas à nous écrire quelques lignes, nous les lirons
           toutes !
         </p>
-        <Form client:visible poolsList={poolsList} />
+        <Form client:visible initialOption={initialOption}>
+          <PoolList slot='stationPools' variant='on-light' exclude={['Domicile']} />
+        </Form>
       </div>
     </section>
   </Main>

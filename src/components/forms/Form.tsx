@@ -20,15 +20,19 @@ interface Option {
   formComponent: string;
 }
 
-interface PoolItem {
-  name: string;
-  href: string;
-  imageSrc: string;
-  imageAlt: string;
-}
+const STATION_SLUG = "lecons-de-natation-en-station";
 
-const Form = ({ poolsList = [] }: { poolsList?: PoolItem[] }) => {
-  const [selectedOption, setSelectedOption] = useState<string>("");
+const Form = ({
+  stationPools,
+  initialOption = "",
+}: {
+  stationPools?: React.ReactNode;
+  initialOption?: string;
+}) => {
+  const knownOption = (slug: string) =>
+    optionsData.some((item: Option) => item.slug === slug) ? slug : "";
+
+  const [selectedOption, setSelectedOption] = useState(knownOption(initialOption));
   const [shouldScroll, setShouldScroll] = useState(false);
   const formRef = useRef<HTMLDivElement>(null);
 
@@ -65,7 +69,7 @@ const Form = ({ poolsList = [] }: { poolsList?: PoolItem[] }) => {
   const renderFormComponent = (componentName: string): JSX.Element | null => {
     switch (componentName) {
       case "SwimminginstationForm":
-        return <SwimminginstationForm poolsList={poolsList} />;
+        return null;
       case "BabySwimmerForm":
         return <BabySwimmerForm />;
       case "SwimmingForm":
@@ -102,12 +106,23 @@ const Form = ({ poolsList = [] }: { poolsList?: PoolItem[] }) => {
       </fieldset>
 
       {optionsData
-        .filter((option: Option) => selectedOption === option.slug)
+        .filter(
+          (option: Option) =>
+            selectedOption === option.slug && option.slug !== STATION_SLUG
+        )
         .map((option: Option) => (
           <div key={option.slug} ref={formRef} className="form__selected">
             {renderFormComponent(option.formComponent)}
           </div>
         ))}
+
+      <div
+        hidden={selectedOption !== STATION_SLUG}
+        ref={selectedOption === STATION_SLUG ? formRef : undefined}
+        className={selectedOption === STATION_SLUG ? "form__selected" : undefined}
+      >
+        <SwimminginstationForm pools={stationPools} />
+      </div>
     </>
   );
 };

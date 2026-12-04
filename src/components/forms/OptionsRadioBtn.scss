@@ -11,7 +11,7 @@
     height: 200%;
     z-index: 1;
     top: 50%;
-    left: -1rem;
+    left: calc(var(--space-base) * -1);
     transform: translateY(-50%);
     opacity: 0.05;
     background-repeat: no-repeat;
@@ -20,13 +20,19 @@
   }
 
   &:hover {
-    box-shadow: 0 10px 15px -3px hsla(var(--link-color-primary-hsl), 0.3),
-      0 4px 6px -4px hsla(var(--link-color-primary-hsl), 0.3);
+    .card__title {
+      background-color: var(--color-bg-light);
+    }
   }
 
   &.selected {
+    &::before {
+      opacity: 0.14;
+    }
+
     .card__title {
       border: var(--radio-border-width) solid var(--color-primary);
+      background-color: var(--color-bg-light);
     }
     &:hover {
       .card__title {
@@ -121,9 +127,9 @@
   display: flex;
   flex-direction: column;
   padding-block: var(--card-padding);
-  padding-inline: var(--card-padding) 4.5rem;
+  padding-inline: var(--card-padding) var(--space-2xl);
 
-  transition: border-color 0.2s ease-out;
+  transition: border-color 0.2s ease-out, background-color 0.2s ease-out;
 }
 
 .card:has(.radio:focus-visible) {
