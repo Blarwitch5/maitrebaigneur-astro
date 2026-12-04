@@ -8,9 +8,15 @@ import SubmitBtn from './SubmitBtn.tsx';
 import Notice from '@components/ui/notice/Notice.tsx';
 import HoneyPot from '@components/forms/HoneyPot/HoneyPot.tsx';
 import SubmissionStatusModal from '@components/forms/SubmissionStatusModal/SubmissionStatusModal.tsx';
-import { FORMCARRY_ENDPOINTS, submitForm, validateEndpoints } from '../../utils/formcarry.js';
+import { emptySwimmer, swimmingSchema, todayIsoDate } from './schema.ts';
+import { FORMCARRY_ENDPOINTS, hasFormEndpoint, submitIfHuman } from '../../utils/formcarry.ts';
 
-const LEVEL_SLUGS = [...levels.map((l) => l.slug), 'parent-enfant'] as const;
+const LEVEL_SLUGS = [...levels.map((level) => level.slug), 'parent-enfant'] as const;
+const schema = swimmingSchema(LEVEL_SLUGS);
+
+type SwimmingInput = z.input<typeof schema>;
+type SwimmingOutput = z.output<typeof schema>;
+
 const PARENT_ENFANT = {
   slug: 'parent-enfant',
   name: 'Parent-enfant',
@@ -18,130 +24,34 @@ const PARENT_ENFANT = {
   hints: ["Mon enfant a moins de 3 ans ?", "Je souhaite accompagner mon enfant dans l'eau ?"],
 };
 
-const swimmerSchema = z.object({
-  name: z
-    .string()
-    .min(2, 'Le nom doit contenir minimum 2 lettres.')
-    .max(50, 'Le nom ne doit pas excéder 50 lettres.')
-    .regex(
-      /^[a-zA-ZÀ-ÿ\- ]+$/,
-      'Le nom ne doit contenir que des lettres, des tirets (-) et/ou des espaces'
-    ),
-  dob: z
-    .string()
-    .min(10, "La date de naissance doit être au format date (ex. 'jj/mm/aaaa')")
-    .regex(
-      /^\d{4}-\d{2}-\d{2}$/,
-      "La date de naissance doit être au format date (ex. 'jj/mm/aaaa')"
-    ),
-  level: z
-    .string()
-    .refine((value) => value !== '' && value !== undefined, {
-      message: 'Veuillez sélectionner un niveau.',
-    })
-    .refine((value) => (LEVEL_SLUGS as readonly string[]).includes(value), {
-      message: 'Niveau invalide.',
-    }),
-});
-const SwimmingFormSchema = z.object({
-  name: z
-    .string()
-    .min(2, { message: 'Le nom doit contenir minimum 2 lettres.' })
-    .max(30, {
-      message: 'Le nom ne doit pas excéder 30 lettres.',
-    })
-    .regex(
-      /^[a-zA-ZÀ-ÿ\- ]+$/,
-      'Le nom ne doit contenir que des lettres, des tirets (-) et/ou des espaces'
-    ),
-  firstName: z
-    .string()
-    .min(2, { message: 'Le prénom doit contenir minimum 2 lettres.' })
-    .max(30, {
-      message: 'Le prénom ne doit pas excéder 30 lettres.',
-    })
-    .regex(/^[a-zA-ZÀ-ÿ\- ]+$/, 'Le prénom ne doit contenir que des lettres, des tirets (-) et/ou des espaces'),
-  email: z.string().email({
-    message: 'Email invalide. Veuillez entrer une adresse mail valide',
-  }),
-  tel: z
-    .string()
-    .min(7, {
-      message: 'Le numéro de téléphone doit contenir 10 chiffres ou plus',
-    })
-    .max(15, {
-      message: 'Le numéro de téléphone ne doit pas excéder 15 caractères.',
-    })
-    .regex(
-      /^\+?[0-9]+$/,
-      "Le numéro de téléphone ne doit contenir que des chiffres et/ou le signe + pour l'indicatif du pays"
-    ),
-  address: z
-    .string()
-    .min(4, { message: "L'adresse doit contenir un minimum de 4 caractères." })
-    .max(100, { message: "L'adresse ne peut pas excéder 100 caractères" })
-    .regex(
-      /^[a-zA-ZÀ-ÿ0-9,'\- ]+$/,
-      "L'adresse ne peut contenir que des lettres, chiffres, apostrophes et des tirets (-)"
-    ),
-  zipCode: z
-    .string()
-    .min(4, { message: 'Le code postal doit avoir un minimum de 4 chiffres.' })
-    .max(5, { message: 'Le code postal ne doit pas excéder 5 chiffres.' })
-    .regex(/^[0-9]+$/, 'Le code postal doit être composé de chiffres uniquement;')
-    .refine((value) => value.startsWith('13') || value.startsWith('84'), {
-      message: 'Seules les adresses des départements 13 et 84 sont acceptées.',
-    }),
-  city: z
-    .string()
-    .min(2, {
-      message: 'La nom de la ville doit contenir un minimum de 2 caractères.',
-    })
-    .max(35, {
-      message: 'Le nom de la ville ne doit pas excéder 35 caractères',
-    })
-    .regex(
-      /^[a-zA-ZÀ-ÿ\- ]+$/,
-      'Le nom de la ville ne peut contenir que des lettres, des tirets (-) et des espaces'
-    ),
-
-  dispo: z.string().min(10, {
-    message: 'Les informations sur les disponibilités doivent contenir un minimum de 10 caractères.',
-  }),
-  numSwimmers: z.enum(['1', '2', '3']),
-  swimmers: z.array(swimmerSchema),
-  rgpd: z.boolean().refine((value) => value === true, {
-    message: "Vous devez accepter les conditions d'utilisation.",
-  }),
-  honeypot: z.string().refine((value) => value === '', {
-    message: 'Honey pot doit être vide.',
-  }),
-});
-
-type SwimmingFormInput = z.infer<typeof SwimmingFormSchema>;
+function formatSwimmers(swimmers: { name: string; dob: string; level: string }[]) {
+  return swimmers
+    .map((swimmer, index) =>
+      [
+        `Baigneur ${index + 1}:`,
+        `- Nom: ${swimmer.name}`,
+        `- Date de naissance: ${swimmer.dob}`,
+        `- Niveau: ${swimmer.level}`,
+      ].join('\n')
+    )
+    .join('\n\n');
+}
 
 const SwimmingForm = () => {
-  // Vérification des endpoints
-  if (!validateEndpoints()) {
-    return (
-      <div className="error-message">
-        <p>Configuration des endpoints FormCarry manquante. Veuillez contacter l'administrateur.</p>
-      </div>
-    );
-  }
-
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isSubmissionSuccessful, setIsSubmissionSuccessful] = useState(false);
-  const [numSwimmers, setNumSwimmers] = useState(1);
 
   const {
     register,
     handleSubmit,
     watch,
+    getValues,
+    setValue,
     formState: { errors, isSubmitting },
     reset,
-  } = useForm<SwimmingFormInput>({
-    resolver: zodResolver(SwimmingFormSchema),
+  } = useForm<SwimmingInput, unknown, SwimmingOutput>({
+    resolver: zodResolver(schema),
+    shouldUnregister: true,
     defaultValues: {
       name: '',
       firstName: '',
@@ -151,70 +61,39 @@ const SwimmingForm = () => {
       city: '',
       tel: '',
       dispo: '',
-      swimmers: [{ name: '', dob: '', level: '' }],
+      numSwimmers: '1',
+      swimmers: [emptySwimmer],
       honeypot: '',
       rgpd: false,
     },
   });
-  const watchedSwimmers = watch('swimmers');
 
-  const onSubmit = async (data: SwimmingFormInput) => {
-    try {
-      // Create a formatted list of swimmers
-      const formattedSwimmersList = data.swimmers.map((swimmer, index) => {
-        return `
-          Baigneur ${index + 1}:\n
-          - Nom: ${swimmer.name}\n
-          - Date de naissance: ${swimmer.dob}\n
-          - Niveau: ${swimmer.level}\n
-       
-        `;
-      });
+  const swimmerCount = Number(watch('numSwimmers') || '1');
+  const level0 = watch('swimmers.0.level');
+  const level1 = watch('swimmers.1.level');
+  const level2 = watch('swimmers.2.level');
+  const levelByIndex = [level0, level1, level2];
 
-      const formattedSwimmers = formattedSwimmersList.join('\n');
+  const { onChange: onNumChange, ...numField } = register('numSwimmers');
 
-      const formattedData = {
-        ...data,
-        swimmers: formattedSwimmers,
-      };
+  const handleNumChange = async (event: React.ChangeEvent<HTMLSelectElement>) => {
+    await onNumChange(event);
+    const nextCount = Number(event.target.value);
+    const current = getValues('swimmers');
+    const next = Array.from({ length: nextCount }, (_, index) => current[index] ?? emptySwimmer);
+    setValue('swimmers', next);
+  };
 
-      if (!FORMCARRY_ENDPOINTS.SWIMMING) {
-        console.error('Endpoint SWIMMING manquant');
-        setIsSubmissionSuccessful(false);
-        setIsModalOpen(true);
-        return;
-      }
-
-      const result = await submitForm(FORMCARRY_ENDPOINTS.SWIMMING, formattedData);
-
-      if (result.success) {
-        setIsSubmissionSuccessful(true);
-        reset();
-      } else {
-        console.error('Erreur de soumission:', result.error);
-        setIsSubmissionSuccessful(false);
-      }
-      setIsModalOpen(true);
-    } catch (error) {
-      console.error('Erreur lors de la soumission:', error);
-      setIsSubmissionSuccessful(false);
-      setIsModalOpen(true);
-    }
+  const onSubmit = async (data: SwimmingOutput) => {
+    const payload = { ...data, swimmers: formatSwimmers(data.swimmers) };
+    const status = await submitIfHuman(FORMCARRY_ENDPOINTS.SWIMMING, payload);
+    setIsSubmissionSuccessful(status !== 'failed');
+    if (status !== 'failed') reset();
+    setIsModalOpen(true);
   };
 
   const closeModal = () => {
     setIsModalOpen(false);
-  };
-
-  const handleFormSubmit = (data: SwimmingFormInput) => {
-    if (data.honeypot !== '') {
-      return;
-    }
-    onSubmit(data);
-  };
-
-  const handleNumSwimmersChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    setNumSwimmers(Number.parseInt(e.target.value, 10));
   };
 
   const getLevelInfo = (slug: string) => {
@@ -222,11 +101,19 @@ const SwimmingForm = () => {
     return levels.find((l) => l.slug === slug) ?? null;
   };
 
+  if (!hasFormEndpoint('SWIMMING')) {
+    return (
+      <div className="error-message">
+        <p>Configuration des endpoints FormCarry manquante. Veuillez contacter l'administrateur.</p>
+      </div>
+    );
+  }
+
   return (
     <>
       <form
         method="POST"
-        onSubmit={handleSubmit(handleFormSubmit)}
+        onSubmit={handleSubmit(onSubmit)}
         autoComplete="on"
         aria-labelledby="swimming-lessons-legend"
       >
@@ -283,13 +170,14 @@ const SwimmingForm = () => {
             <input
               id="tel"
               type="tel"
+              inputMode="tel"
               aria-required="true"
               aria-invalid={!!errors.tel}
               aria-describedby={`tel-hint${errors.tel ? ' tel-error' : ''}`}
               {...register('tel')}
               autoComplete="tel"
             />
-            <small id="tel-hint">Exemple: +33612121212, 0033612121212 ou 0612121212</small>
+            <small id="tel-hint">Exemple : 06 12 12 12 12 ou +33 6 12 12 12 12</small>
             {errors?.tel?.message && (
               <p id="tel-error" className="error-message" role="alert">
                 {errors.tel.message}
@@ -304,6 +192,7 @@ const SwimmingForm = () => {
             <input
               id="email"
               type="email"
+              spellCheck={false}
               aria-required="true"
               aria-invalid={!!errors.email}
               aria-describedby={errors.email ? 'email-error' : undefined}
@@ -346,6 +235,8 @@ const SwimmingForm = () => {
               placeholder="13100"
               type="text"
               pattern="\d{5}"
+              inputMode="numeric"
+              maxLength={5}
               aria-required="true"
               aria-invalid={!!errors.zipCode}
               aria-describedby={`zipCode-hint${errors.zipCode ? ' zipCode-error' : ''}`}
@@ -406,130 +297,148 @@ const SwimmingForm = () => {
             message="Nous ne garantissons pas la réservation de vos créneaux mais nous
           ferons de notre mieux pour vous répondre favorablement."
           />
-          {/* Select field for the number of swimmers */}
-          <div className="form__field col-100">
+          <div className={`form__field col-100 ${errors.numSwimmers ? 'error' : ''}`}>
             <label htmlFor="numSwimmers">Nombre de nageurs</label>
-            <select
-              id="numSwimmers"
-              {...register('numSwimmers')}
-              onChange={handleNumSwimmersChange}
-              value={numSwimmers}
-            >
+            <select id="numSwimmers" {...numField} onChange={handleNumChange}>
               <option value="1">1 nageur</option>
               <option value="2">2 nageurs</option>
               <option value="3">3 nageurs</option>
             </select>
+            {errors.numSwimmers?.message && (
+              <p id="numSwimmers-error" className="error-message" role="alert">
+                {errors.numSwimmers.message}
+              </p>
+            )}
           </div>
           <div className="col-100 ">
-            {[0, 1, 2].map(
-              (index) =>
-                index < numSwimmers && (
-                  <div className="fieldgroup" key={`swimmer-${index}`}>
-                    <div>
-                      <p className="fieldgroup__title">Baigneur {index + 1}</p>
-                      <div
-                        className={`form__field ${errors?.swimmers?.[index]?.name ? 'error' : ''}`}
-                      >
-                        <label htmlFor={`swimmers.${index}.name`}>
-                          Nom du nageur {index + 1} <span className="required">*</span>
-                        </label>
-                        <input
-                          type="text"
-                          id={`swimmers.${index}.name`}
-                          aria-required="true"
-                          aria-invalid={!!errors?.swimmers?.[index]?.name}
-                          aria-describedby={errors?.swimmers?.[index]?.name ? `swimmer-${index}-name-error` : undefined}
-                          {...register(`swimmers.${index}.name`)}
-                          autoComplete="name"
-                        />
-                        {errors?.swimmers?.[index]?.name && (
-                          <p id={`swimmer-${index}-name-error`} className="error-message" role="alert">
-                            {errors?.swimmers?.[index]?.name?.message ?? ''}
-                          </p>
-                        )}
-                      </div>
-                      <div
-                        className={`form__field ${errors?.swimmers?.[index]?.dob ? 'error' : ''}`}
-                      >
-                        <label htmlFor={`swimmers.${index}.dob`}>
-                          Date de naissance du nageur {index + 1} <span className="required">*</span>
-                        </label>
-                        <input
-                          type="date"
-                          id={`swimmers.${index}.dob`}
-                          aria-required="true"
-                          aria-invalid={!!errors?.swimmers?.[index]?.dob}
-                          aria-describedby={errors?.swimmers?.[index]?.dob ? `swimmer-${index}-dob-error` : undefined}
-                          max={new Date().toISOString().split('T')[0]}
-                          {...register(`swimmers.${index}.dob` as const)}
-                          autoComplete="bday"
-                        />
-                        {errors?.swimmers?.[index]?.dob && (
-                          <p id={`swimmer-${index}-dob-error`} className="error-message" role="alert">
-                            {errors.swimmers?.[index]?.dob?.message}
-                          </p>
-                        )}
-                      </div>
-                      <div
-                        className={`form__field ${errors?.swimmers?.[index]?.level ? 'error' : ''}`}
-                      >
-                        <label htmlFor={`swimmers.${index}.level`}>
-                          Niveau du nageur {index + 1} <span className="required">*</span>
-                        </label>
-                        <select
-                          id={`swimmers.${index}.level`}
-                          aria-required="true"
-                          aria-invalid={!!errors?.swimmers?.[index]?.level}
-                          aria-describedby={errors?.swimmers?.[index]?.level ? `swimmer-${index}-level-error` : undefined}
-                          {...register(`swimmers.${index}.level` as const)}
-                        >
-                          <option value="">-- Sélectionner un niveau --</option>
-                          {levels.map((level) => (
-                            <option key={level.slug} value={level.slug}>
-                              {level.name}
-                            </option>
-                          ))}
-                          <option value="parent-enfant">Parent-enfant (moins de 3 ans)</option>
-                        </select>
-                        {errors?.swimmers?.[index]?.level && (
-                          <p id={`swimmer-${index}-level-error`} className="error-message" role="alert">
-                            {errors?.swimmers?.[index]?.level?.message ?? ''}
-                          </p>
-                        )}
-                      </div>
-                      {watchedSwimmers?.[index]?.level && (() => {
-                        const info = getLevelInfo(watchedSwimmers[index].level);
-                        if (!info) return null;
-                        return (
-                          <div className="level-detail">
-                            <div className="level-detail__header" aria-hidden="true">
-                              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                <circle cx="12" cy="12" r="10"/>
-                                <path d="M12 16v-4"/>
-                                <path d="M12 8h.01"/>
-                              </svg>
-                              <span>Aide au choix du niveau</span>
-                            </div>
-                            <p dangerouslySetInnerHTML={{ __html: info.desc }} />
-                            <span className="level-detail__label">Ce niveau correspond si :</span>
-                            <ul className="level-detail__hints">
-                              {info.hints.map((hint) => (
-                                <li key={hint}>
-                                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                    <path d="M18 6 7 17l-5-5"/>
-                                    <path d="m22 10-7.5 7.5L13 16"/>
-                                  </svg>
-                                  {hint}
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        );
-                      })()}
-                    </div>
+            {Array.from({ length: swimmerCount }, (_, index) => (
+              <div className="fieldgroup" key={`swimmer-${index}`}>
+                <div>
+                  <p className="fieldgroup__title">Baigneur {index + 1}</p>
+                  <div className={`form__field ${errors?.swimmers?.[index]?.name ? 'error' : ''}`}>
+                    <label htmlFor={`swimmers.${index}.name`}>
+                      Nom du nageur {index + 1} <span className="required">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id={`swimmers.${index}.name`}
+                      aria-required="true"
+                      aria-invalid={!!errors?.swimmers?.[index]?.name}
+                      aria-describedby={
+                        errors?.swimmers?.[index]?.name ? `swimmer-${index}-name-error` : undefined
+                      }
+                      {...register(`swimmers.${index}.name`)}
+                      autoComplete="name"
+                    />
+                    {errors?.swimmers?.[index]?.name && (
+                      <p id={`swimmer-${index}-name-error`} className="error-message" role="alert">
+                        {errors?.swimmers?.[index]?.name?.message ?? ''}
+                      </p>
+                    )}
                   </div>
-                )
-            )}
+                  <div className={`form__field ${errors?.swimmers?.[index]?.dob ? 'error' : ''}`}>
+                    <label htmlFor={`swimmers.${index}.dob`}>
+                      Date de naissance du nageur {index + 1} <span className="required">*</span>
+                    </label>
+                    <input
+                      type="date"
+                      id={`swimmers.${index}.dob`}
+                      aria-required="true"
+                      aria-invalid={!!errors?.swimmers?.[index]?.dob}
+                      aria-describedby={
+                        errors?.swimmers?.[index]?.dob ? `swimmer-${index}-dob-error` : undefined
+                      }
+                      max={todayIsoDate()}
+                      {...register(`swimmers.${index}.dob` as const)}
+                      autoComplete="bday"
+                    />
+                    {errors?.swimmers?.[index]?.dob && (
+                      <p id={`swimmer-${index}-dob-error`} className="error-message" role="alert">
+                        {errors.swimmers?.[index]?.dob?.message}
+                      </p>
+                    )}
+                  </div>
+                  <div className={`form__field ${errors?.swimmers?.[index]?.level ? 'error' : ''}`}>
+                    <label htmlFor={`swimmers.${index}.level`}>
+                      Niveau du nageur {index + 1} <span className="required">*</span>
+                    </label>
+                    <select
+                      id={`swimmers.${index}.level`}
+                      aria-required="true"
+                      aria-invalid={!!errors?.swimmers?.[index]?.level}
+                      aria-describedby={
+                        errors?.swimmers?.[index]?.level ? `swimmer-${index}-level-error` : undefined
+                      }
+                      {...register(`swimmers.${index}.level` as const)}
+                    >
+                      <option value="">-- Sélectionner un niveau --</option>
+                      {levels.map((level) => (
+                        <option key={level.slug} value={level.slug}>
+                          {level.name}
+                        </option>
+                      ))}
+                      <option value="parent-enfant">Parent-enfant (moins de 3 ans)</option>
+                    </select>
+                    {errors?.swimmers?.[index]?.level && (
+                      <p id={`swimmer-${index}-level-error`} className="error-message" role="alert">
+                        {errors?.swimmers?.[index]?.level?.message ?? ''}
+                      </p>
+                    )}
+                  </div>
+                  {levelByIndex[index] &&
+                    (() => {
+                      const info = getLevelInfo(levelByIndex[index]!);
+                      if (!info) return null;
+                      return (
+                        <div className="level-detail">
+                          <div className="level-detail__header" aria-hidden="true">
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="16"
+                              height="16"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            >
+                              <circle cx="12" cy="12" r="10" />
+                              <path d="M12 16v-4" />
+                              <path d="M12 8h.01" />
+                            </svg>
+                            <span>Aide au choix du niveau</span>
+                          </div>
+                          <p dangerouslySetInnerHTML={{ __html: info.desc }} />
+                          <span className="level-detail__label">Ce niveau correspond si :</span>
+                          <ul className="level-detail__hints">
+                            {info.hints.map((hint) => (
+                              <li key={hint}>
+                                <svg
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  width="16"
+                                  height="16"
+                                  viewBox="0 0 24 24"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  strokeWidth="2.5"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  aria-hidden="true"
+                                >
+                                  <path d="M18 6 7 17l-5-5" />
+                                  <path d="m22 10-7.5 7.5L13 16" />
+                                </svg>
+                                {hint}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      );
+                    })()}
+                </div>
+              </div>
+            ))}
           </div>
         </fieldset>
         <fieldset className="form__section rgpd" id="rgpd-section">
