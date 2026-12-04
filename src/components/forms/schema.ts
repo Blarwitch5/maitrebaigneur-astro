@@ -14,7 +14,10 @@ export function personName(max: number, label = 'Le nom') {
     .trim()
     .min(2, `${label} doit contenir minimum 2 lettres.`)
     .max(max, `${label} ne doit pas dépasser ${max} caractères.`)
-    .regex(PERSON, `${label} ne peut contenir que des lettres, des espaces, des apostrophes ou des tirets.`)
+    .regex(
+      PERSON,
+      `${label} ne peut contenir que des lettres, des espaces, des apostrophes ou des tirets.`
+    )
     .refine(withLetters, `${label} doit contenir minimum 2 lettres.`);
 }
 
@@ -42,7 +45,10 @@ export const phoneSchema = z
   .pipe(
     z
       .string()
-      .regex(/^\+?[0-9]+$/, 'Le numéro ne doit contenir que des chiffres, des espaces, ou un + initial.')
+      .regex(
+        /^\+?[0-9]+$/,
+        'Le numéro ne doit contenir que des chiffres, des espaces, ou un + initial.'
+      )
       .refine((value) => {
         const digits = value.startsWith('+') ? value.slice(1) : value;
         return digits.length >= 10 && digits.length <= 15;
@@ -107,7 +113,10 @@ export const addressSchema = z
   .trim()
   .min(4, "L'adresse doit contenir un minimum de 4 caractères.")
   .max(100, "L'adresse ne peut pas excéder 100 caractères")
-  .regex(ADDRESS, "L'adresse ne peut contenir que des lettres, chiffres, apostrophes, points, barres et tirets.");
+  .regex(
+    ADDRESS,
+    "L'adresse ne peut contenir que des lettres, chiffres, apostrophes, points, barres et tirets."
+  );
 
 export const zipCodeSchema = z
   .string()
@@ -122,19 +131,26 @@ export const citySchema = z
   .trim()
   .min(2, 'Le nom de la ville doit contenir un minimum de 2 caractères.')
   .max(35, 'Le nom de la ville ne doit pas excéder 35 caractères')
-  .regex(PERSON, 'Le nom de la ville ne peut contenir que des lettres, des apostrophes, des tirets et des espaces.')
+  .regex(
+    PERSON,
+    'Le nom de la ville ne peut contenir que des lettres, des apostrophes, des tirets et des espaces.'
+  )
   .refine(withLetters, 'Le nom de la ville doit contenir un minimum de 2 caractères.');
 
-export const birthDateSchema = z.string().trim().refine((value) => {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-  const [year, month, day] = value.split('-').map(Number);
-  const date = new Date(year, month - 1, day);
-  const real =
-    date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day;
-  return real && value <= todayIsoDate();
-}, 'Indiquez une date de naissance aujourd’hui ou dans le passé.');
+export const birthDateSchema = z
+  .string()
+  .trim()
+  .refine((value) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const [year, month, day] = value.split('-').map(Number);
+    const date = new Date(year, month - 1, day);
+    const real =
+      date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day;
+    return real && value <= todayIsoDate();
+  }, 'Indiquez une date de naissance aujourd’hui ou dans le passé.');
 
 const emptySwimmer = { name: '', dob: '', level: '' };
+const MAX_SWIMMERS = 3;
 
 export function swimmingSchema(levelSlugs: readonly string[]) {
   const swimmerSchema = z.object({
@@ -146,30 +162,23 @@ export function swimmingSchema(levelSlugs: readonly string[]) {
       .refine((value) => levelSlugs.includes(value), { message: 'Niveau invalide.' }),
   });
 
-  return z
-    .object({
-      name: personName(30),
-      firstName: childrenFirstNames,
-      email: emailSchema,
-      tel: phoneSchema,
-      address: addressSchema,
-      zipCode: zipCodeSchema,
-      city: citySchema,
-      dispo: messageSchema(10),
-      numSwimmers: z.enum(['1', '2', '3']),
-      swimmers: z.array(swimmerSchema).min(1).max(3),
-      rgpd: rgpdSchema,
-      honeypot: honeypotSchema,
-    })
-    .superRefine((data, ctx) => {
-      if (data.swimmers.length !== Number(data.numSwimmers)) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          path: ['numSwimmers'],
-          message: 'Le nombre de nageurs ne correspond pas aux fiches affichées.',
-        });
-      }
-    });
+  // Le nombre de baigneurs n'est plus saisi : il découle des fiches affichées.
+  return z.object({
+    name: personName(30),
+    firstName: childrenFirstNames,
+    email: emailSchema,
+    tel: phoneSchema,
+    address: addressSchema,
+    zipCode: zipCodeSchema,
+    city: citySchema,
+    dispo: messageSchema(10),
+    swimmers: z
+      .array(swimmerSchema)
+      .min(1, 'Ajoutez au moins un baigneur.')
+      .max(MAX_SWIMMERS, `${MAX_SWIMMERS} baigneurs maximum par demande.`),
+    rgpd: rgpdSchema,
+    honeypot: honeypotSchema,
+  });
 }
 
-export { emptySwimmer };
+export { emptySwimmer, MAX_SWIMMERS };

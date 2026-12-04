@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { useEffect, useRef, useState } from 'react';
+import { useFieldArray, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 
@@ -8,7 +8,7 @@ import SubmitBtn from './SubmitBtn.tsx';
 import Notice from '@components/ui/notice/Notice.tsx';
 import HoneyPot from '@components/forms/HoneyPot/HoneyPot.tsx';
 import SubmissionStatusModal from '@components/forms/SubmissionStatusModal/SubmissionStatusModal.tsx';
-import { emptySwimmer, swimmingSchema, todayIsoDate } from './schema.ts';
+import { emptySwimmer, MAX_SWIMMERS, swimmingSchema, todayIsoDate } from './schema.ts';
 import { FORMCARRY_ENDPOINTS, hasFormEndpoint, submitIfHuman } from '../../utils/formcarry.ts';
 
 const LEVEL_SLUGS = [...levels.map((level) => level.slug), 'parent-enfant'] as const;
@@ -24,14 +24,26 @@ const PARENT_ENFANT = {
   hints: ['Mon enfant a moins de 3 ans ?', "Je souhaite accompagner mon enfant dans l'eau ?"],
 };
 
+// Le mail FormCarry est lu tel quel : libellé du niveau plutôt que son slug.
+function levelLabel(slug: string) {
+  if (slug === PARENT_ENFANT.slug) return PARENT_ENFANT.name;
+  return levels.find((level) => level.slug === slug)?.name ?? slug;
+}
+
+// AAAA-MM-JJ (valeur de l'input date) → JJ/MM/AAAA.
+function frenchDate(isoDate: string) {
+  const [year, month, day] = isoDate.split('-');
+  return year && month && day ? `${day}/${month}/${year}` : isoDate;
+}
+
 function formatSwimmers(swimmers: { name: string; dob: string; level: string }[]) {
   return swimmers
     .map((swimmer, index) =>
       [
         `Baigneur ${index + 1}:`,
         `- Nom: ${swimmer.name}`,
-        `- Date de naissance: ${swimmer.dob}`,
-        `- Niveau: ${swimmer.level}`,
+        `- Date de naissance: ${frenchDate(swimmer.dob)}`,
+        `- Niveau: ${levelLabel(swimmer.level)}`,
       ].join('\n')
     )
     .join('\n\n');
@@ -41,12 +53,15 @@ const SwimmingForm = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isSubmissionSuccessful, setIsSubmissionSuccessful] = useState(false);
 
+  const [swimmersAnnouncement, setSwimmersAnnouncement] = useState('');
+  const addSwimmerRef = useRef<HTMLButtonElement>(null);
+  const focusAddAfterRemove = useRef(false);
+
   const {
     register,
+    control,
     handleSubmit,
     watch,
-    getValues,
-    setValue,
     formState: { errors, isSubmitting },
     reset,
   } = useForm<SwimmingInput, unknown, SwimmingOutput>({
@@ -61,34 +76,57 @@ const SwimmingForm = () => {
       city: '',
       tel: '',
       dispo: '',
-      numSwimmers: '1',
       swimmers: [emptySwimmer],
       honeypot: '',
       rgpd: false,
     },
   });
 
-  const swimmerCount = Number(watch('numSwimmers') || '1');
-  const level0 = watch('swimmers.0.level');
-  const level1 = watch('swimmers.1.level');
-  const level2 = watch('swimmers.2.level');
-  const levelByIndex = [level0, level1, level2];
+  const {
+    fields: swimmerFields,
+    append: appendSwimmer,
+    remove: removeSwimmer,
+  } = useFieldArray({ control, name: 'swimmers' });
 
-  const { onChange: onNumChange, ...numField } = register('numSwimmers');
+  const swimmerCount = swimmerFields.length;
+  const canAddSwimmer = swimmerCount < MAX_SWIMMERS;
+  const levelByIndex = (watch('swimmers') ?? []).map((swimmer) => swimmer?.level);
 
-  const handleNumChange = async (event: React.ChangeEvent<HTMLSelectElement>) => {
-    await onNumChange(event);
-    const nextCount = Number(event.target.value);
-    const current = getValues('swimmers');
-    const next = Array.from({ length: nextCount }, (_, index) => current[index] ?? emptySwimmer);
-    setValue('swimmers', next);
+  const handleAddSwimmer = () => {
+    if (!canAddSwimmer) return;
+    // shouldFocus place le curseur dans le champ « Nom » de la nouvelle fiche.
+    appendSwimmer(emptySwimmer, { shouldFocus: true, focusName: `swimmers.${swimmerCount}.name` });
+    setSwimmersAnnouncement(`Baigneur ${swimmerCount + 1} ajouté.`);
   };
 
+  const handleRemoveSwimmer = (index: number) => {
+    removeSwimmer(index);
+    const remaining = swimmerCount - 1;
+    setSwimmersAnnouncement(
+      `Baigneur ${index + 1} retiré. ${remaining} baigneur${remaining > 1 ? 's' : ''} restant${remaining > 1 ? 's' : ''}.`
+    );
+    // Le bouton retiré disparaît : le focus ira au bouton d'ajout, rendu après le retrait.
+    focusAddAfterRemove.current = true;
+  };
+
+  useEffect(() => {
+    if (!focusAddAfterRemove.current) return;
+    focusAddAfterRemove.current = false;
+    addSwimmerRef.current?.focus();
+  }, [swimmerCount]);
+
   const onSubmit = async (data: SwimmingOutput) => {
-    const payload = { ...data, swimmers: formatSwimmers(data.swimmers) };
+    const payload = {
+      ...data,
+      numSwimmers: String(data.swimmers.length),
+      swimmers: formatSwimmers(data.swimmers),
+    };
     const status = await submitIfHuman(FORMCARRY_ENDPOINTS.SWIMMING, payload);
     setIsSubmissionSuccessful(status !== 'failed');
-    if (status !== 'failed') reset();
+    if (status !== 'failed') {
+      reset();
+      setSwimmersAnnouncement('');
+    }
     setIsModalOpen(true);
   };
 
@@ -297,23 +335,38 @@ const SwimmingForm = () => {
             message="Nous ne garantissons pas la réservation de vos créneaux mais nous
           ferons de notre mieux pour vous répondre favorablement."
           />
-          <div className={`form__field col-100 ${errors.numSwimmers ? 'error' : ''}`}>
-            <label htmlFor="numSwimmers">Nombre de nageurs</label>
-            <select id="numSwimmers" {...numField} onChange={handleNumChange}>
-              <option value="1">1 nageur</option>
-              <option value="2">2 nageurs</option>
-              <option value="3">3 nageurs</option>
-            </select>
-            {errors.numSwimmers?.message && (
-              <p id="numSwimmers-error" className="error-message" role="alert">
-                {errors.numSwimmers.message}
-              </p>
-            )}
-          </div>
-          <div className="col-100 swimmers">
-            {Array.from({ length: swimmerCount }, (_, index) => (
-              <fieldset className="fieldgroup" key={`swimmer-${index}`}>
+          <p id="swimmers-heading" className="swimmers-heading col-100">
+            Baigneurs à inscrire <span>({MAX_SWIMMERS} maximum par demande)</span>
+          </p>
+          <div className="col-100 swimmers" role="group" aria-labelledby="swimmers-heading">
+            {swimmerFields.map((field, index) => (
+              <fieldset className="fieldgroup" key={field.id}>
                 <legend className="fieldgroup__title">Baigneur {index + 1}</legend>
+                {swimmerCount > 1 && (
+                  <button
+                    type="button"
+                    className="fieldgroup__remove"
+                    onClick={() => handleRemoveSwimmer(index)}
+                    aria-label={`Retirer le baigneur ${index + 1}`}
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M18 6 6 18" />
+                      <path d="m6 6 12 12" />
+                    </svg>
+                    <span>Retirer</span>
+                  </button>
+                )}
                 <div className="fieldgroup__fields">
                   <div className={`form__field ${errors?.swimmers?.[index]?.name ? 'error' : ''}`}>
                     <label htmlFor={`swimmers.${index}.name`}>
@@ -457,6 +510,38 @@ const SwimmingForm = () => {
                 </div>
               </fieldset>
             ))}
+            {canAddSwimmer ? (
+              <button
+                type="button"
+                ref={addSwimmerRef}
+                className="swimmers__add"
+                onClick={handleAddSwimmer}
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 5v14" />
+                  <path d="M5 12h14" />
+                </svg>
+                Ajouter un baigneur
+              </button>
+            ) : (
+              <p className="swimmers__limit">
+                Vous avez atteint le maximum de {MAX_SWIMMERS} baigneurs par demande.
+              </p>
+            )}
+            <p className="visually-hidden" aria-live="polite">
+              {swimmersAnnouncement}
+            </p>
           </div>
         </fieldset>
         <fieldset className="form__section rgpd" id="rgpd-section">

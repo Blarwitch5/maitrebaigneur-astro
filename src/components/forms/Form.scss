@@ -172,20 +172,67 @@
     *.col-100 {
       flex: 0 0 100%;
     }
-    /* Les baigneurs dépendent du champ « Nombre de nageurs » : retrait et filet pour le montrer. */
     .swimmers {
       display: flex;
       flex-direction: column;
       gap: var(--space-sm);
-      padding-left: var(--space-xs);
-      border-left: 2px solid var(--color-dark-gray);
 
-      @media screen and (min-width: 768px) {
-        padding-left: var(--space-sm);
+      &__add {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-3xs);
+        width: 100%;
+        min-height: 3rem;
+        padding: var(--space-2xs) var(--space-sm);
+        background-color: transparent;
+        border: 2px dashed var(--color-dark-gray);
+        border-radius: var(--regular-border-radius);
+        color: var(--color-primary);
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        touch-action: manipulation;
+        transition:
+          background-color 0.2s ease-out,
+          border-color 0.2s ease-out;
+
+        &:hover {
+          background-color: var(--color-white);
+          border-color: var(--color-secondary);
+        }
+
+        &:focus-visible {
+          outline: 2px solid var(--color-primary);
+          outline-offset: 2px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          transition: none;
+        }
+      }
+
+      &__limit {
+        margin: 0;
+        padding-left: var(--space-5xs);
+        font-size: 0.875rem;
+        color: var(--color-primary);
+      }
+    }
+
+    .swimmers-heading {
+      margin: 0;
+      font-weight: 600;
+      color: var(--color-primary);
+
+      span {
+        font-weight: 400;
+        font-size: 0.875rem;
       }
     }
 
     .fieldgroup {
+      position: relative;
       margin: 0;
       min-width: 0;
       padding: var(--space-sm);
@@ -224,6 +271,76 @@
       }
       &:nth-child(3) .fieldgroup__title::after {
         background-image: url('../../assets/images/icons/trio.svg');
+      }
+
+      /* Réserve la place du bouton « Retirer » pour que l'icône ne passe pas dessous. */
+      &:has(.fieldgroup__remove) .fieldgroup__title {
+        padding-right: 6.5rem;
+
+        @media screen and (max-width: 400px) {
+          padding-right: 3.25rem;
+        }
+
+        @media screen and (max-width: 576px) {
+          &::after {
+            width: 3.5rem;
+            height: 3.5rem;
+            margin-block: -0.75rem;
+          }
+        }
+      }
+
+      &__remove {
+        position: absolute;
+        top: var(--space-sm);
+        right: var(--space-sm);
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-4xs);
+        min-height: 2.75rem;
+        padding: 0 var(--space-xs);
+        background-color: transparent;
+        border: 1.5px solid var(--color-dark-gray);
+        border-radius: var(--border-radius);
+        color: var(--color-error-text);
+        font: inherit;
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+        touch-action: manipulation;
+        transition:
+          background-color 0.2s ease-out,
+          border-color 0.2s ease-out;
+
+        &:hover {
+          background-color: var(--color-bg-light);
+          border-color: var(--color-error);
+        }
+
+        /* Petits écrans : icône seule, le nom accessible « Retirer le baigneur N » reste porté par aria-label. */
+        @media screen and (max-width: 400px) {
+          justify-content: center;
+          width: 2.75rem;
+          padding: 0;
+
+          span {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+          }
+        }
+
+        &:focus-visible {
+          outline: 2px solid var(--color-primary);
+          outline-offset: 2px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          transition: none;
+        }
       }
 
       &__fields {
@@ -390,27 +507,19 @@
       }
     }
 
+    /* Même surface que l'encart d'info du site (Notice) : sable, sans bordure. */
     .level-detail {
-      position: relative;
-      overflow: hidden;
-      padding: var(--space-xs);
-      background: var(--color-white);
+      padding: 0 var(--space-sm);
+      background-color: var(--color-bg-light-alt);
       border-radius: var(--small-border-radius);
-
-      &::after {
-        content: '';
-        position: absolute;
-        left: 0;
-        top: 0;
-        bottom: 0;
-        width: 3px;
-        background: var(--color-primary);
-        pointer-events: none;
-        z-index: 1;
-      }
+      color: var(--color-txt);
 
       @media screen and (min-width: 767px) {
         grid-column: 1 / -1;
+      }
+
+      &[open] {
+        padding-bottom: var(--space-sm);
       }
 
       &__header {
@@ -418,33 +527,35 @@
         align-items: center;
         gap: var(--space-3xs);
         min-height: 2.75rem;
+        margin-inline: calc(-1 * var(--space-sm));
+        padding: var(--space-2xs) var(--space-sm);
+        border-radius: var(--small-border-radius);
         cursor: pointer;
         list-style: none;
-        background-color: var(--color-bg-light-alt);
-        margin: calc(-1 * var(--space-xs)) calc(-1 * var(--space-xs)) var(--space-xs);
-        padding: var(--space-2xs) var(--space-xs);
-        border-radius: var(--small-border-radius) var(--small-border-radius) 0 0;
+        color: var(--color-primary);
+        touch-action: manipulation;
 
         &::-webkit-details-marker {
           display: none;
         }
 
+        &:hover span {
+          text-decoration: underline;
+          text-underline-offset: 0.2em;
+        }
+
         &:focus-visible {
           outline: 2px solid var(--color-primary);
-          outline-offset: -2px;
+          outline-offset: 2px;
         }
 
         span {
-          font-size: 0.75rem;
-          font-weight: 700;
-          color: var(--color-primary);
-          text-transform: uppercase;
-          letter-spacing: 0.05em;
+          font-size: 0.9375rem;
+          font-weight: 600;
         }
 
         svg {
           flex-shrink: 0;
-          color: var(--color-secondary);
         }
       }
 
@@ -461,14 +572,10 @@
         transform: rotate(180deg);
       }
 
-      &:not([open]) .level-detail__header {
-        margin-bottom: calc(-1 * var(--space-xs));
-        border-radius: var(--small-border-radius);
-      }
-
       p {
-        margin: 0 0 var(--space-2xs);
+        margin: var(--space-3xs) 0 var(--space-xs);
         font-size: var(--fs-base);
+        line-height: 1.5;
 
         span {
           color: var(--color-primary);
@@ -478,12 +585,10 @@
 
       &__label {
         display: block;
-        font-size: 0.75rem;
-        font-weight: 700;
+        font-size: 0.875rem;
+        font-weight: 600;
         color: var(--color-primary);
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        margin-bottom: var(--space-2xs);
+        margin-bottom: var(--space-3xs);
       }
 
       &__hints {
@@ -492,19 +597,18 @@
         margin: 0;
         display: flex;
         flex-direction: column;
-        gap: var(--space-2xs);
+        gap: var(--space-3xs);
 
         li {
           display: flex;
           align-items: center;
           gap: var(--space-3xs);
           background-color: var(--color-white);
-          border: 1px solid var(--color-bg-light);
-          padding: var(--space-4xs) var(--space-xs);
+          padding: var(--space-3xs) var(--space-xs);
           border-radius: var(--border-radius);
-          font-style: italic;
           font-size: 0.875rem;
-          color: hsla(var(--link-color-black-hsl), 0.65);
+          line-height: 1.4;
+          color: var(--color-txt);
 
           svg {
             flex-shrink: 0;
