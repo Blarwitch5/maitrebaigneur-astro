@@ -43,7 +43,7 @@ const forces = [
     &__list {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      grid-gap: 2rem;
+      grid-gap: var(--space-block);
       transition: all 0.3s ease-in-out;
       padding: 0;
 
@@ -57,10 +57,10 @@ const forces = [
         display: grid;
         justify-content: center;
         align-content: flex-start;
-        gap: 1rem;
+        gap: var(--space-base);
 
         @media screen and (max-width: 768px) {
-          row-gap: 0.5rem;
+          row-gap: var(--space-3xs);
           grid-template-columns: 25% 1fr;
           grid-template-rows: repeat(2, min-content);
         }

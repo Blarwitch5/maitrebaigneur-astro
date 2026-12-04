@@ -279,13 +279,13 @@ const poolSchema = poolAddress
     &__content {
       display: grid;
       grid-template-columns: calc((100% * 2 / 5) - 2rem) calc((100% * 3 / 5) - 2rem);
-      gap: 4rem;
+      gap: var(--space-section);
       align-items: center;
       padding-bottom: var(--space-lg);
 
       @media screen and (max-width: 992px) {
         grid-template-columns: 1fr;
-        gap: 2rem;
+        gap: var(--space-block);
       }
       @media screen and (min-width: 993px) {
         align-items: start;
@@ -305,7 +305,7 @@ const poolSchema = poolAddress
       @media screen and (min-width: 993px) {
         position: -webkit-sticky;
         position: sticky !important;
-        top: 2rem;
+        top: var(--space-block);
         align-self: start;
         z-index: 2;
       }
@@ -470,7 +470,7 @@ const poolSchema = poolAddress
     &__info {
       display: flex;
       flex-direction: column;
-      gap: 0.1rem;
+      gap: var(--space-5xs);
       min-width: 0;
     }
 
@@ -512,7 +512,7 @@ const poolSchema = poolAddress
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-bottom: 3rem;
+    margin-bottom: var(--space-block-lg);
 
     ul {
       -ms-overflow-style: none; /* IE and Edge */
@@ -522,7 +522,7 @@ const poolSchema = poolAddress
       }
       align-self: stretch;
       display: flex;
-      gap: 2rem;
+      gap: var(--space-block);
       padding: 0;
       margin: 0;
       padding-inline: calc(50vw - (var(--card-width) * 0.5));
@@ -546,9 +546,9 @@ const poolSchema = poolAddress
 
     &__indicators {
       height: 10px;
-      margin-top: 1rem;
+      margin-top: var(--space-base);
       display: flex;
-      gap: 4px;
+      gap: var(--space-4xs);
 
       .indicator {
         --color: hsl(var(--h) var(--s) var(--l));
@@ -672,8 +672,8 @@ const poolSchema = poolAddress
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 1rem;
-      padding: 3rem 1rem 1.5rem;
+      gap: var(--space-base);
+      padding: var(--space-block-lg) var(--space-base) var(--space-gutter);
     }
 
     &::backdrop {
@@ -735,8 +735,8 @@ const poolSchema = poolAddress
 
     &__close {
       position: absolute;
-      top: 1rem;
-      right: 1rem;
+      top: var(--space-base);
+      right: var(--space-base);
     }
   }
 </style>

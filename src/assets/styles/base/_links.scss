@@ -1,6 +1,6 @@
 //general link style
 @use "../utils/variables" as *;
-main :not(ul > li) > a:not(.btn, .service__link),
+main :not(ul > li):not(.pool-list) > a:not(.btn, .service__link),
 .breadcrumbs__item a,
 .legal li > a {
   position: relative;
@@ -31,7 +31,7 @@ main :not(ul > li) > a:not(.btn, .service__link),
     width: 50%;
     height: 1px;
     background-color: currentColor;
-    transition: all 0.2s ease-in-out;
+    transition: background-size 0.2s ease-in-out, opacity 0.2s ease-in-out;
     opacity: 1;
   }
 

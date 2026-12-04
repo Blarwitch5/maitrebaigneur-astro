@@ -62,7 +62,7 @@ const { header, index } = Astro.props;
       }
     }
     &__title {
-      margin-block: 2rem;
+      margin-block: var(--space-block);
     }
     &__header {
       display: flex;
@@ -107,10 +107,10 @@ const { header, index } = Astro.props;
   }
 
   .panel-inner {
-    padding: 0 1rem 1.5rem 1rem;
+    padding: 0 var(--space-base) var(--space-gutter) var(--space-base);
   }
   .is-active {
-    padding-bottom: 1rem;
+    padding-bottom: var(--space-base);
 
     .accordion__panel {
       visibility: visible;

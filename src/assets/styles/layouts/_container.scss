@@ -1,8 +1,8 @@
 .container {
   margin-right: auto;
   margin-left: auto;
-  padding-right: 1.5rem;
-  padding-left: 1.5rem;
+  padding-right: var(--space-gutter);
+  padding-left: var(--space-gutter);
   /* for edge cases: */
   max-width: 100%;
 

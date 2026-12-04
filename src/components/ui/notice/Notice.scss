@@ -5,8 +5,9 @@
 .info-notice {
   position: relative;
   border-radius: var(--regular-border-radius);
-  background-color: hsla(var(--link-color-bg-light-alt-hsl), 0.3);
-  border: 1px solid var(--color-bg-light-alt);
+  background-color: var(--color-bg-light-alt);
+  border: none;
+  color: var(--color-txt);
   padding: var(--space-sm) var(--space-md);
 
   &::before {

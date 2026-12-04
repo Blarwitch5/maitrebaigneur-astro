@@ -132,8 +132,8 @@ import services from '@assets/data/services.ts';
             position: absolute;
             background-color: red !important;
             display: block;
-            top: 1rem;
-            left: 1rem;
+            top: var(--space-base);
+            left: var(--space-base);
             width: 100%;
             height: 100%;
 
@@ -147,7 +147,7 @@ import services from '@assets/data/services.ts';
         &__title {
           font-family: var(--ff-pacifico);
           font-size: var(--fs-sm);
-          padding: 0.5rem;
+          padding: var(--space-3xs);
           width: calc(100% - 2rem);
           text-align: center;
           margin: 0 auto;
@@ -161,7 +161,7 @@ import services from '@assets/data/services.ts';
       text-align: left;
     }
     &__desc {
-      margin-block: 4rem 4rem;
+      margin-block: var(--space-section) var(--space-section);
     }
   }
 </style>

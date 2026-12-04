@@ -7,8 +7,50 @@ h4,
 h5,
 h6 {
   color: var(--color-primary);
-  margin-block: 0 2rem;
   line-height: 1.2;
+}
+
+/* Le titre se détache du texte précédent et reste lié à ce qui suit.
+   Spécificité nulle : hero, carte et bandeau peuvent remettre la marge à 0.
+   On ne compte que un paragraphe, une liste ou un titre — pas une image. */
+:where(h1, h2, h3, h4, h5, h6) {
+  margin-top: 0;
+  margin-bottom: var(--space-heading-after);
+}
+
+:where(
+    :is(p, ul, ol, h1, h2, h3, h4, h5, h6) + h1,
+    :is(p, ul, ol, h1, h2, h3, h4, h5, h6) + h2,
+    :is(p, ul, ol, h1, h2, h3, h4, h5, h6) + h3,
+    :is(p, ul, ol, h1, h2, h3, h4, h5, h6) + h4,
+    :is(p, ul, ol, h1, h2, h3, h4, h5, h6) + h5,
+    :is(p, ul, ol, h1, h2, h3, h4, h5, h6) + h6,
+    :is(p, ul, ol, h1, h2, h3, h4, h5, h6) + * > h1:first-child,
+    :is(p, ul, ol, h1, h2, h3, h4, h5, h6) + * > h2:first-child,
+    :is(p, ul, ol, h1, h2, h3, h4, h5, h6) + * > h3:first-child,
+    :is(p, ul, ol, h1, h2, h3, h4, h5, h6) + * > h4:first-child,
+    :is(p, ul, ol, h1, h2, h3, h4, h5, h6) + * > h5:first-child,
+    :is(p, ul, ol, h1, h2, h3, h4, h5, h6) + * > h6:first-child,
+    :is(div, section, article):has(> :is(p, ul, ol, h1, h2, h3, h4, h5, h6))
+      + *
+      > h1:first-child,
+    :is(div, section, article):has(> :is(p, ul, ol, h1, h2, h3, h4, h5, h6))
+      + *
+      > h2:first-child,
+    :is(div, section, article):has(> :is(p, ul, ol, h1, h2, h3, h4, h5, h6))
+      + *
+      > h3:first-child,
+    :is(div, section, article):has(> :is(p, ul, ol, h1, h2, h3, h4, h5, h6))
+      + *
+      > h4:first-child,
+    :is(div, section, article):has(> :is(p, ul, ol, h1, h2, h3, h4, h5, h6))
+      + *
+      > h5:first-child,
+    :is(div, section, article):has(> :is(p, ul, ol, h1, h2, h3, h4, h5, h6))
+      + *
+      > h6:first-child
+  ) {
+  margin-top: var(--space-heading-before);
 }
 h1 {
   font-size: var(--fs-2xl);

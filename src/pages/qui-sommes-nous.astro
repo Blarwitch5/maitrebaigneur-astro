@@ -271,7 +271,7 @@ const personSchema = {
       object-fit: cover;
     }
     &__content {
-      padding: 2rem;
+      padding: var(--space-block);
 
       @media screen and (min-width: 992px) {
         padding: 0;
@@ -281,7 +281,7 @@ const personSchema = {
   .quote {
     &__title {
       text-align: center;
-      margin-bottom: 2rem;
+      margin-bottom: var(--space-heading-after);
     }
     &__content {
       display: flex;
@@ -298,7 +298,7 @@ const personSchema = {
       blockquote {
         display: flex;
         flex-direction: column;
-        gap: 1rem;
+        gap: var(--space-base);
         p {
           text-align: justify;
           position: relative;

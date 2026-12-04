@@ -15,12 +15,9 @@ body {
 body {
   overflow-x: clip;
 }
-section {
-  padding: 2rem;
-}
-//gives some room for the footer logo with negative margin
+// Le logo du footer remonte sur la dernière section (--space-logo-overlap).
 main > section:last-of-type {
-  padding-bottom: 100px;
+  padding-bottom: var(--space-logo-overlap);
 }
 //fallback for img loading
 img:not(.logo) {

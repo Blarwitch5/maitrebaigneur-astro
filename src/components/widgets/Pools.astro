@@ -77,7 +77,7 @@ import poolsData from '@assets/data/pools.ts';
     text-align: center;
   }
   .pools__grid {
-    padding-inline: 2rem;
+    padding-inline: var(--space-block);
     padding-bottom: var(--space-md);
     margin-block: var(--space-md);
     display: grid;
@@ -167,7 +167,7 @@ import poolsData from '@assets/data/pools.ts';
     }
     &__location {
       background: hsla(var(--link-color-white-hsl), 0.7);
-      padding: 0.1rem 1rem;
+      padding: var(--space-5xs) var(--space-base);
       border-radius: 100vh;
       color: var(--color-primary);
       font-family: var(--ff-pacifico);
@@ -220,7 +220,7 @@ import poolsData from '@assets/data/pools.ts';
             &::after {
               content: attr(data-tooltip);
               position: absolute;
-              bottom: calc(100% + 0.5rem);
+              bottom: calc(100% + var(--space-3xs));
               left: 50%;
               transform: translateX(-50%) translateY(4px);
               background: var(--color-primary);
@@ -228,7 +228,7 @@ import poolsData from '@assets/data/pools.ts';
               font-size: 0.7rem;
               font-weight: 600;
               white-space: nowrap;
-              padding: 0.3rem 0.6rem;
+              padding: var(--space-4xs) var(--space-2xs);
               border-radius: 0.4rem;
               pointer-events: none;
               opacity: 0;

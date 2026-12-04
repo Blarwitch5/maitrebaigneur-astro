@@ -80,7 +80,7 @@ const nav = siteLinks.primary;
   }
   .navbar {
     // margin-inline: 2rem;
-    padding-inline: 2rem;
+    padding-inline: var(--space-block);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -96,8 +96,8 @@ const nav = siteLinks.primary;
       display: flex;
       list-style-type: none;
       align-items: center;
-      gap: 1rem;
-      padding: 0.5rem;
+      gap: var(--space-base);
+      padding: var(--space-3xs);
       margin: 0;
       color: var(--color-white);
 
@@ -119,9 +119,7 @@ const nav = siteLinks.primary;
 </style>
 <script is:inline>
   // Mark the nav item matching the current page as active
-  const menu = document.querySelector(".navbar-nav");
-  const navItems = menu ? menu.querySelectorAll(".nav-item a") : [];
-  navItems.forEach(function(link) {
+  document.querySelectorAll(".navbar-nav .nav-item a").forEach(function (link) {
     if (link.href === window.location.href) {
       link.setAttribute("aria-current", "page");
     }
