@@ -79,3 +79,23 @@ export function todayIsoDate(): string {
   const day = String(now.getDate()).padStart(2, '0');
   return `${now.getFullYear()}-${month}-${day}`;
 }
+
+export const aquaversarySchema = z.object({
+  name: personName(30),
+  firstName: personName(30, 'Le prénom'),
+  email: emailSchema,
+  tel: phoneSchema,
+  message: messageSchema(5),
+  rgpd: rgpdSchema,
+  honeypot: honeypotSchema,
+});
+
+export const surveillanceSchema = z.object({
+  name: personName(30),
+  firstName: personName(30, 'Le prénom'),
+  email: emailSchema,
+  tel: phoneSchema,
+  info: messageSchema(10),
+  rgpd: rgpdSchema,
+  honeypot: honeypotSchema,
+});

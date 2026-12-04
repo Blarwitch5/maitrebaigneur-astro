@@ -2,108 +2,28 @@ import { useState } from 'react';
 
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
+import * as z from 'zod';
 
 import SubmitBtn from './SubmitBtn.tsx';
 import HoneyPot from '@components/forms/HoneyPot/HoneyPot.tsx';
 import SubmissionStatusModal from '@components/forms/SubmissionStatusModal/SubmissionStatusModal.tsx';
-import { FORMCARRY_ENDPOINTS, submitForm, validateEndpoints } from '../../utils/formcarry.js';
+import { aquaversarySchema } from './schema.ts';
+import { FORMCARRY_ENDPOINTS, hasFormEndpoint, submitIfHuman } from '../../utils/formcarry.ts';
 
-const AquaversaryFormSchema = z.object({
-  name: z
-    .string()
-    .min(2, { message: 'Le nom doit contenir minimum 2 lettres.' })
-    .max(30, {
-      message: 'Le nom ne doit pas excéder 30 lettres.',
-    })
-    .regex(
-      /^[a-zA-ZÀ-ÿ\- ]+$/,
-      'Le nom ne doit contenir que des lettres, des tirets (-) et/ou des espaces'
-    ),
-  firstName: z
-    .string()
-    .min(2, { message: 'Le prénom doit contenir minimum 2 lettres.' })
-    .max(30, {
-      message: 'Le prénom ne doit pas excéder 30 lettres.',
-    })
-    .regex(/^[a-zA-ZÀ-ÿ\- ]+$/, 'Le prénom ne doit contenir que des lettres, des tirets (-) et/ou des espaces'),
-  email: z.string().email({
-    message: 'Email invalide. Veuillez entrer une adresse mail valide',
-  }),
-  tel: z
-    .string()
-    .min(7, {
-      message: 'Le numéro de téléphone doit contenir 10 chiffres ou plus',
-    })
-    .max(15, {
-      message: 'Le numéro de téléphone ne doit pas excéder 15 caractères.',
-    })
-    .regex(
-      /^\+?[0-9]+$/,
-      "Le numéro de téléphone ne doit contenir que des chiffres et/ou le signe + pour l'indicatif du pays"
-    ),
-  message: z.string().min(5, {
-    message: 'Le message doit contenir un minimum de 5 caractères.',
-  }),
-  rgpd: z.boolean().refine((value) => value === true, {
-    message: "Vous devez accepter les conditions d'utilisation.",
-  }),
-  honeypot: z.string().refine((value) => value === '', {
-    message: 'Honey pot doit être vide.',
-  }),
-});
-
-type AquaversaryFormInput = z.infer<typeof AquaversaryFormSchema>;
+type AquaversaryInput = z.input<typeof aquaversarySchema>;
+type AquaversaryOutput = z.output<typeof aquaversarySchema>;
 
 const AquaversaryForm = () => {
-  if (!validateEndpoints()) {
-    return (
-      <div className="error-message">
-        <p>Configuration des endpoints FormCarry manquante. Veuillez contacter l'administrateur.</p>
-      </div>
-    );
-  }
-
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isSubmissionSuccessful, setIsSubmissionSuccessful] = useState(false);
-
-  const onSubmit = async (data: AquaversaryFormInput) => {
-    try {
-      if (!FORMCARRY_ENDPOINTS.AQUAVERSAIRE) {
-        console.error('Endpoint AQUAVERSAIRE manquant');
-        setIsSubmissionSuccessful(false);
-        setIsModalOpen(true);
-        return;
-      }
-
-      const result = await submitForm(FORMCARRY_ENDPOINTS.AQUAVERSAIRE, data);
-
-      if (result.success) {
-        setIsSubmissionSuccessful(true);
-        reset();
-      } else {
-        console.error('Erreur de soumission:', result.error);
-        setIsSubmissionSuccessful(false);
-      }
-      setIsModalOpen(true);
-    } catch (error) {
-      console.error('Erreur lors de la soumission:', error);
-      setIsSubmissionSuccessful(false);
-      setIsModalOpen(true);
-    }
-  };
-
-  const closeModal = () => {
-    setIsModalOpen(false);
-  };
 
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
     reset,
-  } = useForm<AquaversaryFormInput>({
-    resolver: zodResolver(AquaversaryFormSchema),
+  } = useForm<AquaversaryInput, unknown, AquaversaryOutput>({
+    resolver: zodResolver(aquaversarySchema),
     defaultValues: {
       name: '',
       firstName: '',
@@ -115,18 +35,30 @@ const AquaversaryForm = () => {
     },
   });
 
-  const handleFormSubmit = (data: AquaversaryFormInput) => {
-    if (data.honeypot !== '') {
-      return;
-    }
-    onSubmit(data);
+  const onSubmit = async (data: AquaversaryOutput) => {
+    const status = await submitIfHuman(FORMCARRY_ENDPOINTS.AQUAVERSAIRE, data);
+    setIsSubmissionSuccessful(status !== 'failed');
+    if (status !== 'failed') reset();
+    setIsModalOpen(true);
   };
+
+  const closeModal = () => {
+    setIsModalOpen(false);
+  };
+
+  if (!hasFormEndpoint('AQUAVERSAIRE')) {
+    return (
+      <div className="error-message">
+        <p>Configuration des endpoints FormCarry manquante. Veuillez contacter l'administrateur.</p>
+      </div>
+    );
+  }
 
   return (
     <>
       <form
         method="POST"
-        onSubmit={handleSubmit(handleFormSubmit)}
+        onSubmit={handleSubmit(onSubmit)}
         aria-labelledby="aquaversary-legend"
         autoComplete="on"
       >
@@ -180,13 +112,14 @@ const AquaversaryForm = () => {
             <input
               id="tel"
               type="tel"
+              inputMode="tel"
               aria-required="true"
               aria-invalid={!!errors.tel}
               aria-describedby={`tel-hint${errors.tel ? ' tel-error' : ''}`}
               {...register('tel')}
               autoComplete="tel"
             />
-            <small id="tel-hint">Exemple: +33612121212, 0033612121212 ou 0612121212</small>
+            <small id="tel-hint">Exemple : 06 12 12 12 12 ou +33 6 12 12 12 12</small>
             {errors?.tel?.message && (
               <p id="tel-error" className="error-message" role="alert">
                 {errors.tel.message}
@@ -201,6 +134,7 @@ const AquaversaryForm = () => {
             <input
               id="email"
               type="email"
+              spellCheck={false}
               aria-required="true"
               aria-invalid={!!errors.email}
               aria-describedby={errors.email ? 'email-error' : undefined}
@@ -228,7 +162,7 @@ const AquaversaryForm = () => {
               autoComplete="off"
             />
             <small id="message-hint">
-              Exemple: Je souhaite organiser un aquaversaire à Aix le 01/01/23 pour 10 enfants...
+              Exemple: Je souhaite organiser un aquaversaire à Aix le 01/01/23 pour 10 enfants…
             </small>
             {errors?.message?.message && (
               <p id="message-error" className="error-message" role="alert">
