@@ -25,3 +25,6 @@ pnpm-debug.log*
 .vercel
 vercel.json
 .gstack/
+
+# pnpm store local
+.pnpm-store/
