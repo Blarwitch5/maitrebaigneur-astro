@@ -1,0 +1,86 @@
+---
+/**
+ * Cartes « Séance à l'unité » + « Nos formules » des cours en bassin,
+ * communes aux cours de natation et aux cours bébé nageur.
+ */
+import Button from '@components/ui/Button.astro';
+import Title from '@components/ui/Title.astro';
+import { formatPrice, savingsPercent } from '@utils/formatPrice';
+import { reservationLink } from '@assets/data/data.json';
+
+type SingleItem = { name: string; price: number; extraDesc?: string };
+type FormulaItem = {
+  name: string;
+  price: number;
+  totalPrice?: number;
+  validity?: string;
+  installments?: string;
+  badge?: string;
+};
+
+interface Props {
+  pool: {
+    referencePrice: number;
+    single: SingleItem[];
+    formula: FormulaItem[];
+  };
+}
+
+const { pool } = Astro.props;
+---
+
+<div class='package'>
+  <Title level='4' class='package__title'>Séance à l'unité</Title>
+  <ul class='package__list'>
+    {
+      pool.single.map((item) => (
+        <li class='package__item'>
+          {item.name} <span class='package__price'>{formatPrice(item.price)}</span>
+          {item.extraDesc && <span class='package__extra-desc'>{item.extraDesc}</span>}
+        </li>
+      ))
+    }
+  </ul>
+  <Button href={reservationLink} class='btn btn__regular' newTab>Réserver</Button>
+</div>
+
+<div class='package'>
+  <Title level='4' class='package__title'>Nos formules</Title>
+  <Title level='5' class='package__subtitle'>Seul ou à partager</Title>
+  <ul class='package__list'>
+    {
+      pool.formula.map((item) => {
+        const savings = savingsPercent(item.price, pool.referencePrice);
+        return (
+          <li class:list={['package__item', 'package__item--formula', { 'package__item--featured': item.badge }]}>
+            <span class='package__item-name'>
+              {item.name}
+              {item.badge && <span class='package__badge'>{item.badge}</span>}
+            </span>
+            <span class='package__total'>
+              <span class='package__price'>{formatPrice(item.totalPrice ?? item.price)}</span>
+              {(item.totalPrice || savings > 0) && (
+                <span class='package__unit'>
+                  {item.totalPrice && (
+                    <span class='package__per-session'>{formatPrice(item.price)}/séance</span>
+                  )}
+                  {savings > 0 && (
+                    <span class='package__savings'>
+                      <span aria-hidden='true'>−{savings} %</span>
+                      <span class='sr-only'>
+                        soit {savings} % d'économie par rapport à la séance à {formatPrice(pool.referencePrice)}
+                      </span>
+                    </span>
+                  )}
+                </span>
+              )}
+            </span>
+            {item.validity && <span class='package__validity'>{item.validity}</span>}
+            {item.installments && <span class='package__installments'>{item.installments}</span>}
+          </li>
+        );
+      })
+    }
+  </ul>
+  <Button href={reservationLink} class='btn btn__regular' newTab>Réserver</Button>
+</div>

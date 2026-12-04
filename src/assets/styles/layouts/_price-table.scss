@@ -1,18 +1,16 @@
 @use '../utils/variables' as *;
-.packages-container {
-  display: flex;
-  justify-content: center;
-  justify-content: space-between;
-  align-items: stretch;
 
-  & > div {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    width: 100%;
-    gap: var(--space-md);
-  }
+// Grilles tarifaires : conteneur, groupe de cartes, carte (.package),
+// sélecteur de lieu et indicateur de carrousel mobile.
+
+$price-mobile: 768px;
+// En dessous, les groupes de plusieurs cartes deviennent un carrousel ; au-dessus, elles tiennent côte à côte.
+// Calé sur le conteneur : sous 768 px il ne fait que 540 px, trop étroit pour deux cartes de 300 px.
+$price-carousel: $price-mobile;
+
+.packages-container {
+  // Sert de référence (100cqw) au carrousel mobile pour s'aligner sur la colonne de texte.
+  container-type: inline-size;
 
   ol,
   ul {
@@ -21,57 +19,156 @@
     text-align: left;
     align-self: flex-start;
   }
+}
 
-  //horizontal scrolling on mobile for tables with 2 items
-  &.swimming #price-package-pool,
-  &.baby-swimming #price-package-pool-baby,
-  &.events > div {
-    @media screen and (max-width: 768px) {
+// Groupe de cartes
+.packages {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  width: 100%;
+
+  // Carrousel bord à bord : la 1re carte s'aligne sur la marge du texte,
+  // la suivante dépasse d'environ 1,75rem pour signaler qu'on peut faire défiler.
+  &--carousel {
+    @media screen and (max-width: $price-carousel) {
+      // Marge = distance entre le bord de l'écran et la colonne de texte, quelle que soit la largeur du conteneur.
+      --carousel-gutter: calc((100vw - 100cqw) / 2);
+      --carousel-gap: var(--space-xs);
+      --carousel-peek: 1.75rem;
+
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      // Cartes de même hauteur : le bas des cartes et les points restent alignés.
+      align-items: stretch;
+      gap: var(--carousel-gap);
       width: 100vw;
-      position: relative;
-      left: 50%;
-      right: 50%;
-      margin-left: -50vw;
-      margin-right: -50vw;
-      display: flex;
-      flex-wrap: wrap;
-      overflow-x: scroll;
-      display: flex;
+      margin-inline: calc(50% - 50vw);
+      // Marge basse pour ne pas couper l'ombre des cartes.
+      padding: var(--space-3xs) var(--carousel-gutter) var(--space-md);
       overflow-x: auto;
-      justify-content: unset !important;
       scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--carousel-gutter);
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
-      flex-wrap: unset;
-      padding-bottom: 2rem;
-      padding-inline: var(--space-md);
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
 
       .package {
-        scroll-snap-align: center;
-        flex: 0 0 min(75%, 350px);
+        flex: 0 0
+          min(
+            // Largeur de la colonne + marge droite, moins l'espace et l'aperçu de la carte suivante.
+            calc(100cqw + var(--carousel-gutter) - var(--carousel-gap) - var(--carousel-peek)),
+            26rem
+          );
+        scroll-snap-align: start;
+        // Un geste = une carte, même sur un swipe rapide.
+        scroll-snap-stop: always;
       }
+
+      // Carte « formules » resserrée pour limiter l'écart de hauteur avec la carte « unité ».
+      .package__list li.package__item--formula {
+        padding-block: var(--space-2xs);
+      }
+
+      .package__item--featured {
+        padding-block: var(--space-2xs);
+      }
+
+      .package__installments {
+        margin-top: var(--space-3xs);
+      }
+    }
+  }
+
+  // Même rendu que les indicateurs de la galerie des pages bassin :
+  // pastilles de 12 × 10 px bleu clair, l'active passe en bleu nuit et s'allonge (~37 px).
+  &__dots {
+    display: none;
+
+    @media screen and (max-width: $price-carousel) {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-4xs);
+      margin-top: calc(var(--space-sm) - var(--space-md));
+    }
+  }
+
+  // Le bouton occupe toute la hauteur cliquable (2rem) ; la barre visible est dessinée en ::before.
+  &__dot {
+    display: flex;
+    align-items: center;
+    width: 12px;
+    height: var(--space-block);
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: width 0.3s ease;
+
+    &::before {
+      content: '';
+      width: 100%;
+      height: 10px;
+      border-radius: var(--border-radius);
+      background-color: var(--color-secondary);
+      transition: background-color 0.3s ease;
+    }
+
+    &:hover::before {
+      background-color: hsla(var(--link-color-primary-hsl), 0.6);
+    }
+
+    &.is-active {
+      width: 37px;
+
+      &::before {
+        background-color: var(--color-primary);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
     }
   }
 }
 
+// Carte
 .package {
-  flex-basis: min(400px, calc(50% - var(--space-md)));
-  padding: var(--space-md);
-  height: 100%;
-  background-color: var(--color-bg-light-alt);
+  // Les cartes se partagent toute la largeur disponible ; sous ~630 px elles passent l'une sous l'autre.
+  flex: 1 1 300px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--space-sm);
+  padding: var(--space-md);
   text-align: center;
-  border-radius: var(--regular-border-radius);
-  box-shadow: 0 10px 15px -3px hsla(var(--link-color-primary-hsl), 0.3),
-    0 4px 6px -4px hsla(var(--link-color-primary-hsl), 0.3);
-  flex-wrap: wrap;
   color: var(--color-primary);
+  background-color: var(--color-bg-light-alt);
+  border-radius: var(--regular-border-radius);
+  box-shadow:
+    0 10px 15px -3px hsla(var(--link-color-primary-hsl), 0.3),
+    0 4px 6px -4px hsla(var(--link-color-primary-hsl), 0.3);
 
-  @media screen and (max-width: 768px) {
-    flex-basis: 100%;
-    padding-inline: var(--space-xs);
+  @media screen and (max-width: $price-mobile) {
+    padding-inline: var(--space-sm);
+  }
+
+  // Carte seule dans son groupe : largeur de lecture confortable plutôt que pleine largeur.
+  .packages > &:only-child {
+    flex: 0 1 min(560px, 100%);
+  }
+
+  .packages > &--wide:only-child {
+    flex-basis: min(720px, 100%);
   }
 
   &__title {
@@ -85,6 +182,7 @@
       font-weight: 600;
     }
   }
+
   &__subtitle {
     font-size: var(--fs-xs);
     font-family: var(--ff-pacifico);
@@ -95,77 +193,199 @@
     margin: 0;
     display: flex;
     gap: var(--space-2xs);
-    justify-content: flex-start;
     align-items: flex-start;
     text-align: left;
 
-    @media screen and (max-width: 768px) {
+    @media screen and (max-width: $price-mobile) {
       align-items: center;
     }
 
     svg {
+      flex-shrink: 0;
       width: 2.5rem;
-      @media screen and (max-width: 768px) {
+
+      @media screen and (max-width: $price-mobile) {
         width: 1.5rem;
       }
     }
   }
 
+  // Liste de tarifs
   &__list {
     width: 100%;
 
     li {
-      font-size: var(--fs-base);
-      list-style: none;
-      padding-inline-start: 0;
-      border-width: 1px;
-      padding: var(--space-sm) var(--space-2xs);
       display: grid;
-      grid-template-columns: 3fr 1fr;
-      justify-content: space-between;
+      grid-template-columns: 1fr auto;
       align-items: center;
       column-gap: var(--space-xs);
-      row-gap: 0;
+      padding: var(--space-sm) var(--space-2xs);
+      font-size: var(--fs-base);
+      list-style: none;
 
       &:not(:last-child) {
         border-bottom: 1px solid transparent;
-        /* hide the default border */
         border-image: linear-gradient(
             to right,
-            hsla(var(--link-color-primary-hsl), 0),
-            hsla(var(--link-color-primary-hsl), 0) 25%,
+            transparent 25%,
             hsla(var(--link-color-primary-hsl), 0.1) 25%,
             hsla(var(--link-color-primary-hsl), 0.1) 75%,
-            hsla(var(--link-color-primary-hsl), 0) 75%,
-            hsla(var(--link-color-primary-hsl), 0)
+            transparent 75%
           )
           1;
       }
 
       & > .package__extra-desc {
+        grid-column: 1 / -1;
         text-align: left;
         font-style: italic;
         font-size: calc(var(--fs-base) * 0.9);
-        color: var(--color-secondary);
       }
 
       &:has(.package__txt) {
         grid-template-columns: 1fr;
       }
+
+      &.package__item--formula {
+        align-items: start;
+      }
     }
   }
 
   &__price {
-    background: white;
-    border: 1px solid hsla(var(--link-color-primary-hsl), 0.1);
-    padding: 0.5rem;
-    border-radius: 100vh;
-    font-weight: bolder;
-    /* font-family: var(--ff-pacifico); */
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
+    padding: var(--space-3xs) var(--space-xs);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
     white-space: nowrap;
+    background-color: var(--color-white);
+    border: 1px solid hsla(var(--link-color-primary-hsl), 0.1);
+    border-radius: var(--border-radius);
+  }
+
+  // Formule mise en avant (porte un badge)
+  &__item--featured {
+    margin-top: var(--space-3xs);
+    background-color: hsla(var(--link-color-secondary-hsl), 0.08);
+    border: 1px solid hsla(var(--link-color-secondary-hsl), 0.4);
+    border-radius: var(--small-border-radius);
+    padding-inline: var(--space-xs);
+  }
+
+  &__item-name {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+  }
+
+  &__badge {
+    display: inline-block;
+    padding: var(--space-5xs) var(--space-2xs);
+    font-size: calc(var(--fs-base) * 0.85);
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--color-primary);
+    background-color: var(--color-secondary);
+    border-radius: var(--border-radius);
+  }
+
+  &__total {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-4xs);
+  }
+
+  // Prix par séance + économie sur une seule ligne
+  &__unit {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: var(--space-4xs) var(--space-3xs);
+  }
+
+  &__per-session {
+    font-size: calc(var(--fs-base) * 0.875);
+    font-style: italic;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  &__savings {
+    padding: 0 var(--space-3xs);
+    font-size: calc(var(--fs-base) * 0.875);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--color-primary);
+    background-color: var(--color-success);
+    border-radius: var(--border-radius);
+  }
+
+  &__validity {
+    grid-column: 1 / -1;
+    padding-top: var(--space-4xs);
+    font-size: calc(var(--fs-base) * 0.875);
+    color: var(--color-black-a75);
+  }
+
+  &__installments {
+    grid-column: 1 / -1;
+    display: inline-flex;
+    width: fit-content;
+    margin-top: var(--space-2xs);
+    padding: var(--space-5xs) var(--space-xs);
+    font-size: calc(var(--fs-base) * 0.875);
+    font-weight: 600;
+    background-color: hsla(var(--link-color-primary-hsl), 0.08);
+    border-radius: var(--border-radius);
+  }
+
+  // Tableau comparatif (cours à domicile)
+  &__table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: var(--fs-base);
+
+    th,
+    td {
+      padding: var(--space-2xs);
+      vertical-align: top;
+      text-align: center;
+    }
+
+    thead th {
+      font-weight: 700;
+      font-size: var(--fs-sm);
+    }
+
+    tbody th {
+      font-weight: 400;
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+
+    tbody tr:not(:last-child) {
+      border-bottom: 1px solid hsla(var(--link-color-primary-hsl), 0.1);
+    }
+
+    .package__extra-desc {
+      display: block;
+      margin-top: var(--space-4xs);
+      font-size: calc(var(--fs-base) * 0.875);
+      font-style: italic;
+      overflow-wrap: anywhere;
+    }
   }
 
   & > a.btn {
@@ -173,3 +393,73 @@
   }
 }
 
+// Sélecteur « En bassin / À domicile »
+.location-toggle {
+  position: relative;
+  display: flex;
+  gap: var(--space-4xs);
+  width: fit-content;
+  margin-inline: auto;
+  margin-block: var(--space-block);
+  padding: var(--space-4xs);
+  background-color: var(--color-bg-light);
+  border-radius: var(--regular-border-radius);
+
+  &__slider {
+    position: absolute;
+    inset-block: var(--space-4xs);
+    left: var(--space-4xs);
+    width: calc((100% - 3 * var(--space-4xs)) / 2);
+    background-color: var(--color-primary);
+    border-radius: calc(var(--regular-border-radius) - var(--space-4xs));
+    box-shadow:
+      0 2px 8px hsla(var(--link-color-primary-hsl), 0.25),
+      0 1px 2px hsla(var(--link-color-primary-hsl), 0.15);
+    transition: transform 0.25s ease;
+    pointer-events: none;
+  }
+
+  &[data-active='1'] &__slider {
+    transform: translateX(calc(100% + var(--space-4xs)));
+  }
+
+  &__btn {
+    position: relative;
+    z-index: 1;
+    flex: 1 1 0;
+    min-height: 44px;
+    padding: var(--space-2xs) var(--space-sm);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--color-black);
+    background-color: transparent;
+    border: none;
+    border-radius: calc(var(--regular-border-radius) - var(--space-4xs));
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: color 0.25s ease;
+
+    &[aria-pressed='true'] {
+      color: var(--color-white);
+    }
+
+    &:hover:not([aria-pressed='true']) {
+      color: var(--color-primary);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .location-toggle__slider,
+  .location-toggle__btn,
+  .packages__dot,
+  .packages__dot::before {
+    transition: none;
+  }
+}

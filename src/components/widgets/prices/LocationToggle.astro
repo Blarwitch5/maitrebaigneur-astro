@@ -1,0 +1,61 @@
+---
+/**
+ * Sélecteur « En bassin / À domicile » des grilles tarifaires.
+ * Chaque option pilote un panneau (attribut `hidden`) identifié par `panelId`.
+ */
+interface Option {
+  label: string;
+  panelId: string;
+}
+
+interface Props {
+  options: [Option, Option];
+  label?: string;
+}
+
+const { options, label = 'Lieu des séances' } = Astro.props;
+---
+
+<div class='location-toggle' role='group' aria-label={label} data-location-toggle data-active='0'>
+  <span class='location-toggle__slider' aria-hidden='true'></span>
+  {
+    options.map((option, index) => (
+      <button
+        type='button'
+        class='location-toggle__btn'
+        aria-pressed={index === 0 ? 'true' : 'false'}
+        aria-controls={option.panelId}
+        data-index={index}
+      >
+        {option.label}
+      </button>
+    ))
+  }
+</div>
+
+<script>
+  function setupLocationToggles() {
+    document.querySelectorAll<HTMLElement>('[data-location-toggle]').forEach((toggle) => {
+      if (toggle.dataset.ready) return;
+      toggle.dataset.ready = 'true';
+
+      const buttons = [...toggle.querySelectorAll<HTMLButtonElement>('.location-toggle__btn')];
+
+      const select = (activeIndex: number) => {
+        toggle.dataset.active = String(activeIndex);
+        buttons.forEach((button, index) => {
+          const isActive = index === activeIndex;
+          button.setAttribute('aria-pressed', String(isActive));
+          const panelId = button.getAttribute('aria-controls');
+          const panel = panelId ? document.getElementById(panelId) : null;
+          if (panel) panel.hidden = !isActive;
+        });
+      };
+
+      buttons.forEach((button, index) => button.addEventListener('click', () => select(index)));
+    });
+  }
+
+  setupLocationToggles();
+  document.addEventListener('astro:after-swap', setupLocationToggles);
+</script>

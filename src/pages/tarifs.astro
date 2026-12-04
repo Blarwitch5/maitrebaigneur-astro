@@ -15,6 +15,7 @@ import Button from '@components/ui/Button.astro';
 
 import tarifs from '@assets/images/page-title/page_tarifs.jpg';
 import pricesData from '@assets/data/prices.json';
+import { formatPrice } from '@utils/formatPrice';
 
 const { prices } = pricesData;
 
@@ -63,7 +64,7 @@ const page = {
               >
                 <Icon name='fun' />
                 <span>Cours de natation</span>
-                <span class='tab__price'>dès {prices.swimmingLessons.pool.single[0].price}€</span>
+                <span class='tab__price'>dès {formatPrice(prices.swimmingLessons.pool.single[0].price)}</span>
               </button>
               <button
                 id='tab-bebe'
@@ -76,7 +77,7 @@ const page = {
               >
                 <Icon name='baby' />
                 <span>Bébé nageur</span>
-                <span class='tab__price'>dès {prices.babySwimming.pool.single[0].price}€</span>
+                <span class='tab__price'>dès {formatPrice(prices.babySwimming.pool.single[0].price)}</span>
               </button>
             </div>
           </div>
@@ -93,7 +94,7 @@ const page = {
                 Cours pour tous les niveaux, du débutant au nageur avancé, en bassin
                 d'apprentissage ou à domicile. Individuels ou en petit groupe, avec un moniteur
                 professionnel. Séances de <strong>30 minutes</strong>, à partir de <span
-                  class='highlight-price'>20€</span
+                  class='highlight-price'>20 €</span
                 >.
               </p>
               <div class='pricing__wrapper'>
@@ -112,7 +113,7 @@ const page = {
               <p class='desc'>
                 Cours dédiés aux enfants de 3 mois à 3 ans pour les initier à l'eau en douceur.
                 Séances de <strong>30 minutes</strong>, à partir de <span class='highlight-price'
-                  >20€</span
+                  >20 €</span
                 >.
               </p>
               <ul>
@@ -172,11 +173,11 @@ const page = {
                 <ul class='package__list'>
                   <li class='package__item'>
                     {prices.aquaversaire.surveillanceTime} heures
-                    <span class='package__price'>{prices.aquaversaire.price}€</span>
+                    <span class='package__price'>{formatPrice(prices.aquaversaire.price)}</span>
                   </li>
                   <li class='package__item'>
                     {prices.aquaversaire.extra.desc}
-                    <span class='package__price'>{prices.aquaversaire.extra.price}€</span>
+                    <span class='package__price'>{formatPrice(prices.aquaversaire.extra.price)}</span>
                   </li>
                 </ul>
                 <Button
@@ -201,7 +202,8 @@ const page = {
 <style lang='scss'>
   .pricing {
     display: grid;
-    grid-template-columns: 1fr;
+    // minmax(0, …) : la colonne ne s'élargit pas au contenu (carrousel bord à bord) et reste centrée.
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-md);
 
     .tab {
@@ -272,7 +274,7 @@ const page = {
           0 4px 6px -4px hsla(var(--link-color-primary-hsl), 0.3);
 
         &:hover {
-          color: var(--color-white);
+          color: var(--color-primary);
           background-color: var(--color-secondary);
         }
         &.active {
@@ -300,14 +302,12 @@ const page = {
       }
     }
 
+    // Pas de marge latérale : les grilles tarifaires s'alignent sur la grille « Événements ».
     &__wrapper {
-      padding: var(--space-md);
+      padding-block: var(--space-md);
       display: flex;
       justify-content: center;
       flex-direction: column;
-      @media screen and (max-width: 768px) {
-        padding-inline: 0;
-      }
     }
 
     &__events {
@@ -331,7 +331,7 @@ const page = {
     display: block;
     font-size: var(--fs-base);
     opacity: 0.75;
-    margin-top: 2px;
+    margin-top: var(--space-5xs);
   }
 
   .pricing__events-title {

@@ -3,6 +3,7 @@ import Button from "@components/ui/Button.astro";
 import site from "@assets/data/prices.json";
 import options from "@assets/data/formOptions.json";
 import Title from "@components/ui/Title.astro";
+import { formatPrice } from "@utils/formatPrice";
 
 const { prices } = site;
 const aquaversaire = prices.aquaversaire;
@@ -11,7 +12,7 @@ const aquaversaryOption = options.find((o) => o.slug === "organiser-un-aquaversa
 ---
 
 <div class="packages-container aquaversaire">
-  <div>
+  <div class="packages">
     <div class="package">
       <Title level="4" class="package__title">{aquaversaire.name}</Title>
 
@@ -21,13 +22,13 @@ const aquaversaryOption = options.find((o) => o.slug === "organiser-un-aquaversa
         </li>
         <li class="package__item">
           {aquaversaire.surveillanceTime} heures <span class="package__price"
-            >{aquaversaire.price}€</span
+            >{formatPrice(aquaversaire.price)}</span
           >
         </li>
 
         <li class="package__item">
           {aquaversaire.extra.desc}
-          <span class="package__price">{aquaversaire.extra.price}€</span>
+          <span class="package__price">{formatPrice(aquaversaire.extra.price)}</span>
         </li>
       </ul>
       <Button

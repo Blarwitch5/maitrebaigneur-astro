@@ -1,20 +1,21 @@
 ---
 import site from "@assets/data/prices.json";
 import Title from "@components/ui/Title.astro";
+import { formatPrice } from "@utils/formatPrice";
 
 const { prices } = site;
 const diploma = prices.diploma;
 ---
 
 <div class="packages-container diploma">
-  <div>
+  <div class="packages">
     <div class="package">
       <Title level="4" class="package__title">{diploma.name}</Title>
       <Title level="5" class="package__title--alt">{diploma.name_2}</Title>
       <ul class="package__list">
         <li class="package__item">
           {diploma.distance}
-          <span class="package__price">{diploma.price}€</span>
+          <span class="package__price">{formatPrice(diploma.price)}</span>
         </li>
       </ul>
     </div>

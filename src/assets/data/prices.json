@@ -2,6 +2,7 @@
   "prices": {
     "swimmingLessons": {
       "pool": {
+        "referencePrice": 25,
         "single": [
           { "name": "Séance découverte", "price": 20 },
           { "name": "Pack 2 séances découverte", "price": 35 },
@@ -44,24 +45,25 @@
             {
               "name": "2 baigneurs",
               "price": 50,
-              "extraDesc": "Soit 25€ les 30 minutes par baigneur"
+              "extraDesc": "Soit 25\u00a0€ les 30 minutes par baigneur"
             },
             {
               "name": "3 baigneurs",
               "price": 50,
-              "extraDesc": "Soit 16,70€ les 30 minutes par baigneur"
+              "extraDesc": "Soit 16,70\u00a0€ les 30 minutes par baigneur"
             }
           ],
           "1h": [
             { "name": "1 baigneur", "price": 90, "extraDesc": "" },
-            { "name": "2 baigneurs", "price": 90, "extraDesc": "Soit 45€ l'heure par baigneur" },
-            { "name": "3 baigneurs", "price": 90, "extraDesc": "Soit 30€ l'heure par baigneur" }
+            { "name": "2 baigneurs", "price": 90, "extraDesc": "Soit 45\u00a0€ l'heure par baigneur" },
+            { "name": "3 baigneurs", "price": 90, "extraDesc": "Soit 30\u00a0€ l'heure par baigneur" }
           ]
         }
       }
     },
     "babySwimming": {
       "pool": {
+        "referencePrice": 25,
         "single": [
           { "name": "Séance découverte", "price": 20 },
           { "name": "Pack 2 séances découverte", "price": 35 },
@@ -102,12 +104,12 @@
           {
             "name": "1 Séance pour 2 bébés",
             "price": 50,
-            "extraDesc": "Soit 25€ par baigneur"
+            "extraDesc": "Soit 25\u00a0€ par baigneur"
           },
           {
             "name": "1 Séance pour 3 baigneurs",
             "price": 50,
-            "extraDesc": "Soit 16,70€ par baigneur"
+            "extraDesc": "Soit 16,70\u00a0€ par baigneur"
           }
         ]
       }
