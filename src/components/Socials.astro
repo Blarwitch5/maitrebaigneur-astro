@@ -13,7 +13,8 @@ const socials = [
   },
   {
     link: "https://api.whatsapp.com/send?phone=0033677007584",
-    title: "Whastapp",
+    title: "WhatsApp",
+    label: "Écrire sur WhatsApp",
     icon: "whatsapp",
   },
 ];
@@ -28,12 +29,12 @@ const { iconVersion } = Astro.props;
         <a
           href={social.link}
           class="socials__link"
-          title={`Visitez notre page ${social.title}`}
+          title={social.label ?? `Visitez notre page ${social.title}`}
           target="_blank"
           rel="noopener"
         >
-          <Icon name={social.icon} />
-          <span class="sr-only">{social.title}</span>
+          <Icon name={social.icon} aria-hidden="true" />
+          <span class="sr-only">{social.label ?? social.title}</span>
         </a>
       </li>
     ))
@@ -47,7 +48,7 @@ const { iconVersion } = Astro.props;
     display: flex;
     flex-direction: row;
     justify-content: center;
-    gap: 1rem;
+    gap: var(--space-base);
 
     //social icons commun style
     &__link {
@@ -68,12 +69,17 @@ const { iconVersion } = Astro.props;
         height: 2rem;
       }
 
+      &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 3px;
+      }
+
       &::before {
         position: absolute;
         content: "";
-        top: -2px;
-        bottom: -2px;
-        left: -2px;
+        top: calc(var(--space-5xs) * -1);
+        bottom: calc(var(--space-5xs) * -1);
+        left: calc(var(--space-5xs) * -1);
         right: 100%;
         transition: 0.2s;
         transition-timing-function: ease;
@@ -84,7 +90,7 @@ const { iconVersion } = Astro.props;
 
       &:hover {
         &::before {
-          right: -2px;
+          right: calc(var(--space-5xs) * -1);
         }
       }
     }
@@ -106,9 +112,9 @@ const { iconVersion } = Astro.props;
         &::before {
           position: absolute;
           content: "";
-          top: -2px;
-          bottom: -2px;
-          left: -2px;
+          top: calc(var(--space-5xs) * -1);
+          bottom: calc(var(--space-5xs) * -1);
+          left: calc(var(--space-5xs) * -1);
           right: 100%;
           background: var(--color-white);
           transition: 0.2s;
@@ -121,7 +127,7 @@ const { iconVersion } = Astro.props;
         &:hover {
           box-shadow: inset 0 0 0px 2px var(--color-white);
           &::before {
-            right: -2px;
+            right: calc(var(--space-5xs) * -1);
           }
         }
       }
@@ -140,7 +146,7 @@ const { iconVersion } = Astro.props;
         &:hover {
           box-shadow: inset 0 0 0px 2px var(--color-primary);
           &::before {
-            right: -2px;
+            right: calc(var(--space-5xs) * -1);
           }
         }
       }

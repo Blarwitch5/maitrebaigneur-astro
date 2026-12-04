@@ -17,14 +17,22 @@ const logo = {
   path: logoImg,
   width: 200,
   height: 200,
-  alt: 'Logo Maître-Baigneur',
 };
 ---
 
-<div id='modal' class='modal' role='dialog' aria-modal='true' aria-label='Menu de navigation' aria-hidden='true'>
+<div
+  id='modal'
+  class='modal'
+  role='dialog'
+  aria-modal='false'
+  aria-label='Menu de navigation'
+  aria-hidden='true'
+  inert
+>
   <div class='modal__content'>
-    <Image src={logo.path} alt={logo.alt} class='logo' width='200' />
-    <nav class='sidenav' id='side-navigation' aria-label='Navigation principale'>
+    <Image src={logo.path} alt='' class='logo' width={200} height={167} aria-hidden='true' />
+    <div class='sidenav'>
+      <nav id='side-navigation' aria-label='Navigation principale'>
       <ul class='navbar-nav' role='list'>
         {
           secondaryNav.map((item) => (
@@ -39,10 +47,10 @@ const logo = {
                     aria-controls='dropdown'
                   >
                     {item.name}
-                    <Icon name='arrow_down' />
+                    <Icon name='arrow_down' aria-hidden='true' />
                   </Button>
 
-                  <ul id='dropdown' class='dropdown__menu submenu' role='list'>
+                  <ul id='dropdown' class='dropdown__menu submenu' role='list' inert>
                     {item.children.map((child) => (
                       <li class='nav-item submenu__item'>
                         <Button class='nav-link dropdown__title' href={child.href}>
@@ -64,6 +72,7 @@ const logo = {
                   <Icon name={item.icon} aria-hidden='true' />
                   <Button class='nav-link' href={item.href} newTab={item.inNewTab}>
                     {item.name}
+                    {item.inNewTab && <span class='sr-only'> (nouvel onglet)</span>}
                   </Button>
                 </li>
               )}
@@ -71,8 +80,9 @@ const logo = {
           ))
         }
       </ul>
+      </nav>
       <Socials iconVersion='light' />
-    </nav>
+    </div>
     <!-- close button -->
     <CloseBtn />
   </div>
@@ -85,11 +95,11 @@ const logo = {
     width: 50%;
     max-width: 1000px;
     position: fixed;
-    z-index: 999;
+    z-index: 1100;
     left: 100%;
     top: 0;
     background-color: var(--color-primary);
-    padding-block: 3rem 2rem;
+    padding-block: var(--space-block-lg) var(--space-block);
     transition: transform 0.3s linear;
     transform: translateX(0%);
 
@@ -109,7 +119,8 @@ const logo = {
 
     &__content {
       height: 100%;
-      overflow-y: scroll;
+      overflow-y: auto;
+      overscroll-behavior: contain;
       display: grid;
     }
   }
@@ -118,6 +129,10 @@ const logo = {
     align-items: center;
     justify-content: center;
     flex-direction: column;
+
+    > nav {
+      width: 100%;
+    }
   }
   .logo {
     position: absolute;
@@ -139,7 +154,7 @@ const logo = {
     padding: 0;
     width: calc(100% - 2rem);
     margin-inline: auto;
-    gap: 2px;
+    gap: var(--space-5xs);
     width: 50%;
 
     @media screen and (max-width: 768px) {
@@ -176,6 +191,18 @@ const logo = {
         text-decoration: none;
         line-height: 2rem;
         flex-grow: 1;
+
+        &:focus-visible {
+          outline: 2px solid currentColor;
+          outline-offset: 2px;
+        }
+
+        &[aria-current='page'] {
+          font-weight: 700;
+          text-decoration: underline;
+          text-underline-offset: 0.25em;
+          text-decoration-thickness: 1px;
+        }
       }
 
       svg {
@@ -184,8 +211,10 @@ const logo = {
         height: 2.25rem;
         flex-shrink: 0;
         margin-right: var(--space-2xs);
-        transition: all 0.2s ease-in-out;
-        padding: calc(0.5rem / 2);
+        transition:
+          background-color 0.2s ease-in-out,
+          border-radius 0.2s ease-in-out;
+        padding: calc(var(--space-3xs) / 2);
       }
     }
   }
@@ -194,7 +223,14 @@ const logo = {
     flex-wrap: wrap;
 
     button {
-      all: unset;
+      appearance: none;
+      background: none;
+      border: 0;
+      margin: 0;
+      padding: 0;
+      font: inherit;
+      text-align: inherit;
+      cursor: pointer;
       color: white;
       width: 100%;
       display: flex;
@@ -202,13 +238,18 @@ const logo = {
       align-items: center;
       flex: 0 0 calc(100% - 2.5rem - var(--space-2xs));
 
+      &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+      }
+
       svg {
         width: 2rem;
         transition: transform 0.3s ease-in-out;
       }
     }
     &__menu {
-      padding-inline: 2rem;
+      padding-inline: var(--space-block);
       max-height: 0;
       overflow: hidden;
       transition:
@@ -222,7 +263,7 @@ const logo = {
       & > .nav-item {
         font-weight: 400;
         &:not(:last-child) {
-          margin-bottom: 0.5rem;
+          margin-bottom: var(--space-3xs);
         }
 
         & > a {
@@ -238,7 +279,7 @@ const logo = {
       .dropdown__menu {
         margin-top: var(--space-2xs);
         max-height: 500px;
-        padding-block: 0.5rem;
+        padding-block: var(--space-3xs);
       }
       button {
         svg {
@@ -248,12 +289,21 @@ const logo = {
       }
     }
   }
-  .close-btn {
+    .close-btn {
     position: absolute;
     top: 20px;
     right: 45px;
     font-size: 60px;
     text-decoration: none;
     color: var(--color-white);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .modal,
+    .navbar-nav .nav-item svg,
+    .dropdown__menu,
+    .dropdown button svg {
+      transition: none;
+    }
   }
 </style>
