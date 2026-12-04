@@ -1,7 +1,7 @@
 ---
 import Button from '@components/ui/Button.astro';
 import Title from '@components/ui/Title.astro';
-import { Picture } from 'astro:assets';
+import { Image } from 'astro:assets';
 import fallbackImg from '@assets/images/page-title/fallback.jpg';
 
 import poolsData from '@assets/data/pools.ts';
@@ -36,13 +36,14 @@ const gridPositions = [
         <li
           style={`--x1: ${gridPositions[index].x1}; --x2: ${gridPositions[index].x2}; --y1: ${gridPositions[index].y1}; --y2: ${gridPositions[index].y2};`}
         >
-          <Picture
+          <Image
             class='partners__item scroll__item'
             src={pool.image.path || fallbackImg}
             alt={pool.image.alt}
             width={300}
             height={300}
-            formats={['avif', 'webp']}
+            format="webp"
+            quality={70}
             sizes="(max-width: 768px) 25vw, 150px"
           />
         </li>
@@ -55,18 +56,18 @@ const gridPositions = [
   :global(.pools__wrapper) {
     display: grid;
     grid-template-columns: calc((100% * 2 / 3) - 2rem) calc((100% * 1 / 3) - 2rem);
-    gap: 4rem;
+    gap: var(--space-section);
     align-items: center;
     padding-bottom: var(--space-lg);
 
     @media screen and (max-width: 992px) {
       grid-template-columns: calc(40% - 1rem) calc(60% - 1rem);
-      gap: 2rem;
+      gap: var(--space-block);
     }
 
     @media screen and (max-width: 768px) {
       grid-template-columns: 1fr;
-      gap: 2rem;
+      gap: var(--space-block);
     }
   }
 
@@ -101,14 +102,10 @@ const gridPositions = [
       0 10px 15px -3px hsla(var(--link-color-primary-hsl), 0.3),
       0 4px 6px -4px hsla(var(--link-color-primary-hsl), 0.3);
 
-    picture {
+    img {
       width: 100%;
-      height: auto;
-      img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
+      height: 100%;
+      object-fit: cover;
     }
   }
 

@@ -1,11 +1,9 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import Socials from '@components/Socials.astro';
 import Button from '@components/ui/Button.astro';
 import Title from '@components/ui/Title.astro';
 import Waves from '@components/ui/shapes/Waves.astro';
-
-import { images } from '@utils/images';
 
 import { reservationLink } from '@assets/data/data.json';
 
@@ -41,27 +39,38 @@ const heroImages = [
   },
 ];
 
-// Sélection aléatoire de l'image de départ
-const startIndex = Math.floor(Math.random() * heroImages.length);
+const nextSlides = await Promise.all(
+  heroImages.slice(1).map(async (hero) => {
+    const optimized = await getImage({
+      src: hero.path,
+      width: 1920,
+      height: 1080,
+      format: 'webp',
+      quality: 70,
+    });
+    return { src: optimized.src, alt: hero.alt };
+  })
+);
 ---
 
-<section id='hero' class='hero' aria-label={ariaLabel}>
+<section id='hero' class='hero' aria-label={ariaLabel} data-slides={JSON.stringify(nextSlides)}>
   <div class='hero__img'>
-    {
-      heroImages.map((hero, index) => (
-        <div class={`hero__img-item ${index === startIndex ? 'active' : ''}`} data-index={index}>
-          <Image
-            src={hero.path}
-            alt={hero.alt}
-            width={1920}
-            height={1080}
-            sizes="100vw"
-            loading={index === 0 ? 'eager' : 'lazy'}
-            fetchpriority={index === 0 ? 'high' : 'auto'}
-          />
-        </div>
-      ))
-    }
+    <div class='hero__img-item active'>
+      <Image
+        src={heroImages[0].path}
+        alt={heroImages[0].alt}
+        width={1920}
+        height={1080}
+        sizes="100vw"
+        format="webp"
+        quality={70}
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+    <div class='hero__img-item' aria-hidden='true'>
+      <img alt='' width='1920' height='1080' />
+    </div>
   </div>
   <div class='hero__content'>
     <Title level='1' class='hero__title' data-aos='fade-down'>
@@ -87,6 +96,15 @@ const startIndex = Math.floor(Math.random() * heroImages.length);
       </Button>
     </div>
   </div>
+  <button type="button" class="hero__pause" aria-pressed="false" aria-label="Pause du diaporama">
+    <svg class="hero__pause-icon hero__pause-icon--pause" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="6" y="5" width="4" height="14" rx="1"></rect>
+      <rect x="14" y="5" width="4" height="14" rx="1"></rect>
+    </svg>
+    <svg class="hero__pause-icon hero__pause-icon--play" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M8 5.5v13l11-6.5-11-6.5z"></path>
+    </svg>
+  </button>
   <div class='socials__wrapper'>
     <Socials iconVersion='light' />
   </div>
@@ -114,38 +132,50 @@ const startIndex = Math.floor(Math.random() * heroImages.length);
       &::before {
         content: '';
         position: absolute;
-        top: 0;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        background: hsla(var(--link-color-black-hsl), 0.4);
+        inset: 0;
         z-index: 2;
+        pointer-events: none;
+        background:
+          linear-gradient(
+            to bottom,
+            hsla(var(--link-color-primary-hsl), 0.55),
+            transparent 18%
+          ),
+          radial-gradient(
+            ellipse 68% 52% at 50% 46%,
+            hsla(var(--link-color-primary-hsl), 0.5),
+            hsla(var(--link-color-primary-hsl), 0.16) 56%,
+            transparent 76%
+          ),
+          linear-gradient(
+            to top,
+            hsla(var(--link-color-primary-hsl), 0.38),
+            transparent 32%
+          );
       }
 
       &-item {
         position: absolute;
-        top: 0;
-        bottom: 0;
-        left: 0;
-        right: 0;
+        inset: 0;
         opacity: 0;
-        transition: opacity 2s ease-in-out;
         z-index: 0;
+        transition: opacity 1.1s ease;
 
         &.active {
           opacity: 1;
           z-index: 1;
         }
 
-        picture {
-          height: 100%;
+        picture,
+        img {
+          display: block;
           width: 100%;
+          height: 100%;
         }
 
         img {
           object-fit: cover;
-          height: 100%;
-          width: 100%;
+          filter: saturate(1.16) contrast(1.08);
         }
       }
     }
@@ -170,19 +200,19 @@ const startIndex = Math.floor(Math.random() * heroImages.length);
 
       span {
         display: block;
-        font-weight: 100;
+        font-weight: 400;
         font-size: clamp(2rem, 3vw + 1rem, 3rem);
-        margin-top: 0.5rem;
+        margin-top: var(--space-3xs);
       }
     }
     &__cta {
       display: flex;
       align-items: center;
-      gap: 1rem;
+      gap: var(--space-base);
 
       @media screen and (max-width: 576px) {
         flex-direction: column-reverse;
-        gap: 1rem;
+        gap: var(--space-base);
       }
       a {
         min-width: max-content;
@@ -194,10 +224,68 @@ const startIndex = Math.floor(Math.random() * heroImages.length);
     }
   }
 
+  .hero__pause {
+    position: absolute;
+    bottom: var(--space-lg);
+    left: var(--space-lg);
+    z-index: 8;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--border-radius);
+    background: var(--color-bg-light);
+    color: var(--color-primary);
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 3px;
+    }
+
+    @media screen and (max-width: 768px) {
+      bottom: var(--space-xl);
+      left: var(--space-sm);
+    }
+  }
+
+  .hero__pause-icon {
+    width: 1.15rem;
+    height: 1.15rem;
+    fill: currentColor;
+  }
+
+  .hero__pause-icon--play {
+    display: none;
+  }
+
+  .hero__pause[aria-pressed='true'] {
+    .hero__pause-icon--pause {
+      display: none;
+    }
+
+    .hero__pause-icon--play {
+      display: block;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__pause {
+      display: none;
+    }
+
+    .hero__img-item {
+      transition: none;
+    }
+  }
+
   .socials__wrapper {
     position: absolute;
-    bottom: 2rem;
-    right: 2rem;
+    bottom: var(--space-block);
+    right: var(--space-block);
     z-index: 8;
 
     @media screen and (max-width: 768px) {
@@ -244,62 +332,103 @@ const startIndex = Math.floor(Math.random() * heroImages.length);
 </style>
 
 <script>
-  (function () {
-    const heroImages = document.querySelectorAll('.hero__img-item');
-    if (heroImages.length <= 1) return;
+  const hero = document.querySelector<HTMLElement>('#hero');
+  const frames = hero ? [...hero.querySelectorAll<HTMLElement>('.hero__img-item')] : [];
+  const firstImg = frames[0]?.querySelector('img');
+  const pause = hero?.querySelector<HTMLButtonElement>('.hero__pause');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const upcoming: { src: string; alt: string }[] = hero?.dataset.slides
+    ? JSON.parse(hero.dataset.slides)
+    : [];
 
-    // Créer un cycle aléatoire avec toutes les images
-    const createRandomCycle = () => {
-      const indices = Array.from({ length: heroImages.length }, (_, i) => i);
-      // Mélanger le tableau (algorithme Fisher-Yates)
-      for (let i = indices.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [indices[i], indices[j]] = [indices[j], indices[i]];
+  if (reduce) {
+    pause?.remove();
+  } else if (hero && firstImg && pause && frames.length > 1 && upcoming.length > 0) {
+    const slides = [{ src: firstImg.currentSrc || firstImg.src, alt: firstImg.alt }, ...upcoming];
+    let index = 0;
+    let front = 0;
+    let timer = 0;
+    let swapping = false;
+
+    const show = (nextIndex: number) => {
+      const slide = slides[nextIndex];
+      if (!slide || nextIndex === index || swapping) return;
+
+      const incoming = (front + 1) % frames.length;
+      const frame = frames[incoming];
+      const target = frame.querySelector('img');
+      if (!target) return;
+
+      swapping = true;
+
+      const reveal = () => {
+        target.alt = slide.alt;
+        frame.classList.add('active');
+        frame.removeAttribute('aria-hidden');
+
+        const previous = frames[front];
+        previous.classList.remove('active');
+        previous.setAttribute('aria-hidden', 'true');
+        const previousImg = previous.querySelector('img');
+        if (previousImg) previousImg.alt = '';
+
+        front = incoming;
+        index = nextIndex;
+        swapping = false;
+
+        const following = slides[(nextIndex + 1) % slides.length];
+        if (following && following.src !== slide.src) {
+          const ahead = new Image();
+          ahead.src = following.src;
+        }
+      };
+
+      const currentSrc = target.currentSrc || target.getAttribute('src') || '';
+      if (currentSrc === slide.src && target.complete && target.naturalWidth > 0) {
+        reveal();
+        return;
       }
-      return indices;
+
+      target.onload = () => {
+        target.onload = null;
+        reveal();
+      };
+      target.onerror = () => {
+        target.onerror = null;
+        swapping = false;
+      };
+      target.removeAttribute('srcset');
+      target.removeAttribute('sizes');
+      target.src = slide.src;
     };
 
-    // Trouver l'index de l'image actuellement active
-    const activeIndex = Array.from(heroImages).findIndex((img) => img.classList.contains('active'));
-
-    // Créer le premier cycle aléatoire avec toutes les images
-    let currentCycle = createRandomCycle();
-    let cycleIndex = 0;
-
-    // Si une image est déjà active, commencer le cycle à l'image suivante
-    if (activeIndex !== -1) {
-      const activeInCycle = currentCycle.indexOf(activeIndex);
-      if (activeInCycle !== -1) {
-        // Commencer après l'image actuellement active
-        cycleIndex = (activeInCycle + 1) % currentCycle.length;
-      }
-    }
-
-    const changeImage = () => {
-      // Retirer la classe active de toutes les images
-      heroImages.forEach((img) => img.classList.remove('active'));
-
-      // Si on a fini le cycle, créer un nouveau cycle aléatoire
-      if (cycleIndex >= currentCycle.length) {
-        currentCycle = createRandomCycle();
-        cycleIndex = 0;
-      }
-
-      // Afficher l'image suivante du cycle
-      const nextIndex = currentCycle[cycleIndex];
-      heroImages[nextIndex].classList.add('active');
-
-      // Passer à l'image suivante
-      cycleIndex++;
-
-      // Si on a fini le cycle, créer un nouveau cycle pour la prochaine fois
-      if (cycleIndex >= currentCycle.length) {
-        currentCycle = createRandomCycle();
-        cycleIndex = 0;
-      }
+    const stop = () => {
+      window.clearInterval(timer);
+      timer = 0;
     };
 
-    // Changer l'image toutes les 5 secondes
-    setInterval(changeImage, 5000);
-  })();
+    const start = () => {
+      stop();
+      timer = window.setInterval(() => {
+        show((index + 1) % slides.length);
+      }, 5000);
+    };
+
+    pause.addEventListener('click', () => {
+      const paused = pause.getAttribute('aria-pressed') === 'true';
+      pause.setAttribute('aria-pressed', paused ? 'false' : 'true');
+      pause.setAttribute(
+        'aria-label',
+        paused ? 'Pause du diaporama' : 'Lecture du diaporama'
+      );
+      if (paused) {
+        show((index + 1) % slides.length);
+        start();
+      } else {
+        stop();
+      }
+    });
+
+    start();
+  }
 </script>

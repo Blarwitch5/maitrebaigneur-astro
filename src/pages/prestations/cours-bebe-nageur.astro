@@ -8,7 +8,7 @@ import SkipToContent from '@components/ui/SkipToContent.astro';
 import BabySwimmingPrices from '@components/widgets/prices/BabySwimmingPrices.astro';
 import PoolsByService from '@components/widgets/PoolsByService.astro';
 import Title from '@components/ui/Title.astro';
-import { Picture } from 'astro:assets';
+import { Image } from 'astro:assets';
 
 import bebenageur from '@assets/images/page-title/page_bebenageur-2.jpg';
 
@@ -107,12 +107,13 @@ const serviceSchema = {
             {
               page.gallery.map((galleryImage) => {
                 return (
-                  <Picture
+                  <Image
                     src={galleryImage.path}
                     alt={galleryImage.alt}
                     width={300}
                     height={400}
-                    formats={['avif', 'webp']}
+                    format="webp"
+                    quality={70}
                     sizes="(max-width: 768px) 80vw, 30vw"
                   />
                 );
@@ -233,18 +234,15 @@ const serviceSchema = {
       grid-template-rows: repeat(5, 75px);
       grid-gap: var(--space-sm);
 
-      picture {
+      img {
         overflow: hidden;
         border-radius: var(--regular-border-radius);
         box-shadow:
           0 10px 15px -3px hsla(var(--link-color-primary-hsl), 0.1),
           0 4px 6px -4px hsla(var(--link-color-primary-hsl), 0.1);
-
-        img {
-          object-fit: cover;
-          width: 100%;
-          height: 100%;
-        }
+        object-fit: cover;
+        width: 100%;
+        height: 100%;
         &:nth-child(1) {
           grid-column: 2 / 4;
           grid-row: 1 / 3;

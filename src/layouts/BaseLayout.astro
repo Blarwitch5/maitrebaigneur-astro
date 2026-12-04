@@ -125,6 +125,7 @@ const position: string = "43.5;5.4";
 const icbm: string = "43.5, 5.4";
 ---
 
+<!DOCTYPE html>
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
@@ -205,8 +206,10 @@ const icbm: string = "43.5, 5.4";
     <script>
       import AOS from "aos";
 
-      // Initialize AOS
-      AOS.init();
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reduce) {
+        AOS.init({ once: true, duration: 400 });
+      }
     </script>
     <script is:inline>
       if ('serviceWorker' in navigator) {

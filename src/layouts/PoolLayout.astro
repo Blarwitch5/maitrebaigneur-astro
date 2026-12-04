@@ -11,10 +11,6 @@ const siteTitle: string = "Maître Baigneur";
 import "sanitize.css";
 import "../assets/styles/main.scss";
 
-//glide required style
-import "node_modules/@glidejs/glide/dist/css/glide.core.min.css";
-import "node_modules/@glidejs/glide/dist/css/glide.theme.min.css";
-
 //differents geotag for the ddifferent pools, default is aix-en-provence (10KM acurancy)
 let region: string;
 let placename: string;
@@ -42,7 +38,7 @@ switch (true) {
     break;
   case currentPage.endsWith("plan-form"):
     region = "FR-13";
-    placename = "Cabri&egrave;s";
+    placename = "Cabriès";
     position = "43.4264974;5.3643899";
     icbm = "43.4264974, 5.3643899";
     break;
