@@ -26,13 +26,13 @@ const levels: Level[] = [
   {
     slug: 'baigneur-en-douceur',
     name: 'Baigneur en douceur',
-    age: 'Dès 3 ans',
-    criterion: 'Peur de la piscine',
+    age: 'Dès 2 ans et demi',
+    criterion: 'Débutant pas en confiance',
     image: {
       path: endouceurImg,
       alt: 'Petit baigneur reposant sa tête sur ses mains au bord de la piscine, lunettes sur la tête',
     },
-    desc: 'Découverte du milieu aquatique dès l’âge de 3 ans !',
+    desc: 'Découverte du milieu aquatique dès 2 ans et demi, avec la possibilité d’être accompagné d’un parent dans l’eau\u00A0!',
     hints: [
       'Mon enfant a peur de la piscine\u00A0?',
       'Mon enfant ne met pas la tête dans l’eau\u00A0?',
@@ -49,37 +49,37 @@ const levels: Level[] = [
     },
     desc: 'Pour les premiers «\u00A0ploufs\u00A0» des Mini-Baigneurs, dites «\u00A0au revoir aux brassards\u00A0» ! Dès 3 ans, nous vous proposons les réflexes anti-noyade avec «\u00A0Savoir Se Sauver\u00A0!\u00A0».',
     hints: [
-      'Mon enfant nage avec les brassards\u00A0?',
-      'Mon enfant ne met pas la tête dans l’eau\u00A0?',
+      'Mon enfant nage avec des brassards\u00A0?',
+      'Mon enfant met la tête dans l’eau volontairement 1 ou 2 secondes\u00A0?',
     ],
   },
   {
     slug: 'petit-baigneur',
     name: 'Petit Baigneur',
-    criterion: 'À l’aise, saute et met la tête sous l’eau',
+    criterion: 'Reste facilement 3 à 5 secondes sous l’eau',
     image: {
       path: petitBaigneurImg,
       alt: 'Enfant de dos s’apprêtant à sauter dans la piscine',
     },
     desc: '«\u00A0Le sourire des enfants\u00A0» restera toujours notre priorité ! Nous pensons qu’apprendre à nager c’est bien, mais apprendre en s’amusant c’est mieux !',
     hints: [
-      'Mon enfant est à l’aise dans l’eau\u00A0?',
-      'Mon enfant saute seul dans la piscine\u00A0?',
-      'Mon enfant met la tête sous l’eau\u00A0?',
+      'Mon enfant reste facilement entre 3 et 5 secondes sous l’eau\u00A0?',
+      'Objectif\u00A0: savoir se sauver sur 8 à 10 mètres sans paniquer\u00A0!',
     ],
   },
   {
     slug: 'moyen-baigneur',
     name: 'Moyen Baigneur',
-    criterion: 'Nage quelques mètres sans matériel',
+    criterion: 'Nage sans matériel et se sauve seul',
     image: {
       path: moyenBaigneurImg,
       alt: 'Petite fille sous l’eau passant dans un cerceau',
     },
     desc: 'Vos enfants sont à l’aise dans l’eau, mais quelques leçons sont nécessaires pour la mise en place des bons mouvements de la brasse et du dos crawlé.',
     hints: [
-      'Mon enfant se débrouille sans matériel\u00A0?',
-      'Mon enfant est capable de nager seul sur quelques mètres\u00A0?',
+      'Mon enfant nage sans matériel\u00A0?',
+      'Mon enfant sait se sauver tout seul sur 8 à 10 mètres\u00A0?',
+      'Objectif\u00A0: apprendre les jambes de brasse\u00A0!',
     ],
   },
   {
