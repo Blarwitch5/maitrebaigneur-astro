@@ -11,22 +11,14 @@ import SubmissionStatusModal from '@components/forms/SubmissionStatusModal/Submi
 import { emptySwimmer, MAX_SWIMMERS, swimmingSchema, todayIsoDate } from './schema.ts';
 import { FORMCARRY_ENDPOINTS, hasFormEndpoint, submitIfHuman } from '../../utils/formcarry.ts';
 
-const LEVEL_SLUGS = [...levels.map((level) => level.slug), 'parent-enfant'] as const;
+const LEVEL_SLUGS = levels.map((level) => level.slug);
 const schema = swimmingSchema(LEVEL_SLUGS);
 
 type SwimmingInput = z.input<typeof schema>;
 type SwimmingOutput = z.output<typeof schema>;
 
-const PARENT_ENFANT = {
-  slug: 'parent-enfant',
-  name: 'Parent-enfant',
-  desc: "Pour les enfants de moins de 3 ans accompagnés d'un parent. Découverte de l'eau en toute sécurité et complicité.",
-  prerequisites: ['Mon enfant a moins de 3 ans', "Je souhaite accompagner mon enfant dans l'eau"],
-};
-
 // Le mail FormCarry est lu tel quel : libellé du niveau plutôt que son slug.
 function levelLabel(slug: string) {
-  if (slug === PARENT_ENFANT.slug) return PARENT_ENFANT.name;
   return levels.find((level) => level.slug === slug)?.name ?? slug;
 }
 
@@ -135,7 +127,6 @@ const SwimmingForm = () => {
   };
 
   const getLevelInfo = (slug: string) => {
-    if (slug === 'parent-enfant') return PARENT_ENFANT;
     return levels.find((l) => l.slug === slug) ?? null;
   };
 
@@ -429,10 +420,9 @@ const SwimmingForm = () => {
                       <option value="">-- Sélectionner un niveau --</option>
                       {levels.map((level) => (
                         <option key={level.slug} value={level.slug}>
-                          {level.name}
+                          {level.alias ? `${level.name} (${level.alias})` : level.name}
                         </option>
                       ))}
-                      <option value="parent-enfant">Parent-enfant (moins de 3 ans)</option>
                     </select>
                     {errors?.swimmers?.[index]?.level && (
                       <p id={`swimmer-${index}-level-error`} className="error-message" role="alert">
