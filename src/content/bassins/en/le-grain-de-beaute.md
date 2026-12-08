@@ -6,6 +6,7 @@ title: "Le Grain de Beauté"
 pool:
   name: "Le Grain de Beauté"
   location: "Velaux"
+  heading: "Our lessons in Velaux"
   desc: "<p>Héléna welcomes us at Le Grain de Beauté, her business in Velaux. All year round, we teach our lessons in her heated indoor pool, which we have to ourselves during our sessions. Our thanks to her for her trust.</p><p>Our qualified swimming instructors teach children and adults in small groups of the same level. Beginners discover the water through play and learn to swim safely. More confident swimmers work on their strokes.</p>"
   facts:
     - label: "Water"

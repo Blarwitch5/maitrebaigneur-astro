@@ -6,6 +6,7 @@ title: "Les Terrasses du Sun"
 pool:
   name: "Les Terrasses du Sun"
   location: "Aix South-West"
+  heading: "Our lessons south-west of Aix-en-Provence"
   desc: "<p>At Les Terrasses du Sun, in Aix-en-Provence, we teach our swimming lessons every weekday morning during the summer.</p><p>Our state-qualified swimming instructors welcome all ages, from the child discovering the water to the adult who wants to improve. Around the pool you'll find sun loungers, parasols and a straw-roofed bar.</p>"
   facts:
     - label: "Lessons"

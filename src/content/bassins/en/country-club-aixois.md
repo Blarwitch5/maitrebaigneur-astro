@@ -6,6 +6,7 @@ title: "Country Club Aixois"
 pool:
   name: "Country Club Aixois"
   location: "Aix-en-Provence"
+  heading: "Our lessons at the Country Club Aixois"
   desc: "<p>The Country Club Aixois is a private club in Aix-en-Provence, with tennis, padel and pétanque in green surroundings. It has two pools, where our team supervises and looks after swimmers.</p><p>From early June to mid-September, we also teach our swimming lessons there. Club members and non-members alike can join, from 2½ years old to adults, to learn, improve or gain confidence.</p><p>You can come just for the lesson, as at our other pools. You can also take a day pass, subject to the club's conditions: lunch at the restaurant, a snack at the bar, a sun lounger booked for the afternoon.</p>"
   facts:
     - label: "Open"

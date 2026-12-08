@@ -6,6 +6,7 @@ title: "Kinémouv'"
 pool:
   name: "Kinémouv'"
   location: "Pertuis"
+  heading: "Our lessons in Pertuis"
   desc: "<p>Since 2022, we have been teaching at Kinémouv' in Pertuis.</p><ul><li><strong>Saturday morning</strong>: baby swimming.</li><li><strong>Saturday afternoon</strong>: swimming lessons, to learn or improve.</li><li><strong>Tuesday and Thursday evenings</strong>: aqua cycling and aqua fitness for adults.</li></ul><p>The Kinémouv' centre also offers physiotherapy sessions every day.</p>"
   facts:
     - label: "Baby swimming"

@@ -6,6 +6,7 @@ title: "Kabanon"
 pool:
   name: "Kabanon"
   location: "Saint-Marc-Jaumegarde"
+  heading: "Our lessons in Saint-Marc-Jaumegarde"
   desc: "<p>The Kabanon is set in the former stables of the Écuries de l'Aube estate, in Saint-Marc-Jaumegarde, a few minutes from Aix-en-Provence. Its restaurant serves local Provençal cooking.</p><p>In summer, we teach our swimming lessons there. The estate has two pools, a tennis court, a beach volleyball court and a pétanque pitch, and you can stroll through the surrounding pine woods.</p>"
   facts:
     - label: "Pools"

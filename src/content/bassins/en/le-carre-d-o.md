@@ -6,6 +6,7 @@ title: "Le Carré d'Ô"
 pool:
   name: "Le Carré d'Ô"
   location: "Aix Centre"
+  heading: "Our lessons in central Aix-en-Provence"
   desc: "<p>Le Carré d'Ô, in the centre of Aix-en-Provence, welcomes us on Saturdays and Sundays for baby swimming (3 to 36 months) and swimming lessons (from 2½ years). Its pools measure 8 by 5 metres and are 1.30 metres deep, and the water is above 30 °C.</p><p>In water this warm, little ones stay in the pool without shivering and make the most of the whole session.</p>"
   facts:
     - label: "Water"

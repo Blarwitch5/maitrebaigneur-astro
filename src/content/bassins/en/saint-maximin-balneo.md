@@ -6,6 +6,7 @@ title: "Saint-Maximin Balnéo"
 pool:
   name: "Saint-Maximin Balnéo"
   location: "Saint-Maximin"
+  heading: "Our lessons in Saint-Maximin"
   desc: "<p>In Saint-Maximin-la-Sainte-Baume, the water in our hydrotherapy pool is 33 °C and 1.20 m deep. We teach there all year round.</p><ul><li><strong>Swimming</strong>: learn to swim or work on your technique, at any age and any level.</li><li><strong>Baby swimming</strong>: from 3 months to 3 years, your child discovers the water through play.</li></ul>"
   facts:
     - label: "Water"

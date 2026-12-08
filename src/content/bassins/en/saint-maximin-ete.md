@@ -6,6 +6,7 @@ title: "Saint-Maximin (summer)"
 pool:
   name: "Saint-Maximin (summer)"
   location: "Saint-Maximin"
+  heading: "Our lessons in Saint-Maximin"
   desc: "<p>In Saint-Maximin, we open this pool every summer, from June to August, every day of the week. The pool is covered and the water heated to 30 °C, so your children can swim even when the sky is grey.</p><p>We teach swimming from 2½ years old, and drowning-prevention reflexes from 3. Adults come to overcome their fear of water or to improve.</p><p>Our swimming instructors teach through play and start from each child's level.</p>"
   facts:
     - label: "Water"

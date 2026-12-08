@@ -6,6 +6,7 @@ title: "Aquabecool"
 pool:
   name: "Aquabecool"
   location: "Aix South"
+  heading: "Our lessons south of Aix-en-Provence"
   desc: "<p>We teach our swimming lessons at Aquabecool, south of Aix-en-Provence.</p><p>Our state-qualified swimming instructors welcome children and adults of every level. Beginners discover the water through play and learn to swim safely. More confident swimmers work on their strokes.</p>"
   facts:
     - label: "Open"
