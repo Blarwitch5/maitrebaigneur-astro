@@ -1,8 +1,14 @@
 ---
-const { atTopOfSection } = Astro.props;
+interface Props {
+	atTopOfSection?: boolean;
+	/** Couleur de remplissage : doit correspondre au fond de la section voisine. */
+	fill?: string;
+}
+
+const { atTopOfSection, fill = "var(--color-white)" } = Astro.props;
 ---
 
-<div class:list={["waves", { top: atTopOfSection }]}>
+<div class:list={["waves", { top: atTopOfSection }]} style={`--waves-fill: ${fill};`}>
 	<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none">
 		<path
 			class="shape-fill"
@@ -55,7 +61,7 @@ const { atTopOfSection } = Astro.props;
 			}
 		}
 		.shape-fill {
-			fill: var(--color-white);
+			fill: var(--waves-fill, var(--color-white));
 			-webkit-transform-origin: center;
 			-ms-transform-origin: center;
 			transform-origin: center;

@@ -4,13 +4,15 @@ import Button from '@components/ui/Button.astro';
 import Waves from '@components/ui/shapes/Waves.astro';
 import Title from '@components/ui/Title.astro';
 
-import joinus from '@assets/images/join-us-1.jpg';
+import joinus from '@assets/images/commun/fillette-planche-maitre-nageur.jpg';
 
 interface Props {
   variant?: 'primary' | 'light';
+  /** Couleur de la vague basse, à aligner sur le fond de la section suivante. */
+  bottomWavesFill?: string;
 }
 
-const { variant = 'primary' } = Astro.props;
+const { variant = 'primary', bottomWavesFill } = Astro.props;
 const isLight = variant === 'light';
 ---
 
@@ -23,7 +25,7 @@ const isLight = variant === 'light';
     <div class='booking__img' data-aos='fade-right'>
       <Picture
         src={joinus}
-        alt='Maître-Baigneur en action apprenant à nager à une petite fille avec du matériel pédagogique'
+        alt='Fillette souriante avec une planche, accompagnée du maître-nageur'
         width={600}
         height={800}
         formats={['avif', 'webp']}
@@ -50,7 +52,7 @@ const isLight = variant === 'light';
       </Button>
     </div>
   </div>
-  <Waves />
+  <Waves fill={bottomWavesFill} />
 </section>
 
 <style lang='scss'>
