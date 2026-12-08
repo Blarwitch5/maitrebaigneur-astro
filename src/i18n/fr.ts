@@ -51,6 +51,7 @@ const fr = {
     whatsapp: 'Écrire sur WhatsApp',
   },
   footer: {
+    backToTop: 'Retour en haut',
     logoAlt: 'Logo Maître Baigneur',
     slogan: '"...Apprendre à nager, c\'est toute l\'année..."',
     callLabel: 'Appeler le +33 6 77 00 75 84',
@@ -61,7 +62,6 @@ const fr = {
     servicesLabel: 'Prestations',
     servicesTitle: 'Nos prestations',
     reviewsLabel: 'Avis',
-    reviewsTitle: 'Avis',
     reviewsCount: 'avis',
     leaveReview: 'Laissez votre avis',
     poolsLabel: 'Bassins',

@@ -15,10 +15,6 @@ body {
 body {
   overflow-x: clip;
 }
-// Le logo du footer remonte sur la dernière section (--space-logo-overlap).
-main > section:last-of-type {
-  padding-bottom: var(--space-logo-overlap);
-}
 //fallback for img loading
 img:not(.logo) {
   background-color: var(--color-bg-light);

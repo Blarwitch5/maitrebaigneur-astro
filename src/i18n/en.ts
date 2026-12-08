@@ -51,6 +51,7 @@ const en: Dictionary = {
     whatsapp: 'Message us on WhatsApp',
   },
   footer: {
+    backToTop: 'Back to top',
     logoAlt: 'Maître Baigneur logo',
     slogan: '"...Learning to swim is all year round..."',
     callLabel: 'Call +33 6 77 00 75 84',
@@ -61,7 +62,6 @@ const en: Dictionary = {
     servicesLabel: 'Services',
     servicesTitle: 'Our services',
     reviewsLabel: 'Reviews',
-    reviewsTitle: 'Reviews',
     reviewsCount: 'reviews',
     leaveReview: 'Leave a review',
     poolsLabel: 'Pools',
