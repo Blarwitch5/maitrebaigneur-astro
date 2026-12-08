@@ -1,9 +1,9 @@
 ---
 import { Picture } from 'astro:assets';
-import aquabecool from '@assets/images/partners/aquabecoolfallback-partner.jpg';
-import kabanon from '@assets/images/partners/kabanon-partner.jpg';
-import planform from '@assets/images/partners/planform-partner.jpg';
-import kinemouv from '@assets/images/partners/kinemouv-partner.jpg';
+import aquabecool from '@assets/images/partenaires/logo-aquabecool.jpg';
+import kabanon from '@assets/images/partenaires/logo-kabanon.jpg';
+import planform from '@assets/images/partenaires/logo-plan-form.jpg';
+import kinemouv from '@assets/images/partenaires/logo-kinemouv.jpg';
 
 const partners = [
   {
@@ -48,7 +48,7 @@ const partners = [
             width={250}
             alt={partner.logo.alt}
             formats={['avif', 'webp']}
-            sizes="250px"
+            layout="fixed"
             src={partner.logo.url}
           />
         </div>

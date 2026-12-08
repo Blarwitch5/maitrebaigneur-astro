@@ -1,14 +1,14 @@
 import type { ImageMetadata } from 'astro';
 
-import natationPageTitle from '@assets/images/page-title/page_natation.jpg';
-import bebeNageurPageTitle from '@assets/images/page-title/page_bebenageur-2.jpg';
-import aquaversairePageTitle from '@assets/images/page-title/page_aquaversaire.jpg';
-import surveillancePageTitle from '@assets/images/page-title/page_surveillance.jpg';
+import natationPageTitle from '@assets/images/bandeaux/bandeau-cours-de-natation.jpg';
+import bebeNageurPageTitle from '@assets/images/bandeaux/bandeau-bebe-nageur.jpg';
+import aquaversairePageTitle from '@assets/images/bandeaux/bandeau-aquaversaire-anniversaire-piscine.jpg';
+import surveillancePageTitle from '@assets/images/bandeaux/bandeau-surveillance-evenements.jpg';
 
-import natationImg from '@assets/images/services/natation.jpg';
-import bebeNageurImg from '@assets/images/services/bebe-nageur.jpg';
-import aquaversaireImg from '@assets/images/services/aquaversaire.jpg';
-import surveillanceImg from '@assets/images/services/surveillance.jpg';
+import natationImg from '@assets/images/prestations/prestation-cours-de-natation.jpg';
+import bebeNageurImg from '@assets/images/prestations/prestation-bebe-nageur.jpg';
+import aquaversaireImg from '@assets/images/prestations/prestation-aquaversaire.jpg';
+import surveillanceImg from '@assets/images/prestations/prestation-surveillance-evenements.jpg';
 
 interface Services {
   name: string;
@@ -30,13 +30,13 @@ const services: Services[] = [
     href: '/prestations/cours-de-natation',
     image: {
       path: natationImg,
-      alt: "Fillette nageant sous l'eau en souriant",
+      alt: "Fillette sur le dos, la tête soutenue par le maître-nageur",
     },
     icon: 'swimmer',
 
     pageTitleImage: {
       path: natationPageTitle,
-      alt: "Fillette nageant sous l'eau en souriant",
+      alt: "Enfant passant dans un cerceau aux côtés du maître-nageur",
     },
   },
   {
@@ -44,12 +44,12 @@ const services: Services[] = [
     href: '/prestations/cours-bebe-nageur',
     image: {
       path: bebeNageurImg,
-      alt: "Bébé nageur sous l'eau",
+      alt: "Bébé tenant un jouet dans l’eau, face à sa maman",
     },
     icon: 'baby',
     pageTitleImage: {
       path: bebeNageurPageTitle,
-      alt: "Bébé nageur sous l'eau",
+      alt: "Bébé allongé dans une bouée avec des lunettes de soleil",
     },
   },
   {
@@ -57,12 +57,12 @@ const services: Services[] = [
     href: '/prestations/aquaversaire',
     image: {
       path: aquaversaireImg,
-      alt: "Groupes d'enfants s'amusant dans une piscine",
+      alt: "Groupe d’enfants assis sur une bouée géante dans une piscine",
     },
     icon: 'aquaversaire',
     pageTitleImage: {
       path: aquaversairePageTitle,
-      alt: "Groupes d'enfants s'amusant dans une piscine",
+      alt: "Groupe d’enfants assis sur une bouée géante dans une piscine",
     },
   },
   {
@@ -70,12 +70,12 @@ const services: Services[] = [
     href: '/prestations/evenement-securite',
     image: {
       path: surveillanceImg,
-      alt: 'Couple de jeunes mariés se jetant dans une piscine habillés',
+      alt: 'Jeunes mariés sautant habillés dans une piscine à débordement',
     },
     icon: 'event',
     pageTitleImage: {
       path: surveillancePageTitle,
-      alt: 'Couple de jeunes mariés se jetant dans une piscine habillés',
+      alt: 'Jeunes mariés sautant habillés dans une piscine à débordement',
     },
   },
 ];
