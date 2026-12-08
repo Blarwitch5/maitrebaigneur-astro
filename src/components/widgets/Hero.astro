@@ -6,6 +6,7 @@ import Title from '@components/ui/Title.astro';
 import Waves from '@components/ui/shapes/Waves.astro';
 
 import { reservationLink } from '@assets/data/data.json';
+import { heroImages, heroImageOptions } from '@assets/data/hero';
 
 interface Props {
   ariaLabel: string;
@@ -13,59 +14,28 @@ interface Props {
 
 const { ariaLabel } = Astro.props;
 
-// Import des images hero disponibles
-import hero1 from '@assets/images/hero-1.jpg';
-import hero2 from '@assets/images/hero-2.jpg';
-import hero3 from '@assets/images/hero-3.jpg';
-import hero4 from '@assets/images/hero-4.jpg';
-
-// Tableau des images hero avec leurs alt text
-const heroImages = [
-  {
-    path: hero1,
-    alt: "Enfant plongeant sous l'eau rejoignant les bras du maître nageur",
-  },
-  {
-    path: hero2,
-    alt: 'Enfant apprenant à nager avec le maître nageur',
-  },
-  {
-    path: hero3,
-    alt: "Fille nageant sous l'eau avec un flotteur et ses lunettes de plongée",
-  },
-  {
-    path: hero4,
-    alt: 'Trois enfants nageant sur une planche vers le maître nageur',
-  },
-];
-
+// Diapositives suivantes : même srcset que la première, appliqué en JS au moment du changement.
 const nextSlides = await Promise.all(
   heroImages.slice(1).map(async (hero) => {
-    const optimized = await getImage({
-      src: hero.path,
-      width: 1920,
-      height: 1080,
-      format: 'webp',
-      quality: 70,
-    });
-    return { src: optimized.src, alt: hero.alt };
+    const optimized = await getImage({ src: hero.path, ...heroImageOptions });
+    return {
+      src: optimized.src,
+      srcset: optimized.srcSet.attribute,
+      sizes: '100vw',
+      alt: hero.alt,
+    };
   })
 );
 ---
 
-<section id='hero' class='hero' aria-label={ariaLabel} data-slides={JSON.stringify(nextSlides)}>
+<section id='hero' class='hero' aria-label={ariaLabel}>
   <div class='hero__img'>
     <div class='hero__img-item active'>
       <Image
         src={heroImages[0].path}
         alt={heroImages[0].alt}
-        width={1920}
-        height={1080}
-        sizes="100vw"
-        format="webp"
-        quality={70}
-        loading="eager"
-        fetchpriority="high"
+        {...heroImageOptions}
+        priority
       />
     </div>
     <div class='hero__img-item' aria-hidden='true'>
@@ -109,6 +79,8 @@ const nextSlides = await Promise.all(
     <Socials iconVersion='light' />
   </div>
   <Waves />
+  <!-- Après l'image : ces srcset ne retardent pas la découverte de la première image. -->
+  <script type='application/json' class='hero__slides' set:html={JSON.stringify(nextSlides)} />
 </section>
 
 <style lang='scss'>
@@ -337,14 +309,22 @@ const nextSlides = await Promise.all(
   const firstImg = frames[0]?.querySelector('img');
   const pause = hero?.querySelector<HTMLButtonElement>('.hero__pause');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const upcoming: { src: string; alt: string }[] = hero?.dataset.slides
-    ? JSON.parse(hero.dataset.slides)
-    : [];
+  type Slide = { src: string; srcset: string; sizes: string; alt: string };
+  const slidesData = hero?.querySelector('.hero__slides')?.textContent;
+  const upcoming: Slide[] = slidesData ? JSON.parse(slidesData) : [];
 
   if (reduce) {
     pause?.remove();
   } else if (hero && firstImg && pause && frames.length > 1 && upcoming.length > 0) {
-    const slides = [{ src: firstImg.currentSrc || firstImg.src, alt: firstImg.alt }, ...upcoming];
+    const slides: Slide[] = [
+      {
+        src: firstImg.getAttribute('src') || '',
+        srcset: firstImg.getAttribute('srcset') || '',
+        sizes: firstImg.getAttribute('sizes') || '100vw',
+        alt: firstImg.alt,
+      },
+      ...upcoming,
+    ];
     let index = 0;
     let front = 0;
     let timer = 0;
@@ -379,12 +359,17 @@ const nextSlides = await Promise.all(
         const following = slides[(nextIndex + 1) % slides.length];
         if (following && following.src !== slide.src) {
           const ahead = new Image();
+          ahead.sizes = following.sizes;
+          ahead.srcset = following.srcset;
           ahead.src = following.src;
         }
       };
 
-      const currentSrc = target.currentSrc || target.getAttribute('src') || '';
-      if (currentSrc === slide.src && target.complete && target.naturalWidth > 0) {
+      if (
+        target.getAttribute('src') === slide.src &&
+        target.complete &&
+        target.naturalWidth > 0
+      ) {
         reveal();
         return;
       }
@@ -397,8 +382,8 @@ const nextSlides = await Promise.all(
         target.onerror = null;
         swapping = false;
       };
-      target.removeAttribute('srcset');
-      target.removeAttribute('sizes');
+      target.sizes = slide.sizes;
+      target.srcset = slide.srcset;
       target.src = slide.src;
     };
 
