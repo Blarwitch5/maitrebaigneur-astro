@@ -42,7 +42,16 @@ export function getChatContext(): string {
     .join('\n');
 
   const levelsText = levels
-    .map(l => `- ${l.name} : ${stripHtml(l.desc)}`)
+    .map(l => {
+      const parts = [
+        l.age,
+        l.quote ? `« ${l.quote} »` : l.desc && stripHtml(l.desc),
+        l.note?.text,
+        l.prerequisites.length && `Prérequis : ${l.prerequisites.join(' ; ')}`,
+        l.objectives.length && `Objectifs : ${l.objectives.join(' ; ')}`,
+      ].filter(Boolean);
+      return `- ${l.name} : ${parts.join('. ')}`;
+    })
     .join('\n');
 
   const babyPools = pools

@@ -18,8 +18,8 @@ import SwimmingPrices from '@components/widgets/prices/SwimmingPrices.astro';
 import Waves from '@components/ui/shapes/Waves.astro';
 import PoolsByService from '@components/widgets/PoolsByService.astro';
 
-import natation from '@assets/images/page-title/page_natation.jpg';
-import fear from '@assets/images/niveaux/6_peur-du-baigneur.jpg';
+import natation from '@assets/images/bandeaux/bandeau-cours-de-natation.jpg';
+import fear from '@assets/images/niveaux/peur-de-l-eau.jpg';
 
 // Data
 const page = {
@@ -29,7 +29,7 @@ const page = {
   title: 'Cours de natation',
   image: {
     path: natation,
-    alt: 'Enfant passant en nageant dans un cerceau aux côtés du maître nageur',
+    alt: 'Enfant passant dans un cerceau aux côtés du maître-nageur',
   },
 };
 
@@ -62,12 +62,12 @@ const serviceSchema = {
   <Main>
     <section class='levels'>
       <div class='container'>
-        <Title animate level='2'> Nos groupes d’apprentissage de la natation </Title>
+        <Title animate level='2'> Les 6 niveaux Maître-Baigneur </Title>
+        <p class='levels__lead'>Chaque enfant a son rythme, chaque progrès compte&nbsp;!</p>
         <p class='levels__intro'>
-          Grâce à la pédagogie Maître-Baigneur, nager ne sera plus jamais une corvée ! Finis les
-          clichés sur l’apprentissage de la natation classique avec les ceintures… Place désormais à
-          du matériel ludique et pédagogique afin d’apprendre en s’amusant. Du petit bain au grand
-          bain, choisissez le groupe qui ressemble à votre enfant.
+          De la découverte de l’eau à la maîtrise des différentes nages, nous accompagnons votre
+          enfant à chaque étape de son apprentissage. Découvrez nos 6 niveaux pour identifier le
+          groupe qui correspond à ses capacités actuelles.
         </p>
         <LevelsGrid />
       </div>
@@ -78,7 +78,7 @@ const serviceSchema = {
         <div class='fear__img' data-aos='fade-right'>
           <Picture
             src={fear}
-            alt='Illustration de la peur du baigneur'
+            alt='Homme en bonnet rouge et lunettes se mordant les doigts, inquiet face à l’eau'
             width={800}
             height={600}
             formats={['avif', 'webp']}
@@ -113,6 +113,13 @@ const serviceSchema = {
   .levels :global(h2) {
     text-wrap: balance;
     max-width: 18ch;
+  }
+
+  .levels__lead {
+    margin-bottom: var(--space-xs);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--color-primary);
   }
 
   .levels__intro {

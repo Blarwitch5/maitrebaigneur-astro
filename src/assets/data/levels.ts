@@ -1,12 +1,12 @@
 import type { ImageMetadata } from 'astro';
 
-import endouceurImg from '../images/niveaux/0_endouceur-baigneurs.jpg';
-import miniBaigneurImg from '../images/niveaux/1_mini-baigneurs.jpg';
-import petitBaigneurImg from '../images/niveaux/2_petits-baigneurs.jpg';
-import moyenBaigneurImg from '../images/niveaux/3_moyens-baigneurs.jpg';
-import grandBaigneurImg from '../images/niveaux/4_grands-baigneurs.jpg';
-import adulteImg from '../images/niveaux/5_adultes.jpg';
-import superBaigneurImg from '../images/niveaux/7_super-baigneurs.jpg';
+import endouceurImg from '../images/niveaux/niveau-0-baigneur-en-douceur.jpg';
+import miniBaigneurImg from '../images/niveaux/niveau-1-mini-baigneur.jpg';
+import petitBaigneurImg from '../images/niveaux/niveau-2-petit-baigneur.jpg';
+import moyenBaigneurImg from '../images/niveaux/niveau-3-moyen-baigneur.jpg';
+import grandBaigneurImg from '../images/niveaux/niveau-4-grand-baigneur.jpg';
+import adulteImg from '../images/niveaux/niveau-adultes.jpg';
+import superBaigneurImg from '../images/niveaux/niveau-super-baigneur.jpg';
 
 interface Level {
   slug: string;
@@ -18,8 +18,19 @@ interface Level {
     path: ImageMetadata;
     alt: string;
   };
-  desc: string;
-  hints: string[];
+  /** Texte sur la photo quand le niveau n'a pas de citation (carte adulte). */
+  desc?: string;
+  /** Phrase à la première personne, sur la photo : le parent y reconnaît son enfant. */
+  quote?: string;
+  /** Information pratique propre au groupe, mise en avant au-dessus des prérequis. */
+  note?: {
+    icon: string;
+    text: string;
+  };
+  /** Ce que le baigneur sait déjà faire pour entrer dans le groupe. */
+  prerequisites: string[];
+  /** Ce qu'il saura faire en sortant du groupe. */
+  objectives: string[];
 }
 
 const levels: Level[] = [
@@ -30,12 +41,21 @@ const levels: Level[] = [
     criterion: 'Débutant pas en confiance',
     image: {
       path: endouceurImg,
-      alt: 'Petit baigneur reposant sa tête sur ses mains au bord de la piscine, lunettes sur la tête',
+      alt: 'Enfant assis au bord du bassin tapant dans la main du maître-nageur',
     },
-    desc: 'Découverte du milieu aquatique dès 2 ans et demi, avec la possibilité d’être accompagné d’un parent dans l’eau\u00A0!',
-    hints: [
-      'Mon enfant a peur de la piscine\u00A0?',
-      'Mon enfant ne met pas la tête dans l’eau\u00A0?',
+    quote: 'Je débute, j’ai encore un peu peur de l’eau.',
+    note: {
+      icon: 'duo',
+      text: 'Un parent peut accompagner son enfant dans l’eau, au moins pour le premier cours.',
+    },
+    prerequisites: [
+      'Mon enfant n’ose pas encore mettre volontairement la tête sous l’eau',
+      'Mon enfant appréhende la piscine et a besoin de prendre confiance',
+    ],
+    objectives: [
+      'Accepter le matériel pédagogique pour gagner en autonomie',
+      'Mettre volontairement la tête sous l’eau',
+      'Apprendre à souffler dans l’eau et éviter de boire la tasse par le nez',
     ],
   },
   {
@@ -45,12 +65,21 @@ const levels: Level[] = [
     criterion: 'Nage encore avec des brassards',
     image: {
       path: miniBaigneurImg,
-      alt: 'Petit baigneur souriant, lunettes sur la tête, accroché au bord de la piscine',
+      alt: 'Enfant sous l’eau avec lunettes et planche',
     },
-    desc: 'Pour les premiers «\u00A0ploufs\u00A0» des Mini-Baigneurs, dites «\u00A0au revoir aux brassards\u00A0» ! Dès 3 ans, nous vous proposons les réflexes anti-noyade avec «\u00A0Savoir Se Sauver\u00A0!\u00A0».',
-    hints: [
-      'Mon enfant nage avec des brassards\u00A0?',
-      'Mon enfant met la tête dans l’eau volontairement 1 ou 2 secondes\u00A0?',
+    quote: 'Je nage avec des brassards et je mets la tête sous l’eau tout seul\u00A0!',
+    note: {
+      icon: 'safety',
+      text: 'Dès 3 ans, votre enfant acquiert les réflexes anti\u2011noyade avec «\u00A0Savoir Se Sauver\u00A0!\u00A0».',
+    },
+    prerequisites: [
+      'Mon enfant met volontairement la tête sous l’eau',
+      'Mon enfant maîtrise son expiration dans l’eau et ne boit plus la tasse par le nez',
+      'Mon enfant se déplace avec des brassards',
+    ],
+    objectives: [
+      'Apprendre à se déplacer seul sur 3 à 4 mètres',
+      'Maîtriser son immersion pendant 5 à 10 secondes',
     ],
   },
   {
@@ -59,12 +88,16 @@ const levels: Level[] = [
     criterion: 'Reste facilement 3 à 5 secondes sous l’eau',
     image: {
       path: petitBaigneurImg,
-      alt: 'Enfant de dos s’apprêtant à sauter dans la piscine',
+      alt: 'Fillette sur le dos, la tête soutenue par le maître-nageur',
     },
-    desc: '«\u00A0Le sourire des enfants\u00A0» restera toujours notre priorité ! Nous pensons qu’apprendre à nager c’est bien, mais apprendre en s’amusant c’est mieux !',
-    hints: [
-      'Mon enfant reste facilement entre 3 et 5 secondes sous l’eau\u00A0?',
-      'Objectif\u00A0: savoir se sauver sur 8 à 10 mètres sans paniquer\u00A0!',
+    quote: 'Je saute et je me déplace sur 3 à 4 mètres sans matériel\u00A0!',
+    prerequisites: [
+      'Mon enfant sait se déplacer seul sur 3 à 4 mètres',
+      'Mon enfant maîtrise son immersion pendant 5 à 10 secondes',
+    ],
+    objectives: [
+      'Se déplacer sur 8 à 10 mètres sans matériel et sans paniquer',
+      'Découvrir et maîtriser le cycle respiratoire',
     ],
   },
   {
@@ -73,13 +106,17 @@ const levels: Level[] = [
     criterion: 'Nage sans matériel et se sauve seul',
     image: {
       path: moyenBaigneurImg,
-      alt: 'Petite fille sous l’eau passant dans un cerceau',
+      alt: 'Enfant nageant vers le maître-nageur, une frite posée sur la tête',
     },
-    desc: 'Vos enfants sont à l’aise dans l’eau, mais quelques leçons sont nécessaires pour la mise en place des bons mouvements de la brasse et du dos crawlé.',
-    hints: [
-      'Mon enfant nage sans matériel\u00A0?',
-      'Mon enfant sait se sauver tout seul sur 8 à 10 mètres\u00A0?',
-      'Objectif\u00A0: apprendre les jambes de brasse\u00A0!',
+    quote: 'Je nage seul, sans matériel, sur 8 à 10 mètres\u00A0!',
+    prerequisites: [
+      'Mon enfant sait nager sur 8 à 10 mètres sans matériel et sans paniquer',
+      'Mon enfant sait reprendre sa respiration plusieurs fois pendant son déplacement',
+    ],
+    objectives: [
+      'Perfectionner son cycle respiratoire',
+      'Découvrir et apprendre la brasse',
+      'Découvrir et apprendre le dos crawlé',
     ],
   },
   {
@@ -88,10 +125,17 @@ const levels: Level[] = [
     criterion: 'Sait nager et veut le crawl',
     image: {
       path: grandBaigneurImg,
-      alt: 'Garçon au bord de la piscine portant des palmes',
+      alt: 'Maître-nageur tapant dans la main d’un enfant qui nage',
     },
-    desc: 'Laissez-nous confirmer votre nage, travailler le geste juste pour plus d’aisance et de confort. Mise en place des 3 nages codifiées, dos, brasse et crawl.',
-    hints: ['Je sais nager mais je veux améliorer mes nages, en particulier le crawl\u00A0?'],
+    quote: 'Je nage en brasse et en dos sur toute la longueur du bassin\u00A0!',
+    prerequisites: [
+      'Mon enfant sait nager toute la longueur du bassin en brasse',
+      'Mon enfant sait nager toute la longueur du bassin en dos crawlé',
+    ],
+    objectives: [
+      'Perfectionner la brasse et le dos crawlé',
+      'Découvrir et apprendre le crawl',
+    ],
   },
   {
     slug: 'super-baigneur',
@@ -99,10 +143,17 @@ const levels: Level[] = [
     criterion: 'Vise les quatre nages',
     image: {
       path: superBaigneurImg,
-      alt: 'Quatre enfants nagent le crawl dans un bassin, entre deux lignes d’eau',
+      alt: 'Enfants nageant le crawl et le papillon entre deux lignes d’eau',
     },
-    desc: 'Je travaille le perfectionnement du crawl, de la brasse et du dos, ainsi que l’initiation au papillon. L’apprentissage se fait de manière progressive, avec des exercices adaptés à l’âge et au niveau de chacun. L’objectif est de développer la technique, la confiance dans l’eau et l’autonomie du baigneur.',
-    hints: ['Objectif 4 nages\u00A0!'],
+    quote: 'Je maîtrise le crawl, la brasse et le dos crawlé sur toute la longueur du bassin\u00A0!',
+    prerequisites: [
+      'Mon enfant sait nager toute la longueur du bassin en crawl',
+      'Mon enfant maîtrise également la brasse et le dos crawlé',
+    ],
+    objectives: [
+      'Perfectionner sa technique en crawl',
+      'Découvrir et apprendre le papillon',
+    ],
   },
   {
     slug: 'adulte',
@@ -111,10 +162,14 @@ const levels: Level[] = [
     criterion: 'Veut confirmer sa nage',
     image: {
       path: adulteImg,
-      alt: 'Femme adulte au bonnet bleu, dans l’eau, appuyée au bord du bassin',
+      alt: 'Femme souriante au bonnet violet nageant dans la piscine',
     },
     desc: 'Laissez-nous confirmer votre nage, travailler le geste juste pour plus d’aisance et de confort. «\u00A0Il n’y a pas d’âge pour apprendre les 4 nages\u00A0». Découvrez ou redécouvrez le plaisir de nager quel que soit votre âge…',
-    hints: ['Je sais nager mais je veux perfectionner ma nage\u00A0?'],
+    prerequisites: ['Je sais nager et je veux perfectionner ma nage'],
+    objectives: [
+      'Travailler le geste juste pour plus d’aisance',
+      'Découvrir ou redécouvrir les 4 nages',
+    ],
   },
 ];
 

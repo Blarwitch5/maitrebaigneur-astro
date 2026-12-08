@@ -21,7 +21,7 @@ const PARENT_ENFANT = {
   slug: 'parent-enfant',
   name: 'Parent-enfant',
   desc: "Pour les enfants de moins de 3 ans accompagnés d'un parent. Découverte de l'eau en toute sécurité et complicité.",
-  hints: ['Mon enfant a moins de 3 ans ?', "Je souhaite accompagner mon enfant dans l'eau ?"],
+  prerequisites: ['Mon enfant a moins de 3 ans', "Je souhaite accompagner mon enfant dans l'eau"],
 };
 
 // Le mail FormCarry est lu tel quel : libellé du niveau plutôt que son slug.
@@ -480,10 +480,15 @@ const SwimmingForm = () => {
                               <path d="m6 9 6 6 6-6" />
                             </svg>
                           </summary>
-                          <p dangerouslySetInnerHTML={{ __html: info.desc }} />
+                          {'quote' in info && info.quote ? (
+                            <p>«&nbsp;{info.quote}&nbsp;»</p>
+                          ) : (
+                            info.desc && <p dangerouslySetInnerHTML={{ __html: info.desc }} />
+                          )}
+                          {'note' in info && info.note && <p>{info.note.text}</p>}
                           <span className="level-detail__label">Ce niveau correspond si :</span>
                           <ul className="level-detail__hints">
-                            {info.hints.map((hint) => (
+                            {info.prerequisites.map((hint) => (
                               <li key={hint}>
                                 <svg
                                   xmlns="http://www.w3.org/2000/svg"
