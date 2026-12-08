@@ -42,6 +42,12 @@ export default defineConfig({
 	server: {
 		port: 3000,
 	},
+	// Images responsives : chaque <Image>/<Picture> reçoit un srcset (1x à 2x la largeur demandée)
+	// et un sizes par défaut. Les styles injectés par Astro sont désactivés, la mise en page reste en SCSS.
+	image: {
+		layout: "constrained",
+		responsiveStyles: false,
+	},
 	integrations: [
 		icon({ iconDir: "src/assets/images/icons" }),
 		react(),

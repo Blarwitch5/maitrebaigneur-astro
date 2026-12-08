@@ -11,7 +11,7 @@ const { siteLinks } = site;
 const secondaryNav = siteLinks.secondary;
 
 //data
-import logoImg from '@assets/images/logo.svg';
+import logoImg from '@assets/images/marque/logo-maitre-baigneur.svg';
 
 const logo = {
   path: logoImg,
@@ -30,7 +30,7 @@ const logo = {
   inert
 >
   <div class='modal__content'>
-    <Image src={logo.path} alt='' class='logo' width={200} height={167} aria-hidden='true' />
+    <Image src={logo.path} alt='' class='logo' width={200} height={167} layout='none' aria-hidden='true' />
     <div class='sidenav'>
       <nav id='side-navigation' aria-label='Navigation principale'>
       <ul class='navbar-nav' role='list'>

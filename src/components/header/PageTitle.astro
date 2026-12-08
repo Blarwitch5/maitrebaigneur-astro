@@ -25,7 +25,9 @@ const { pageTitle, pageImagePath, pageImageAlt } = Astro.props;
         height={1080}
         format="webp"
         quality={70}
-        sizes="100vw"
+        layout="full-width"
+        widths={[640, 750, 828, 1080, 1280, 1668, 1920]}
+        priority
         class='page-title__image'
       />
     </div>

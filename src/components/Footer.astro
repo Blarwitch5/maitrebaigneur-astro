@@ -10,7 +10,7 @@ import StickyBtns from '@components/ui/StickyBtns.astro';
 
 import site from '@assets/data/data.json';
 import { Image } from 'astro:assets';
-import logo from '@assets/images/logo.svg';
+import logo from '@assets/images/marque/logo-maitre-baigneur.svg';
 
 import services from '@assets/data/services.ts';
 const { siteLinks, googleRating, googleReviewCount } = site;
@@ -28,7 +28,7 @@ const FACEBOOK_REVIEW_URL = 'https://www.facebook.com/MaitreBaigneur/reviews';
   <div class='container'>
     <div class='footer__sections'>
       <div class='footer__col brand'>
-        <Image class='logo' width={300} height={250} src={logo} alt='Logo Maître-Baigneur' />
+        <Image class='logo' width={300} height={250} src={logo} alt='Logo Maître-Baigneur' layout='none' />
 
         <p class='slogan'>"...Nager, c'est toute l'année..."</p>
         <address>
