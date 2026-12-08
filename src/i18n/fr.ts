@@ -395,6 +395,25 @@ const fr = {
     servicesCta: "Rejoignez notre équipe d'experts dès aujourd'hui pour découvrir les plaisirs de la natation !",
     poolsLabel: "Découvrir les bassins d'apprentissage de Maître Baigneur",
   },
+  poolPage: {
+    titleHome: "Nos cours chez vous",
+    titleAt: "Nos cours à ",
+    factsLabel: "Infos pratiques",
+    nearbyTitle: "Communes proches",
+    nearbyNote: "Distances à vol d'oiseau depuis le centre de ",
+    detailsLabel: "Prestations et adresse",
+    servicesTitle: "Prestations proposées",
+    addressTitle: "Adresse",
+    galleryLabel: "Galerie de photos",
+    galleryHint: " photos, glissez pour naviguer",
+    enlarge: "Agrandir : ",
+    placeholder: "Les photos du bassin arrivent bientôt.",
+    related: " Découvrez aussi nos autres bassins d'apprentissage ",
+    lightboxLabel: "Photo en plein écran",
+    close: "Fermer",
+    prev: "Photo précédente",
+    next: "Photo suivante",
+  },
 } as const;
 
 export default fr;

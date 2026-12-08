@@ -395,6 +395,25 @@ const en: Dictionary = {
     servicesCta: "Join our team of experts today and discover the joy of swimming!",
     poolsLabel: "Discover the Maître Baigneur pools",
   },
+  poolPage: {
+    titleHome: "Lessons at your home",
+    titleAt: "Our lessons in ",
+    factsLabel: "Key facts",
+    nearbyTitle: "Nearby towns",
+    nearbyNote: "As-the-crow-flies distances from the centre of ",
+    detailsLabel: "Services and address",
+    servicesTitle: "Services offered",
+    addressTitle: "Address",
+    galleryLabel: "Photo gallery",
+    galleryHint: " photos, swipe to browse",
+    enlarge: "Enlarge: ",
+    placeholder: "Photos of this pool are coming soon.",
+    related: " Discover our other teaching pools ",
+    lightboxLabel: "Full-screen photo",
+    close: "Close",
+    prev: "Previous photo",
+    next: "Next photo",
+  },
 };
 
 export default en;

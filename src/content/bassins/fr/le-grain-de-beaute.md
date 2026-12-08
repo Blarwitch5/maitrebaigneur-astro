@@ -32,13 +32,13 @@ pool:
     - town: "Lançon-Provence"
       distance: "9 km"
   image:
-    path: "../../assets/images/bassins/le-grain-de-beaute/le-grain-de-beaute-bandeau.jpg"
+    path: "../../../assets/images/bassins/le-grain-de-beaute/le-grain-de-beaute-bandeau.jpg"
     alt: "Piscine intérieure du Grain de Beauté à Velaux"
   address: "1900 Avenue Jean Pallet, 13880 Velaux"
   link:
     url: ""
     text: ""
   gallery:
-    - path: "../../assets/images/bassins/le-grain-de-beaute/le-grain-de-beaute-01-piscine-interieure.jpg"
+    - path: "../../../assets/images/bassins/le-grain-de-beaute/le-grain-de-beaute-01-piscine-interieure.jpg"
       alt: "Piscine intérieure du Grain de Beauté à Velaux, bassin carrelé et coin repos au fond"
 ---

@@ -17,14 +17,14 @@ pool:
     - label: "Âge"
       value: "Dès 3 mois"
   image:
-    path: "../../assets/images/bassins/le-carre-d-o/le-carre-d-o-bandeau.jpg"
+    path: "../../../assets/images/bassins/le-carre-d-o/le-carre-d-o-bandeau.jpg"
     alt: "Bassin intérieur du Carré d’Ô à Aix-en-Provence, avec vélos aquatiques"
   address: "23 avenue Sainte-Victoire, 13100 Aix-en-Provence"
   link:
     url: "https://www.carredo-aix.com/"
     text: "Site web du Carré d'Ô"
   gallery:
-    - path: "../../assets/images/bassins/le-carre-d-o/le-carre-d-o-01-bassin-interieur.jpg"
+    - path: "../../../assets/images/bassins/le-carre-d-o/le-carre-d-o-01-bassin-interieur.jpg"
       alt: "Bassin intérieur du Carré d’Ô à Aix-en-Provence, avec vélos aquatiques"
 
 ---
