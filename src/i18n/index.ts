@@ -1,6 +1,6 @@
 import fr from './fr';
 import en from './en';
-import { type Locale, alternatePaths, localeFromPath } from './routes';
+import { type Locale, alternatePaths, localeFromPath, localizePath } from './routes';
 
 export type { Locale } from './routes';
 export { routes, alternatePaths, localizePath, localeFromPath, normalizePath } from './routes';
@@ -45,13 +45,7 @@ export function useT(locale: Locale): Dictionary {
 
 const intlLocale: Record<Locale, string> = { fr: 'fr-FR', en: 'en-GB' };
 
-export function formatPrice(amount: number, locale: Locale): string {
-  return new Intl.NumberFormat(intlLocale[locale], {
-    style: 'currency',
-    currency: 'EUR',
-    maximumFractionDigits: Number.isInteger(amount) ? 0 : 2,
-  }).format(amount);
-}
+export { formatPrice } from '../utils/formatPrice';
 
 export function formatDate(date: Date, locale: Locale): string {
   return new Intl.DateTimeFormat(intlLocale[locale], {
@@ -76,4 +70,65 @@ export function hreflangLinks(pathname: string, site: URL | undefined) {
     { hreflang: 'en-GB', href: absoluteUrl(alt.en, site) },
     { hreflang: 'x-default', href: absoluteUrl(alt.fr, site) },
   ];
+}
+
+/** Texte présent dans les deux langues, pour les fichiers de données. */
+export type Localized<T = string> = { fr: T; en: T };
+
+export function pick<T>(value: Localized<T>, locale: Locale): T {
+  return value[locale];
+}
+
+/**
+ * Tout ce qu'un composant Astro utilise pour la langue de la page :
+ * `const { locale, t, l } = i18n(Astro);`
+ * - t : le dictionnaire de la langue
+ * - l : traduit un chemin FR du site vers la langue de la page (`l('/tarifs')` → `/en/prices`)
+ */
+export function i18n(astro: { currentLocale?: string; url: URL }) {
+  const locale = getLocale(astro.currentLocale, astro.url.pathname);
+  return {
+    locale,
+    t: useT(locale),
+    l: (frPath: string) => localizePath(frPath, locale),
+  };
+}
+
+/** Texte identique dans les deux langues (nom propre) ou traduit. */
+export type Text = string | Localized;
+
+export function tx(value: Text, locale: Locale): string {
+  return typeof value === 'string' ? value : value[locale];
+}
+
+/** Classe CSS stable tirée d'un nom français (même règle que les anciens composants). */
+export function classFromName(name: string): string {
+  return name
+    .replace(/\s|_|\(|\)/g, '-')
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLowerCase();
+}
+
+/** Remplace chaque objet { fr, en } par la valeur de la langue, dans toute la profondeur. */
+export type Delocalized<T> = T extends { fr: infer F; en: unknown }
+  ? F
+  : T extends (infer U)[]
+    ? Delocalized<U>[]
+    : T extends object
+      ? { [K in keyof T]: Delocalized<T[K]> }
+      : T;
+
+export function localizeDeep<T>(value: T, locale: Locale): Delocalized<T> {
+  if (Array.isArray(value)) return value.map((item) => localizeDeep(item, locale)) as Delocalized<T>;
+  if (value && typeof value === 'object') {
+    const keys = Object.keys(value);
+    if (keys.length === 2 && 'fr' in value && 'en' in value) {
+      return (value as Record<string, unknown>)[locale] as Delocalized<T>;
+    }
+    return Object.fromEntries(
+      Object.entries(value).map(([k, v]) => [k, localizeDeep(v, locale)]),
+    ) as Delocalized<T>;
+  }
+  return value as Delocalized<T>;
 }

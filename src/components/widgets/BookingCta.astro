@@ -5,6 +5,10 @@ import Waves from '@components/ui/shapes/Waves.astro';
 import Title from '@components/ui/Title.astro';
 
 import joinus from '@assets/images/commun/fillette-planche-maitre-nageur.jpg';
+import { reservationLink } from '@assets/data/data.json';
+import { i18n } from '@i18n/index';
+
+const { t } = i18n(Astro);
 
 interface Props {
   variant?: 'primary' | 'light';
@@ -18,14 +22,14 @@ const isLight = variant === 'light';
 
 <section
   class:list={['booking', isLight ? 'bg-light-alt' : ['bg-primary', 'dark']]}
-  aria-label="Commencer l'aventure Maître-Baigneur en réservant une séance"
+  aria-label={t.booking.label}
 >
   <Waves atTopOfSection />
   <div class='container booking__section'>
     <div class='booking__img' data-aos='fade-right'>
       <Picture
         src={joinus}
-        alt='Fillette souriante avec une planche, accompagnée du maître-nageur'
+        alt={t.booking.imgAlt}
         width={600}
         height={800}
         formats={['avif', 'webp']}
@@ -34,21 +38,18 @@ const isLight = variant === 'light';
     </div>
     <div class:list={['booking__content', { 'booking__content--light': isLight }]} data-aos='zoom-in'>
       <Title level='3' class='booking__title'>
-        Vous souhaitez commencer l'aventure avec Maître-Baigneur ?
+        {t.booking.title}
       </Title>
       <p class='booking__txt'>
-        Rejoignez-nous pour une expérience enrichissante, où notre équipe qualifiée vous accompagnera
-        dans votre apprentissage de la natation, favorisant la confiance en soi et le bien-être
-        aquatique. Quel que soit votre point de départ, nous sommes là pour vous aider à progresser et
-        à apprécier les bienfaits de la natation à tout âge.
+        {t.booking.txt}
       </p>
       <Button
         class:list={['btn', isLight ? 'btn__regular' : 'btn__outline']}
-        href='https://maitrebaigneur.liberfit.fr/customportal/login'
+        href={reservationLink}
         target='_blank'
         rel='noopener'
       >
-        Je réserve ma place dès maintenant !
+        {t.booking.cta}
       </Button>
     </div>
   </div>

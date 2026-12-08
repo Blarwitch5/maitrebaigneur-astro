@@ -12,35 +12,59 @@ import soutien from '@assets/images/accueil/maitre-nageur-soutient-petite-fille-
 export const heroImages = [
   {
     path: highFive,
-    alt: 'Maître-nageur dans l’eau tapant dans la main de deux enfants au bord de la piscine',
+    alt: {
+      fr: 'Maître-nageur dans l’eau tapant dans la main de deux enfants au bord de la piscine',
+      en: 'Instructor in the water giving a high five to two children at the poolside',
+    },
   },
   {
     path: mainTendue,
-    alt: 'Enfant nageant sous l’eau, bras tendu vers la main du maître-nageur',
+    alt: {
+      fr: 'Enfant nageant sous l’eau, bras tendu vers la main du maître-nageur',
+      en: 'Child swimming underwater, reaching for the instructor’s hand',
+    },
   },
   {
     path: bulles,
-    alt: 'Jeune enfant nageant sous l’eau dans un nuage de bulles, guidé par le maître-nageur',
+    alt: {
+      fr: 'Jeune enfant nageant sous l’eau dans un nuage de bulles, guidé par le maître-nageur',
+      en: 'Young child swimming underwater in a cloud of bubbles, guided by the instructor',
+    },
   },
   {
     path: planche,
-    alt: 'Fillette sous l’eau tenant une planche, face au maître-nageur',
+    alt: {
+      fr: 'Fillette sous l’eau tenant une planche, face au maître-nageur',
+      en: 'Girl underwater holding a float, facing the instructor',
+    },
   },
   {
     path: groupePlanches,
-    alt: 'Trois enfants nageant avec des planches vers le maître-nageur',
+    alt: {
+      fr: 'Trois enfants nageant avec des planches vers le maître-nageur',
+      en: 'Three children swimming with floats towards the instructor',
+    },
   },
   {
     path: frite,
-    alt: 'Fillette de dos nageant avec une frite dans une piscine extérieure',
+    alt: {
+      fr: 'Fillette de dos nageant avec une frite dans une piscine extérieure',
+      en: 'Girl seen from behind, swimming with a pool noodle in an outdoor pool',
+    },
   },
   {
     path: vueDessus,
-    alt: 'Vue du dessus : maître-nageur accompagnant deux enfants avec palmes et frites',
+    alt: {
+      fr: 'Vue du dessus : maître-nageur accompagnant deux enfants avec palmes et frites',
+      en: 'Overhead view: instructor with two children using fins and pool noodles',
+    },
   },
   {
     path: soutien,
-    alt: 'Maître-nageur souriant soutenant une petite fille en bonnet et lunettes dans l’eau',
+    alt: {
+      fr: 'Maître-nageur souriant soutenant une petite fille en bonnet et lunettes dans l’eau',
+      en: 'Smiling instructor supporting a little girl in a swim cap and goggles',
+    },
   },
 ];
 

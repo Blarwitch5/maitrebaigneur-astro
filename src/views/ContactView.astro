@@ -1,0 +1,56 @@
+---
+// Page contact, partagée entre /contact et /en/contact.
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Header from '@components/Header.astro';
+import Footer from '@components/Footer.astro';
+
+import 'sanitize.css/forms.css';
+import PageTitle from '@components/header/PageTitle.astro';
+import Main from '@components/Main.astro';
+
+import SkipToContent from '@components/ui/SkipToContent.astro';
+import Title from '@components/ui/Title.astro';
+
+import contact from '@assets/images/bandeaux/bandeau-contact.jpg';
+import { i18n } from '@i18n/index';
+
+const { t } = i18n(Astro);
+const copy = t.contactPage;
+
+const page = {
+  title: copy.title,
+  description: copy.description,
+
+  image: {
+    path: contact,
+    alt: copy.imageAlt,
+  },
+};
+
+import Form from '@components/forms/Form.tsx';
+import PoolList from '@components/widgets/PoolList.astro';
+
+const initialOption = Astro.url.searchParams.get('option') ?? '';
+---
+
+<BaseLayout title={page.title} description={page.description}>
+  <SkipToContent />
+  <Header />
+  <PageTitle pageTitle={page.title} pageImagePath={page.image.path} pageImageAlt={page.image.alt} />
+
+  <Main>
+    <section class='form' aria-label={copy.sectionLabel}>
+      <div class='container'>
+        <Title level='2' class='section-title' animate>
+          {copy.heading}
+        </Title>
+        <p>{copy.p1}</p>
+        <p>{copy.p2}</p>
+        <Form client:visible initialOption={initialOption}>
+          <PoolList slot='stationPools' variant='on-light' exclude={['domicile']} />
+        </Form>
+      </div>
+    </section>
+  </Main>
+  <Footer />
+</BaseLayout>

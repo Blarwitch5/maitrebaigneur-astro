@@ -1,0 +1,51 @@
+---
+// Page des bassins, partagée entre /bassins et /en/pools.
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Main from '@components/Main.astro';
+import Header from '@components/Header.astro';
+import Footer from '@components/Footer.astro';
+import PageTitle from '@components/header/PageTitle.astro';
+import Pools from '@components/widgets/Pools.astro';
+import SkipToContent from '@components/ui/SkipToContent.astro';
+
+import fallback from '@assets/images/bandeaux/bandeau-pieds-dans-l-eau-piscine.jpg';
+import { i18n } from '@i18n/index';
+
+const { t } = i18n(Astro);
+const copy = t.poolsPage;
+
+const page = {
+  metaTitle: copy.metaTitle,
+  description: copy.description,
+  title: copy.title,
+
+  image: {
+    path: fallback,
+    alt: t.pageImages.feetInWater,
+  },
+};
+---
+
+<BaseLayout title={page.metaTitle} description={page.description}>
+  <SkipToContent />
+  <Header />
+  <PageTitle pageTitle={page.title} pageImagePath={page.image.path} pageImageAlt={page.image.alt} />
+
+  <Main>
+    <section class='pools' aria-label={copy.sectionLabel}>
+      <Pools />
+    </section>
+    <section class='pools-info'>
+      <div class='container'>
+        <p>{copy.p1}</p>
+        <p set:html={copy.p2Html} />
+      </div>
+    </section>
+  </Main>
+  <Footer />
+</BaseLayout>
+<style>
+  .pools-info {
+    padding-bottom: var(--space-xl);
+  }
+</style>

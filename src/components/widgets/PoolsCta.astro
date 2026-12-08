@@ -4,7 +4,11 @@ import Title from '@components/ui/Title.astro';
 import { Image } from 'astro:assets';
 import fallbackImg from '@assets/images/bandeaux/bandeau-pieds-dans-l-eau-piscine.jpg';
 
-import poolsData from '@assets/data/pools.ts';
+import { getPools } from '@assets/data/pools.ts';
+import { i18n } from '@i18n/index';
+
+const { locale, t, l } = i18n(Astro);
+const poolsData = getPools(locale);
 const gridPositions = [
   { x1: 2, x2: 6, y1: 1, y2: 4 },
   { x1: 6, x2: 8, y1: 2, y2: 4 },
@@ -20,15 +24,10 @@ const gridPositions = [
 <div class='container pools__wrapper'>
   <div class='pools__content' data-aos='zoom-in'>
     <Title level='3' class='pools__title'>
-      Vous êtes à la recherche d'un bassin pour apprendre à nager ?
+      {t.poolsCta.title}
     </Title>
-    <p class='pools__desc'>
-      Vous êtes au bon endroit. Nous opérons aussi bien à domicile que dans nos bassins
-      d’apprentissage. Choisissez un de nos bassins et commencez votre aventure <span
-        class='pacifico'>Maître-Baigneur</span
-      >. Nous sommes impatients de vous accueillir et de vous aider à atteindre vos objectifs.
-    </p>
-    <Button href='/bassins' class={`pools__btn btn btn__regular`}> Découvrir nos bassins </Button>
+    <p class='pools__desc' set:html={t.poolsCta.descHtml} />
+    <Button href={l('/bassins')} class={`pools__btn btn btn__regular`}> {t.poolsCta.cta} </Button>
   </div>
   <ul class='pools__images' data-aos='fade-left'>
     {

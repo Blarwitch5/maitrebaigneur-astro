@@ -1,0 +1,68 @@
+---
+// Page FAQ, partagée entre /faq et /en/faq.
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Main from '@components/Main.astro';
+
+import Header from '@components/Header.astro';
+import Footer from '@components/Footer.astro';
+import PageTitle from '@components/header/PageTitle.astro';
+import SkipToContent from '@components/ui/SkipToContent.astro';
+import Search from '@components/ui/Search.astro';
+import Title from '@components/ui/Title.astro';
+import Faq from '@components/widgets/Faq.astro';
+
+import fallback from '@assets/images/bandeaux/bandeau-pieds-dans-l-eau-piscine.jpg';
+import JsonLd from '@components/head/JsonLd.astro';
+import { i18n } from '@i18n/index';
+
+const { locale, t } = i18n(Astro);
+const copy = t.faqPage;
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  ...(locale === 'en' ? { "inLanguage": "en-GB" } : {}),
+  "mainEntity": copy.schema.map((item) => ({
+    "@type": "Question",
+    "name": item.q,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": item.a
+    }
+  }))
+};
+
+const page = {
+  metaTitle: copy.metaTitle,
+  description: copy.description,
+  title: copy.title,
+
+  image: {
+    path: fallback,
+    alt: t.pageImages.feetInWater,
+  },
+};
+---
+
+<BaseLayout title={page.metaTitle} description={page.description}>
+  <JsonLd schema={faqSchema} />
+  <SkipToContent />
+  <Header />
+  <PageTitle pageTitle={page.title} pageImagePath={page.image.path} pageImageAlt={page.image.alt} />
+
+  <Main>
+    <section>
+      <div class='container'>
+        <Title level='2' animate>{copy.heading}</Title>
+        <p set:html={copy.introHtml} />
+
+        <!--Search field-->
+        <Search />
+
+        <!--Accordion panels-->
+        <Faq />
+      </div>
+    </section>
+  </Main>
+  <Footer />
+</BaseLayout>

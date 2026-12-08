@@ -1,24 +1,11 @@
 ---
 import Title from "@components/ui/Title.astro";
 import { Icon } from "astro-icon/components";
+import { i18n } from "@i18n/index";
 
-const forces = [
-  {
-    name: "Ludique",
-    txt: "Chez Maître-Baigneur, nous croyons que l'apprentissage de la natation doit être une expérience amusante et agréable. C'est pourquoi nos cours sont conçus pour être ludiques, afin que les enfants puissent découvrir les plaisirs de la natation de manière naturelle. ",
-    icon: "fun",
-  },
-  {
-    name: "Expertise",
-    txt: "Nos Maîtres-Baigneurs sont des experts en matière d'enseignement de la natation. Diplômés d'État, ils sont tous formés aux meilleures techniques et à la sécurité aquatique, et sont prêts à vous accompagner dans votre apprentissage de la natation.",
-    icon: "diploma",
-  },
-  {
-    name: "Pour tous",
-    txt: "Notre centre de natation est ouvert à tous, quel que soit votre âge ou votre niveau. Que vous soyez un tout-petit de 3 mois ou un adulte, nous avons des cours adaptés à vos besoins.\nLes cours de bébé-nageur sont disponibles dès l'âge de 3 mois, offrant une introduction douce et sécurisée à l'eau.",
-    icon: "group",
-  },
-];
+const { t } = i18n(Astro);
+const icons = ["fun", "diploma", "group"];
+const forces = t.forces.items.map((item, index) => ({ ...item, icon: icons[index] }));
 ---
 
 <ul class="forces__list">

@@ -1,5 +1,8 @@
 ---
 import { Icon } from "astro-icon/components";
+import { i18n } from "@i18n/index";
+
+const { t } = i18n(Astro);
 const socials = [
   {
     link: "https://www.facebook.com/MaitreBaigneur/",
@@ -14,7 +17,7 @@ const socials = [
   {
     link: "https://api.whatsapp.com/send?phone=0033677007584",
     title: "WhatsApp",
-    label: "Écrire sur WhatsApp",
+    label: t.ui.whatsapp,
     icon: "whatsapp",
   },
 ];
@@ -29,7 +32,7 @@ const { iconVersion } = Astro.props;
         <a
           href={social.link}
           class="socials__link"
-          title={social.label ?? `Visitez notre page ${social.title}`}
+          title={social.label ?? `${t.ui.visitPage}${social.title}`}
           target="_blank"
           rel="noopener"
         >

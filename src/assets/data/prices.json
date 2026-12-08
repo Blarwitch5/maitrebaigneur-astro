@@ -4,59 +4,165 @@
       "pool": {
         "referencePrice": 25,
         "single": [
-          { "name": "Séance découverte", "price": 20 },
-          { "name": "Pack 2 séances découverte", "price": 35 },
-          { "name": "1 Séance pour 1 baigneur", "price": 25 },
-          { "name": "Leçon privée", "price": 40 }
+          {
+            "name": {
+              "fr": "Séance découverte",
+              "en": "Trial session"
+            },
+            "price": 20
+          },
+          {
+            "name": {
+              "fr": "Pack 2 séances découverte",
+              "en": "2 trial sessions pack"
+            },
+            "price": 35
+          },
+          {
+            "name": {
+              "fr": "1 Séance pour 1 baigneur",
+              "en": "1 session for 1 swimmer"
+            },
+            "price": 25
+          },
+          {
+            "name": {
+              "fr": "Leçon privée",
+              "en": "Private lesson"
+            },
+            "price": 40
+          }
         ],
         "formula": [
           {
-            "name": "Pack 5 mois | 5 séances",
+            "name": {
+              "fr": "Pack 5 mois | 5 séances",
+              "en": "5-month pack | 5 sessions"
+            },
             "price": 23,
             "totalPrice": 115,
-            "validity": "Valable 6 mois à partir de la 1ère séance"
+            "validity": {
+              "fr": "Valable 5 mois à partir de la 1ère séance",
+              "en": "Valid for 5 months from the first session"
+            }
           },
           {
-            "name": "Pack 6 mois | 10 séances",
+            "name": {
+              "fr": "Pack 6 mois | 10 séances",
+              "en": "6-month pack | 10 sessions"
+            },
             "price": 20,
             "totalPrice": 200,
-            "validity": "Valable 6 mois à partir de la 1ère séance"
+            "validity": {
+              "fr": "Valable 6 mois à partir de la 1ère séance",
+              "en": "Valid for 6 months from the first session"
+            }
           },
           {
-            "name": "Pack 9 mois | 20 séances",
+            "name": {
+              "fr": "Pack 9 mois | 20 séances",
+              "en": "9-month pack | 20 sessions"
+            },
             "price": 18,
             "totalPrice": 360,
-            "validity": "Valable 9 mois à partir de la 1ère séance"
+            "validity": {
+              "fr": "Valable 9 mois à partir de la 1ère séance",
+              "en": "Valid for 9 months from the first session"
+            }
           },
           {
-            "name": "Pack 12 mois | 50 séances",
+            "name": {
+              "fr": "Pack 12 mois | 50 séances",
+              "en": "12-month pack | 50 sessions"
+            },
             "price": 13,
             "totalPrice": 650,
-            "validity": "Valable 12 mois à partir de la 1ère séance",
-            "installments": "Paiement en 6 fois sans frais",
-            "badge": "Meilleure valeur"
+            "validity": {
+              "fr": "Valable 12 mois à partir de la 1ère séance",
+              "en": "Valid for 12 months from the first session"
+            },
+            "installments": {
+              "fr": "Paiement en 6 fois sans frais",
+              "en": "Pay in 6 interest-free instalments"
+            },
+            "badge": {
+              "fr": "Meilleure valeur",
+              "en": "Best value"
+            }
           }
         ]
       },
       "home": {
         "formula": {
           "30min": [
-            { "name": "1 baigneur", "price": 50, "extraDesc": "" },
             {
-              "name": "2 baigneurs",
+              "name": {
+                "fr": "1 baigneur",
+                "en": "1 swimmer"
+              },
               "price": 50,
-              "extraDesc": "Soit 25\u00a0€ les 30 minutes par baigneur"
+              "extraDesc": {
+                "fr": "",
+                "en": ""
+              }
             },
             {
-              "name": "3 baigneurs",
+              "name": {
+                "fr": "2 baigneurs",
+                "en": "2 swimmers"
+              },
               "price": 50,
-              "extraDesc": "Soit 16,70\u00a0€ les 30 minutes par baigneur"
+              "extraDesc": {
+                "fr": "Soit 25 € les 30 minutes par baigneur",
+                "en": "That is €25 per swimmer for 30 minutes"
+              }
+            },
+            {
+              "name": {
+                "fr": "3 baigneurs",
+                "en": "3 swimmers"
+              },
+              "price": 50,
+              "extraDesc": {
+                "fr": "Soit 16,70 € les 30 minutes par baigneur",
+                "en": "That is €16.70 per swimmer for 30 minutes"
+              }
             }
           ],
           "1h": [
-            { "name": "1 baigneur", "price": 90, "extraDesc": "" },
-            { "name": "2 baigneurs", "price": 90, "extraDesc": "Soit 45\u00a0€ l'heure par baigneur" },
-            { "name": "3 baigneurs", "price": 90, "extraDesc": "Soit 30\u00a0€ l'heure par baigneur" }
+            {
+              "name": {
+                "fr": "1 baigneur",
+                "en": "1 swimmer"
+              },
+              "price": 90,
+              "extraDesc": {
+                "fr": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "fr": "2 baigneurs",
+                "en": "2 swimmers"
+              },
+              "price": 90,
+              "extraDesc": {
+                "fr": "Soit 45 € l'heure par baigneur",
+                "en": "That is €45 per swimmer per hour"
+              }
+            },
+            {
+              "name": {
+                "fr": "3 baigneurs",
+                "en": "3 swimmers"
+              },
+              "price": 90,
+              "extraDesc": {
+                "fr": "Soit 30 € l'heure par baigneur",
+                "en": "That is €30 per swimmer per hour"
+              }
+            }
           ]
         }
       }
@@ -65,82 +171,188 @@
       "pool": {
         "referencePrice": 25,
         "single": [
-          { "name": "Séance découverte", "price": 20 },
-          { "name": "Pack 2 séances découverte", "price": 35 },
-          { "name": "Séance unique", "price": 25 }
+          {
+            "name": {
+              "fr": "Séance découverte",
+              "en": "Trial session"
+            },
+            "price": 20
+          },
+          {
+            "name": {
+              "fr": "Pack 2 séances découverte",
+              "en": "2 trial sessions pack"
+            },
+            "price": 35
+          },
+          {
+            "name": {
+              "fr": "Séance unique",
+              "en": "Single session"
+            },
+            "price": 25
+          }
         ],
         "formula": [
           {
-            "name": "Pack 5 mois | 5 séances",
+            "name": {
+              "fr": "Pack 5 mois | 5 séances",
+              "en": "5-month pack | 5 sessions"
+            },
             "price": 23,
             "totalPrice": 115,
-            "validity": "Valable 6 mois à partir de la 1ère séance"
+            "validity": {
+              "fr": "Valable 5 mois à partir de la 1ère séance",
+              "en": "Valid for 5 months from the first session"
+            }
           },
           {
-            "name": "Pack 6 mois | 10 séances",
+            "name": {
+              "fr": "Pack 6 mois | 10 séances",
+              "en": "6-month pack | 10 sessions"
+            },
             "price": 20,
             "totalPrice": 200,
-            "validity": "Valable 6 mois à partir de la 1ère séance"
+            "validity": {
+              "fr": "Valable 6 mois à partir de la 1ère séance",
+              "en": "Valid for 6 months from the first session"
+            }
           },
           {
-            "name": "Pack 9 mois | 20 séances",
+            "name": {
+              "fr": "Pack 9 mois | 20 séances",
+              "en": "9-month pack | 20 sessions"
+            },
             "price": 18,
             "totalPrice": 360,
-            "validity": "Valable 9 mois à partir de la 1ère séance"
+            "validity": {
+              "fr": "Valable 9 mois à partir de la 1ère séance",
+              "en": "Valid for 9 months from the first session"
+            }
           },
           {
-            "name": "Pack 12 mois | 50 séances",
+            "name": {
+              "fr": "Pack 12 mois | 50 séances",
+              "en": "12-month pack | 50 sessions"
+            },
             "price": 13,
             "totalPrice": 650,
-            "validity": "Valable 12 mois à partir de la 1ère séance",
-            "installments": "Paiement en 6 fois sans frais",
-            "badge": "Meilleure valeur"
+            "validity": {
+              "fr": "Valable 12 mois à partir de la 1ère séance",
+              "en": "Valid for 12 months from the first session"
+            },
+            "installments": {
+              "fr": "Paiement en 6 fois sans frais",
+              "en": "Pay in 6 interest-free instalments"
+            },
+            "badge": {
+              "fr": "Meilleure valeur",
+              "en": "Best value"
+            }
           }
         ]
       },
       "home": {
         "formula": [
-          { "name": "1 Séance pour 1 bébé", "price": 50 },
           {
-            "name": "1 Séance pour 2 bébés",
-            "price": 50,
-            "extraDesc": "Soit 25\u00a0€ par baigneur"
+            "name": {
+              "fr": "1 Séance pour 1 bébé",
+              "en": "1 session for 1 baby"
+            },
+            "price": 50
           },
           {
-            "name": "1 Séance pour 3 baigneurs",
+            "name": {
+              "fr": "1 Séance pour 2 bébés",
+              "en": "1 session for 2 babies"
+            },
             "price": 50,
-            "extraDesc": "Soit 16,70\u00a0€ par baigneur"
+            "extraDesc": {
+              "fr": "Soit 25 € par bébé",
+              "en": "That is €25 per baby"
+            }
+          },
+          {
+            "name": {
+              "fr": "1 Séance pour 3 bébés",
+              "en": "1 session for 3 babies"
+            },
+            "price": 50,
+            "extraDesc": {
+              "fr": "Soit 16,70 € par bébé",
+              "en": "That is €16.70 per baby"
+            }
           }
         ]
       }
     },
     "aquaversaire": {
-      "name": "Sécurité et animation de votre aquaversaire",
-      "desc": "Nous mettons à votre disposition un maître nageur avec le matériel de premier soin ainsi que du matériel ludique, il s'occupera de la sécurité et de l'animation pour 15 enfants maximum.",
+      "name": {
+        "fr": "Sécurité et animation de votre aquaversaire",
+        "en": "Lifeguarding and activities for your pool birthday party"
+      },
+      "desc": {
+        "fr": "Nous mettons à votre disposition un maître-nageur diplômé d'État avec le matériel de premiers secours ainsi que du matériel ludique. Il s'occupe de la sécurité et de l'animation pour 15 enfants maximum.",
+        "en": "We provide a state-qualified swimming instructor with a first-aid kit and pool games, who looks after safety and runs activities for up to 15 children."
+      },
       "price": 300,
       "surveillanceTime": "2",
       "extra": {
-        "desc": "chaque heure supplémentaire",
+        "desc": {
+          "fr": "chaque heure supplémentaire",
+          "en": "each extra hour"
+        },
         "price": 100
       }
     },
     "events": {
-      "name": "Tarif jour/nuit",
-      "price": 40,
-      "condition": "par heure et par Maître-Baigneur"
+      "name": {
+        "fr": "Surveillance de jour comme de nuit",
+        "en": "Lifeguarding, day or night"
+      }
     },
     "diploma": {
-      "name": "Diplôme",
-      "name_2": "Test d'aisance aquatique",
-      "distance": "50 mètres",
+      "name": {
+        "fr": "Diplôme",
+        "en": "Certificate"
+      },
+      "name_2": {
+        "fr": "Test d'aisance aquatique",
+        "en": "Water confidence test"
+      },
+      "distance": {
+        "fr": "50 mètres",
+        "en": "50 metres"
+      },
       "price": 10
     },
     "aquafitness": {
-      "name": "Aquafitness",
-      "single": { "name": "Séance découverte", "price": 15 },
+      "name": {
+        "fr": "Aquafitness",
+        "en": "Aqua fitness"
+      },
+      "single": {
+        "name": {
+          "fr": "Séance découverte",
+          "en": "Trial session"
+        },
+        "price": 15
+      },
       "cards": [
-        { "name": "Carte 10 séances", "price": 135 },
-        { "name": "Carte 20 séances", "price": 250 }
+        {
+          "name": {
+            "fr": "Carte 10 séances",
+            "en": "10-session card"
+          },
+          "price": 135
+        },
+        {
+          "name": {
+            "fr": "Carte 20 séances",
+            "en": "20-session card"
+          },
+          "price": 250
+        }
       ]
     }
   }

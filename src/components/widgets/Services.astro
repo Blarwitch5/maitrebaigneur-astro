@@ -1,7 +1,11 @@
 ---
 import { Picture } from 'astro:assets';
 
-import services from '@assets/data/services.ts';
+import { getServices } from '@assets/data/services.ts';
+import { i18n } from '@i18n/index';
+
+const { locale } = i18n(Astro);
+const services = getServices(locale);
 ---
 
 <div class='services__grid'>
@@ -9,11 +13,7 @@ import services from '@assets/data/services.ts';
     services.map((service) => (
       <div
         data-aos='zoom-in'
-        class={`service ${service.name
-          .replace(/\s|_|\(|\)/g, '-')
-          .normalize('NFD')
-          .replace(/\p{Diacritic}/gu, '')
-          .toLowerCase()}`}
+        class={`service ${service.className}`}
       >
         <a href={service.href} class='service__link'>
           <Picture

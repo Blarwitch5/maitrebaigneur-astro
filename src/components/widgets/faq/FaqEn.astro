@@ -1,0 +1,149 @@
+---
+import Accordion from '@components/ui/accordion/Accordion.astro';
+import AccordionItem from '@components/ui/accordion/AccordionItem.astro';
+import Title from '@components/ui/Title.astro';
+
+import { getPools } from '@assets/data/pools.ts';
+import { reservationLink } from '@assets/data/data.json';
+
+const pools = getPools('en');
+const summerPools = pools.filter((pool) => pool.period === 'Summer');
+const allYearPools = pools.filter((pool) => pool.period === 'All year');
+---
+
+<Accordion>
+  <AccordionItem header='How does a baby swimming session work?' index='1'>
+    <p>
+      When you come <a href='/en/pools'>for your Maître Baigneur lesson</a>, please arrive
+      <strong>10 minutes before the session starts</strong>.
+    </p>
+    <ul>
+      <li>The session lasts 30 minutes and starts at the time you booked.</li>
+      <li>A swim nappy is required if your child is not fully potty-trained.</li>
+      <li>Ordinary nappies are strictly forbidden.</li>
+      <li>
+        Up to 2 adults in the water with the baby; adults may wear the swimwear of their choice.
+      </li>
+      <li>Head straight to the pool, we look forward to seeing you.</li>
+      <li>We provide all the other equipment, so there is nothing else to bring.</li>
+    </ul>
+  </AccordionItem>
+
+  <AccordionItem header='How do lessons work from 2½ years old?' index='2'>
+    <p>
+      When you come <a href='/en/pools'>for your Maître Baigneur lesson</a>, please arrive
+      <strong>10 minutes before the session starts</strong>.
+    </p>
+    <ul>
+      <li>Swim cap, goggles, towel: Decathlon is our official supplier!</li>
+      <li>
+        Dear parents, we love you, but for lessons to run smoothly please wait at reception and
+        come back 5 minutes before the end to enjoy the show!
+      </li>
+      <li>
+        Exception for the Baigneur en douceur group, our parent-and-child class: a parent can join their child in the water.
+      </li>
+      <li>For the little ones, leave your children with us, we will take care of their emotions!</li>
+      <li>Head straight to the pool, we will be waiting for you in the water!</li>
+      <li>
+        For your child’s first session, we recommend wearing your swimwear under your clothes,
+        without telling them, so you can join them quickly if needed.
+      </li>
+    </ul>
+  </AccordionItem>
+
+  <AccordionItem header='About online booking' index='3'>
+    <p>One swimmer = one account = one email address</p>
+    <ul>
+      <li>Each swimmer needs their own profile, even twins or children at the same level.</li>
+      <li>One booking = one place.</li>
+      <li>The trial session is paid and must be booked.</li>
+    </ul>
+    <p><strong>Tip</strong></p>
+    <ul>
+      <li>
+        Do you have two or three children at different levels? <strong>Good news:</strong> you can
+        create a single profile for the whole family and buy your credits there. You can then book
+        sessions at different levels for each of your children. Simple and practical!
+      </li>
+      <li>
+        To link your pass with a friend’s, just text us (on <a href='tel:0033677007584'
+          >+33 6 77 00 75 84</a
+        >) and we will link the two passes.
+      </li>
+    </ul>
+    <p>The booking platform is in French. If you need help, <a href='/en/contact'>contact us</a>.</p>
+  </AccordionItem>
+
+  <AccordionItem header='How do I pay?' index='4'>
+    <p>
+      You pay before booking, directly in <a href={reservationLink} lang='fr'>our online shop</a>.
+    </p>
+    <p><strong>Good to know:</strong></p>
+    <ul>
+      <li>We accept Chèques-Vacances Connect (e-ANCV).</li>
+      <li>
+        Interest-free instalments are available for the 50-session pack (12 months).
+      </li>
+    </ul>
+  </AccordionItem>
+
+  <AccordionItem header='What if I cannot make it?' index='5'>
+    <p>
+      If you cannot attend, please cancel your session at least 24 hours in advance. After that,
+      the session is automatically deducted from your pack.
+    </p>
+    <p>
+      Cancelling on time lets us reorganise the timetable and offer the slot to another swimmer on
+      the waiting list.
+    </p>
+    <p>If you are absent for medical reasons, the session can be made up on presentation of a doctor’s note.</p>
+    <p>Thank you for your understanding.</p>
+    <p>
+      If you have any trouble with online booking, please <a href='/en/contact'>contact us</a>.
+    </p>
+  </AccordionItem>
+
+  <AccordionItem header='Where can I learn to swim?' index='6'>
+    <p>You can learn to swim in one of our <a href='/en/pools'>partner pools</a>. Here is the list:</p>
+    <Title level='4'>Summer</Title>
+    <ol>
+      {
+        summerPools
+          .filter((pool) => pool.slug !== 'domicile')
+          .map((pool) => (
+            <li>
+              <a href={pool.href}>{pool.name}</a>: {pool.address}
+            </li>
+          ))
+      }
+    </ol>
+    <Title level='4'>All year</Title>
+    <ol>
+      {
+        allYearPools
+          .filter((pool) => pool.slug !== 'domicile')
+          .map((pool) => (
+            <li>
+              <a href={pool.href}>{pool.name}</a>: {pool.address}
+            </li>
+          ))
+      }
+    </ol>
+  </AccordionItem>
+
+  <AccordionItem header='From what age?' index='7'>
+    <p>Our baby swimming lessons are for children aged 3 to 36 months.</p>
+    <p>
+      Swimming lessons start from 2½ years old, with the Baigneur en douceur group, our parent-and-child class, where a parent
+      can join their child in the water. After that, lessons are open to all ages.
+    </p>
+    <p><strong>It is never too late!</strong></p>
+  </AccordionItem>
+
+  <AccordionItem header='How much do Maître Baigneur lessons cost?' index='8'>
+    <p>
+      All our prices are on a <a href='/en/prices'>dedicated prices page</a>.
+    </p>
+  </AccordionItem>
+</Accordion>

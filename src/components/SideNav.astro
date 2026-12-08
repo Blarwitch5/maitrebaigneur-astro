@@ -7,10 +7,9 @@ import { Icon } from 'astro-icon/components';
 
 import { Image } from 'astro:assets';
 import LangSwitch from '@components/header/LangSwitch.astro';
-import { getLocale, useT } from '@i18n/index';
+import { i18n, pick } from '@i18n/index';
 
-const locale = getLocale(Astro.currentLocale, Astro.url.pathname);
-const t = useT(locale);
+const { locale, t, l } = i18n(Astro);
 
 const { siteLinks } = site;
 const secondaryNav = siteLinks.secondary;
@@ -51,15 +50,15 @@ const logo = {
                     aria-expanded='false'
                     aria-controls='dropdown'
                   >
-                    {item.name}
+                    {pick(item.name, locale)}
                     <Icon name='arrow_down' aria-hidden='true' />
                   </Button>
 
                   <ul id='dropdown' class='dropdown__menu submenu' role='list' inert>
                     {item.children.map((child) => (
                       <li class='nav-item submenu__item'>
-                        <Button class='nav-link dropdown__title' href={child.href}>
-                          {child.name}
+                        <Button class='nav-link dropdown__title' href={l(child.href)}>
+                          {pick(child.name, locale)}
                         </Button>
                       </li>
                     ))}
@@ -68,15 +67,15 @@ const logo = {
               )}
               {!item.children && (
                 <li
-                  class={`nav-item ${item.name
+                  class={`nav-item ${item.name.fr
                     .replace(/\s|_|\(|\)/g, '-')
                     .normalize('NFD')
                     .replace(/\p{Diacritic}/gu, '')
                     .toLowerCase()}`}
                 >
                   <Icon name={item.icon} aria-hidden='true' />
-                  <Button class='nav-link' href={item.href} newTab={item.inNewTab}>
-                    {item.name}
+                  <Button class='nav-link' href={l(item.href)} newTab={item.inNewTab}>
+                    {pick(item.name, locale)}
                     {item.inNewTab && <span class='sr-only'>{t.sideNav.newTab}</span>}
                   </Button>
                 </li>

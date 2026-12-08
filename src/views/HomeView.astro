@@ -1,0 +1,143 @@
+---
+// Page d'accueil, partagée entre / et /en.
+import { getImage } from 'astro:assets';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import SkipToContent from '@components/ui/SkipToContent.astro';
+import Main from '@components/Main.astro';
+import Header from '@components/Header.astro';
+import Hero from '@components/widgets/Hero.astro';
+import Footer from '@components/Footer.astro';
+import Forces from '@components/widgets/Forces.astro';
+import Services from '@components/widgets/Services.astro';
+import BookingCta from '@components/widgets/BookingCta.astro';
+import PoolsCta from '@components/widgets/PoolsCta.astro';
+import Faq from '@components/widgets/Faq.astro';
+import LogoCarousel from '@components/widgets/LogoCarousel.astro';
+import Waves from '@components/ui/shapes/Waves.astro';
+import Title from '@components/ui/Title.astro';
+
+import { reservationLink } from '@assets/data/data.json';
+import { heroImages, heroImageOptions } from '@assets/data/hero';
+import { i18n } from '@i18n/index';
+
+const { t } = i18n(Astro);
+const copy = t.homePage;
+
+interface Props {
+  title: string;
+  description: string;
+}
+const page = {
+  title: copy.metaTitle,
+  description: copy.description,
+  image: '/images/og/og.jpg',
+};
+
+// Préchargement de la première image du hero : le navigateur la demande dès le <head>.
+const heroPreload = await getImage({ src: heroImages[0].path, ...heroImageOptions });
+
+---
+
+<BaseLayout title={page.title} description={page.description} openGraphImage={page.image}>
+  <link
+    slot='head'
+    rel='preload'
+    as='image'
+    href={heroPreload.src}
+    imagesrcset={heroPreload.srcSet.attribute}
+    imagesizes='100vw'
+    fetchpriority='high'
+  />
+  <SkipToContent />
+  <Header />
+  <Main>
+    <Hero ariaLabel={copy.heroLabel} />
+    <section class='faq' aria-label={copy.faqLabel}>
+      <div class='container'>
+        <Title animate level='2'>
+          {copy.heading}
+        </Title>
+
+        <p set:html={copy.welcomeHtml} />
+        <p set:html={copy.firstVisitHtml.replace('{reservationLink}', reservationLink)} />
+        <p set:html={copy.arrivalHtml} />
+
+        <Faq />
+      </div>
+    </section>
+
+    <section class='forces bg-light' aria-label={copy.forcesLabel}>
+      <Waves atTopOfSection />
+      <div class='container' data-aos='zoom-in'>
+        <Title animate level='2' class='forces__title'>
+          {copy.forcesHeading}
+        </Title>
+        <Forces />
+      </div>
+    </section>
+    <section class='services' aria-label={copy.servicesLabel}>
+      <div class='container services__wrapper'>
+        <div class='services__infos' data-aos='fade-right'>
+          <Title animate level='2' class='services__title'> {copy.servicesHeading} </Title>
+          <p class='services__desc' set:html={copy.servicesDescHtml} />
+          <p>
+            <strong>{copy.servicesCta}</strong>
+          </p>
+        </div>
+        <Services />
+      </div>
+    </section>
+
+    <BookingCta bottomWavesFill='var(--color-bg-light-alt)' />
+
+    <section
+      class='pools bg-light-alt'
+      aria-label={copy.poolsLabel}
+    >
+      <Waves />
+      <PoolsCta />
+    </section>
+
+    <!-- <section class='partners' aria-label='Liste des partenaires qui soutiennent Maître Baigneur'>
+      <div class='container'>
+        <Title animate level='3'> Maître Baigneur à côté de chez vous ? </Title>
+        <p>
+          Nos différents bassins d'apprentissage sont situés aux alentours d'Aix-en-Provence.
+          Découvrez
+        </p>
+      </div>
+    </section> -->
+  </Main>
+  <Footer />
+</BaseLayout>
+
+<style lang='scss'>
+  /**
+	 * services section
+	 * */
+  :global(.services__wrapper) {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--space-xl);
+    padding-block: var(--space-xl);
+    @media screen and (max-width: 992px) {
+      flex-direction: column;
+    }
+  }
+  .services {
+    &__infos {
+      width: calc(100% / 5 * 2);
+
+      @media screen and (max-width: 992px) {
+        width: 100%;
+      }
+    }
+
+    &__title {
+      text-align: left;
+    }
+    &__desc {
+      margin-block: var(--space-section) var(--space-section);
+    }
+  }
+</style>

@@ -1,0 +1,172 @@
+---
+// Page cours de natation, partagée entre /prestations/cours-de-natation et /en/services/swimming-lessons.
+import { Picture } from 'astro:assets';
+// Framework imports
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Main from '@components/Main.astro';
+
+// UI Components
+import SkipToContent from '@components/ui/SkipToContent.astro';
+import Header from '@components/Header.astro';
+import Footer from '@components/Footer.astro';
+import PageTitle from '@components/header/PageTitle.astro';
+import Title from '@components/ui/Title.astro';
+import Button from '@components/ui/Button.astro';
+
+// Feature Components
+import LevelsGrid from '@components/widgets/LevelsGrid.astro';
+import SwimmingPrices from '@components/widgets/prices/SwimmingPrices.astro';
+import Waves from '@components/ui/shapes/Waves.astro';
+import PoolsByService from '@components/widgets/PoolsByService.astro';
+
+import natation from '@assets/images/bandeaux/bandeau-cours-de-natation.jpg';
+import fear from '@assets/images/niveaux/peur-de-l-eau.jpg';
+import { i18n } from '@i18n/index';
+
+const { t, l } = i18n(Astro);
+const copy = t.swimmingPage;
+
+// Data
+const page = {
+  metaTitle: copy.metaTitle,
+  description: copy.description,
+  title: copy.title,
+  image: {
+    path: natation,
+    alt: copy.imageAlt,
+  },
+};
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": copy.title,
+  "description": page.description,
+  "url": `https://maitrebaigneur.com${l('/prestations/cours-de-natation')}`,
+  "provider": {
+    "@type": "LocalBusiness",
+    "name": "Maître Baigneur",
+    "url": "https://maitrebaigneur.com"
+  },
+  "areaServed": { "@type": "City", "name": "Aix-en-Provence" },
+  "audience": {
+    "@type": "Audience",
+    "audienceType": copy.audience
+  }
+};
+---
+
+<BaseLayout title={page.metaTitle} description={page.description}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+  </Fragment>
+  <SkipToContent />
+  <Header />
+  <PageTitle pageTitle={page.title} pageImagePath={page.image.path} pageImageAlt={page.image.alt} />
+  <Main>
+    <section class='levels'>
+      <div class='container'>
+        <Title animate level='2'> {copy.levelsHeading} </Title>
+        <p class='levels__lead'>{copy.levelsLead}</p>
+        <p class='levels__intro'>{copy.levelsIntro}</p>
+        <LevelsGrid />
+      </div>
+    </section>
+    <section class='fear bg-light-alt'>
+      <Waves atTopOfSection />
+      <div class='container fear__section'>
+        <div class='fear__img' data-aos='fade-right'>
+          <Picture
+            src={fear}
+            alt={copy.fearImageAlt}
+            width={800}
+            height={600}
+            formats={['avif', 'webp']}
+            sizes="(max-width: 768px) 80vw, 40vw"
+          />
+        </div>
+        <div class='fear__content' data-aos='zoom-in'>
+          <Title animate level='2' class='fear__title'> {copy.fearHeading} </Title>
+          <p class='fear__txt'>
+            {copy.fearLine1}<br />
+            {copy.fearLine2}
+          </p>
+          <Button href='tel:+33677007584' class:list='btn btn__regular'> {copy.fearCta} </Button>
+        </div>
+
+        <Waves />
+      </div>
+    </section>
+    <section class='swimming-prices' id='tarifs'>
+      <div class='container'>
+        <Title animate level='2'>{copy.pricesHeading}</Title>
+        <SwimmingPrices />
+      </div>
+    </section>
+    <PoolsByService serviceHref="/prestations/cours-de-natation" />
+  </Main>
+  <Footer />
+</BaseLayout>
+
+<style lang='scss'>
+  .levels :global(h2) {
+    text-wrap: balance;
+    max-width: 18ch;
+  }
+
+  .levels__lead {
+    margin-bottom: var(--space-xs);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+
+  .levels__intro {
+    max-width: 62ch;
+    text-wrap: pretty;
+  }
+
+  :global(.fear__section) {
+    display: grid;
+    grid-template-columns: calc((100% * 1 / 3) - 2rem) calc((100% * 2 / 3) - 2rem);
+    gap: var(--space-section);
+    align-items: center;
+    padding-block: var(--space-md);
+
+    @media screen and (max-width: 992px) {
+      grid-template-columns: calc(40% - 1rem) calc(60% - 1rem);
+      gap: var(--space-block);
+    }
+
+    @media screen and (max-width: 768px) {
+      grid-template-columns: 1fr;
+      gap: var(--space-block);
+    }
+  }
+  .fear {
+    &__img {
+      overflow: hidden;
+      border-radius: var(--regular-border-radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      img {
+        height: 100%;
+        max-height: 370px;
+        object-fit: contain;
+      }
+    }
+    &__content {
+      display: flex;
+      gap: var(--space-base);
+      flex-direction: column;
+    }
+    &__title {
+      color: inherit;
+      margin-bottom: 0;
+      font-size: var(--fs-lg);
+      font-weight: bold;
+    }
+  }
+</style>

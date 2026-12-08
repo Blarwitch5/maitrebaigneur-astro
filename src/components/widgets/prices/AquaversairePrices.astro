@@ -1,11 +1,14 @@
 ---
 import Button from "@components/ui/Button.astro";
-import site from "@assets/data/prices.json";
+import { i18n } from "@i18n/index";
+import { getPrices } from "@assets/data/prices.ts";
 import options from "@assets/data/formOptions.json";
 import Title from "@components/ui/Title.astro";
 import { formatPrice } from "@utils/formatPrice";
 
-const { prices } = site;
+const { locale, t, l } = i18n(Astro);
+const prices = getPrices(locale);
+const price = (value: number) => formatPrice(value, locale);
 const aquaversaire = prices.aquaversaire;
 
 const aquaversaryOption = options.find((o) => o.slug === "organiser-un-aquaversaire");
@@ -21,22 +24,22 @@ const aquaversaryOption = options.find((o) => o.slug === "organiser-un-aquaversa
           <span class="package__txt">{aquaversaire.desc}</span>
         </li>
         <li class="package__item">
-          {aquaversaire.surveillanceTime} heures <span class="package__price"
-            >{formatPrice(aquaversaire.price)}</span
+          {aquaversaire.surveillanceTime} {t.prices.hours} <span class="package__price"
+            >{price(aquaversaire.price)}</span
           >
         </li>
 
         <li class="package__item">
           {aquaversaire.extra.desc}
-          <span class="package__price">{formatPrice(aquaversaire.extra.price)}</span>
+          <span class="package__price">{price(aquaversaire.extra.price)}</span>
         </li>
       </ul>
       <Button
-        href={`/contact?option=${aquaversaryOption?.slug}`}
+        href={`${l('/contact')}?option=${aquaversaryOption?.slug}`}
         class="btn btn__regular"
         newTab
       >
-        Demander un devis
+        {t.prices.quote}
       </Button>
     </div>
   </div>

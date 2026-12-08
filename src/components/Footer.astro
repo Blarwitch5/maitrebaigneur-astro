@@ -13,12 +13,16 @@ import site from '@assets/data/data.json';
 import { Image } from 'astro:assets';
 import logo from '@assets/images/marque/logo-maitre-baigneur.svg';
 
-import services from '@assets/data/services.ts';
+import { getServices } from '@assets/data/services.ts';
+import { i18n, pick } from '@i18n/index';
+
+const { locale, t, l } = i18n(Astro);
+const services = getServices(locale);
 const { siteLinks, googleRating, googleReviewCount } = site;
 const footerMenu = siteLinks.footerMenu;
 
 const serviceLabel = (href: string, name: string) =>
-  href === '/prestations/evenement-securite' ? 'Événements et sécurité' : name;
+  href === l('/prestations/evenement-securite') ? t.footer.eventsService : name;
 
 const GOOGLE_REVIEW_URL = 'https://www.google.com/search?q=maitre+baigneur#lrd=0x12c98f133b663547:0xd4550e7a8de92771,3,,,,';
 const FACEBOOK_REVIEW_URL = 'https://www.facebook.com/MaitreBaigneur/reviews';
@@ -29,13 +33,13 @@ const FACEBOOK_REVIEW_URL = 'https://www.facebook.com/MaitreBaigneur/reviews';
   <div class='container'>
     <div class='footer__sections'>
       <div class='footer__col brand'>
-        <Image class='logo' width={300} height={250} src={logo} alt='Logo Maître-Baigneur' layout='none' />
+        <Image class='logo' width={300} height={250} src={logo} alt={t.footer.logoAlt} layout='none' />
 
-        <p class='slogan'>"...Nager, c'est toute l'année..."</p>
+        <p class='slogan'>{t.footer.slogan}</p>
         <address>
           <ul class='info'>
             <li>
-              <Button class='btn' href='tel:+33677007584' aria-label='Appeler le +33 6 77 00 75 84'>
+              <Button class='btn' href='tel:+33677007584' aria-label={t.footer.callLabel}>
                 <span class='icon' aria-hidden='true'>
                   <Icon name='call' />
                 </span>
@@ -46,16 +50,16 @@ const FACEBOOK_REVIEW_URL = 'https://www.facebook.com/MaitreBaigneur/reviews';
               <Button
                 class='btn'
                 href='mailto:contact@maitrebaigneur.com'
-                aria-label='Écrire à contact@maitrebaigneur.com'
+                aria-label={t.footer.mailLabel}
               >
                 <span class='icon' aria-hidden='true'><Icon name='mail' /></span>
                 contact@maitrebaigneur.com
               </Button>
             </li>
             <li>
-              <a class='info__place' href='/bassins'>
+              <a class='info__place' href={l('/bassins')}>
                 <span class='icon' aria-hidden='true'><Icon name='location' /></span>
-                Aix-en-Provence et ses alentours
+                {t.footer.area}
               </a>
             </li>
           </ul>
@@ -64,14 +68,14 @@ const FACEBOOK_REVIEW_URL = 'https://www.facebook.com/MaitreBaigneur/reviews';
         <LangSwitch class='footer__lang' />
       </div>
 
-      <nav class='footer__col useful-links' aria-label='Infos pratiques'>
-        <p class='footer__title'>Infos pratiques</p>
+      <nav class='footer__col useful-links' aria-label={t.footer.usefulLinksLabel}>
+        <p class='footer__title'>{t.footer.usefulLinksTitle}</p>
         <ul class='footer__links'>
           {
             footerMenu.map((item) => (
               <li>
-                <Button class={item.classes} href={item.href} newTab={item.inNewTab}>
-                  {item.name}
+                <Button class={item.classes} href={l(item.href)} newTab={item.inNewTab}>
+                  {pick(item.name, locale)}
                 </Button>
               </li>
             ))
@@ -79,8 +83,8 @@ const FACEBOOK_REVIEW_URL = 'https://www.facebook.com/MaitreBaigneur/reviews';
         </ul>
       </nav>
 
-      <nav class='footer__col services' aria-label='Prestations'>
-        <p class='footer__title'>Nos prestations</p>
+      <nav class='footer__col services' aria-label={t.footer.servicesLabel}>
+        <p class='footer__title'>{t.footer.servicesTitle}</p>
         <ul class='footer__links'>
           {
             services.map((service) => (
@@ -94,8 +98,8 @@ const FACEBOOK_REVIEW_URL = 'https://www.facebook.com/MaitreBaigneur/reviews';
         </ul>
       </nav>
 
-      <nav class='footer__col reviews' aria-label='Avis'>
-        <p class='footer__title'>Avis</p>
+      <nav class='footer__col reviews' aria-label={t.footer.reviewsLabel}>
+        <p class='footer__title'>{t.footer.reviewsTitle}</p>
         <ul>
           <li>
             <a href={GOOGLE_REVIEW_URL} target='_blank' rel='noopener noreferrer' class='review-link'>
@@ -105,7 +109,7 @@ const FACEBOOK_REVIEW_URL = 'https://www.facebook.com/MaitreBaigneur/reviews';
                 <span class='review-rating'>
                   <Icon name='star' />
                   <strong>{googleRating}</strong>
-                  <span class='review-count'>({googleReviewCount} avis)</span>
+                  <span class='review-count'>({googleReviewCount} {t.footer.reviewsCount})</span>
                 </span>
               </span>
             </a>
@@ -115,14 +119,14 @@ const FACEBOOK_REVIEW_URL = 'https://www.facebook.com/MaitreBaigneur/reviews';
               <span class='review-icon'><Icon name='facebook-review' /></span>
               <span class='review-body'>
                 <span class='review-platform'>Facebook</span>
-                <span class='review-subtitle'>Laissez votre avis</span>
+                <span class='review-subtitle'>{t.footer.leaveReview}</span>
               </span>
             </a>
           </li>
         </ul>
       </nav>
-      <nav class='footer__col pools' aria-label='Bassins'>
-        <p class='footer__title'>Nos bassins</p>
+      <nav class='footer__col pools' aria-label={t.footer.poolsLabel}>
+        <p class='footer__title'>{t.footer.poolsTitle}</p>
         <PoolList />
       </nav>
     </div>

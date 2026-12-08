@@ -1,5 +1,11 @@
+---
+import { i18n } from "@i18n/index";
+
+const { t } = i18n(Astro);
+---
+
 <!-- btn go straight to content for accessibility -->
-<a id="skip-to-content" class="skiplink" href="#skip-content-target">Aller au contenu</a>
+<a id="skip-to-content" class="skiplink" href="#skip-content-target">{t.ui.skipToContent}</a>
 
 <style>
 	.skiplink {

@@ -1,0 +1,157 @@
+---
+// Page aquaversaire, partagée entre /prestations/aquaversaire et /en/services/pool-birthday-party.
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Main from '@components/Main.astro';
+import SkipToContent from '@components/ui/SkipToContent.astro';
+import Header from '@components/Header.astro';
+import Footer from '@components/Footer.astro';
+import PageTitle from '@components/header/PageTitle.astro';
+import Title from '@components/ui/Title.astro';
+
+import AquaversairePrices from '@components/widgets/prices/AquaversairePrices.astro';
+import PoolsByService from '@components/widgets/PoolsByService.astro';
+import { Image } from 'astro:assets';
+
+import aquaversaire from '@assets/images/bandeaux/bandeau-aquaversaire-anniversaire-piscine.jpg';
+import aquaversaire2 from '@assets/images/prestations/aquaversaire/aquaversaire-bouees-vue-du-dessus.jpg';
+import { i18n } from '@i18n/index';
+
+const { t, l } = i18n(Astro);
+const copy = t.birthdayPage;
+//data
+
+const page = {
+  metaTitle: copy.metaTitle,
+  description: copy.description,
+  title: copy.title,
+  image: {
+    path: aquaversaire,
+    alt: copy.imageAlt,
+  },
+};
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": copy.title,
+  "description": page.description,
+  "url": `https://maitrebaigneur.com${l('/prestations/aquaversaire')}`,
+  "provider": {
+    "@type": "LocalBusiness",
+    "name": "Maître Baigneur",
+    "url": "https://maitrebaigneur.com"
+  },
+  "areaServed": { "@type": "City", "name": "Aix-en-Provence" }
+};
+
+---
+
+<BaseLayout title={page.metaTitle} description={page.description}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+  </Fragment>
+  <SkipToContent />
+  <Header />
+  <PageTitle pageTitle={page.title} pageImagePath={page.image.path} pageImageAlt={page.image.alt} />
+
+  <Main>
+    <section class='aquaversaire'>
+      <div class='container'>
+        <Title animate level='2' class='aquaversaire__title'>
+          {copy.heading}
+        </Title>
+        <Title animate level='3' class='aquaversaire__title--2'>
+          {copy.subheading}
+        </Title>
+        <div class='aquaversaire__content'>
+          <p class='aquaversaire__desc'>{copy.desc}</p>
+          <div class='aquaversaire__details'>
+            <Title animate level='4'>{copy.detailsHeading}</Title>
+            <ul>
+              {copy.details.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+        </div>
+        <Image
+          src={aquaversaire2}
+          alt={copy.image2Alt}
+          class='aquaversaire__img'
+          width={1024}
+          height={575}
+          format="webp"
+          sizes="(max-width: 768px) 100vw, 80vw"
+        />
+      </div>
+    </section>
+    <section>
+      <div class='container'>
+        <Title animate level='2'>{copy.pricesHeading}</Title>
+        <AquaversairePrices />
+      </div>
+    </section>
+    <PoolsByService serviceHref="/prestations/aquaversaire" />
+  </Main>
+  <Footer />
+</BaseLayout>
+
+<style lang='scss'>
+  .aquaversaire {
+    &__content {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: var(--space-lg);
+      margin-block: var(--space-lg);
+
+      @media screen and (max-width: 768px) {
+        flex-direction: column;
+      }
+      & > * {
+        flex: 1;
+      }
+    }
+    &__details {
+      background-color: var(--color-bg-light);
+      border-radius: var(--regular-border-radius);
+      padding: var(--space-lg);
+      box-shadow:
+        0 10px 15px -3px hsla(var(--link-color-secondary-hsl), 0.1),
+        0 4px 6px -4px hsla(var(--link-color-secondary-hsl), 0.1);
+      position: relative;
+
+      &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: var(--regular-border-radius);
+        background-image: url('../../assets/images/icons/aquaversaire.svg');
+        background-repeat: no-repeat;
+        background-size: contain;
+        background-position: bottom right;
+        opacity: 0.05;
+      }
+
+      h4 {
+        font-family: var(--ff-pacifico);
+      }
+
+      ul {
+        list-style: none;
+        & > li {
+          &::before {
+            content: '✓';
+            margin-right: var(--space-sm);
+          }
+        }
+      }
+    }
+    &__img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      border-radius: var(--regular-border-radius);
+    }
+  }
+</style>

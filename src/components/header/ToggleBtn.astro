@@ -1,5 +1,11 @@
+---
+import { i18n } from "@i18n/index";
+
+const { t } = i18n(Astro);
+---
+
 <button id="toggleBtn" class="toggle" aria-controls="modal" aria-expanded="false">
-	<span class="visually-hidden">Menu</span>
+	<span class="visually-hidden">{t.ui.menu}</span>
 	<svg aria-hidden="true" class="toggle-btn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none"
 		><path
 			clip-rule="evenodd"

@@ -4,14 +4,13 @@ import ToggleBtn from "@components/header/ToggleBtn.astro";
 import Brand from "@components/header/Brand.astro";
 import Button from "@components/ui/Button.astro";
 import { Icon } from "astro-icon/components";
-import { getLocale, useT, localizePath } from "@i18n/index";
+import { i18n, pick } from "@i18n/index";
 
 import site from "@assets/data/data.json";
 
 const { siteLinks } = site;
 const nav = siteLinks.primary;
-const locale = getLocale(Astro.currentLocale, Astro.url.pathname);
-const t = useT(locale);
+const { locale, t, l } = i18n(Astro);
 ---
 
 <header id="header" class="header">
@@ -24,15 +23,15 @@ const t = useT(locale);
       {
         nav.map((item) => (
           <li class={`nav-item ${item.responsive}`}>
-            <Button href={item.href} class={`nav-link ${item.classes}`}>
-              {item.name}
+            <Button href={l(item.href)} class={`nav-link ${item.classes}`}>
+              {pick(item.name, locale)}
             </Button>
           </li>
         ))
       }
       <!-- contact button -->
       <li class="nav-item nav-item--icon contact">
-        <Button href={localizePath("/contact", locale)} class="nav-link" aria-label={t.header.contact}>
+        <Button href={l("/contact")} class="nav-link" aria-label={t.header.contact}>
           <Icon name="contact" aria-hidden="true" />
         </Button>
       </li>
