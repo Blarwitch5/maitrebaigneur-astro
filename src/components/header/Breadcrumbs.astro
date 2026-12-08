@@ -1,4 +1,6 @@
 ---
+import { getLocale, useT } from "@i18n/index";
+
 interface BreadcrumbsProps {
 	indexText?: string;
 	mainClass?: string;
@@ -10,10 +12,16 @@ interface BreadcrumbItem {
 	"aria-current"?: any;
 }
 
-const { indexText = "accueil", mainClass = "breadcrumbs" } = Astro.props as BreadcrumbsProps;
+const locale = getLocale(Astro.currentLocale, Astro.url.pathname);
+const t = useT(locale);
+const { indexText = t.breadcrumbs.home, mainClass = "breadcrumbs" } = Astro.props as BreadcrumbsProps;
 
-const paths = Astro.url.pathname.split("/").filter((crumb: any) => crumb);
-const ariaCurrent = new URL(Astro.request.url).pathname === "/" ? "page" : undefined;
+// En anglais, le segment « en » est la racine du fil, pas une étape.
+const homeHref = locale === "en" ? "/en" : "/";
+const allPaths = Astro.url.pathname.split("/").filter((crumb: any) => crumb);
+const basePaths = locale === "en" ? allPaths.slice(0, 1) : [];
+const paths = locale === "en" ? allPaths.slice(1) : allPaths;
+const ariaCurrent = paths.length === 0 ? "page" : undefined;
 
 /**
  * Array of breadcrumb items.
@@ -22,7 +30,7 @@ const ariaCurrent = new URL(Astro.request.url).pathname === "/" ? "page" : undef
 let parts: Array<BreadcrumbItem> = [
 	{
 		text: indexText,
-		href: "/",
+		href: homeHref,
 		"aria-current": ariaCurrent
 	}
 ];
@@ -31,7 +39,7 @@ let parts: Array<BreadcrumbItem> = [
  * Loop through the paths and create a breadcrumb item for each.
  */
 paths.forEach((text: string, index: number) => {
-	const href = `/${paths.slice(0, index + 1).join("/")}`;
+	const href = `/${[...basePaths, ...paths.slice(0, index + 1)].join("/")}`;
 
 	parts = [
 		...parts,
@@ -44,7 +52,7 @@ paths.forEach((text: string, index: number) => {
 });
 ---
 
-<nav aria-label="Fil d'Arianne" class={mainClass}>
+<nav aria-label={t.breadcrumbs.label} class={mainClass}>
 	<ol class={`${mainClass}__items`}>
 		{
 			parts.map(({ text, ...attrs }, index, array) => (

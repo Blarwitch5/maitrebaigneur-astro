@@ -4,6 +4,7 @@ import { SEO } from "astro-seo";
 import ChatWidget from "@components/ChatWidget";
 import Analytics from '@vercel/analytics/astro';
 import { ClientRouter } from "astro:transitions";
+import { getLocale, useT, hreflangLinks } from "@i18n/index";
 
 const siteTitle: string = "Maître Baigneur";
 
@@ -32,10 +33,14 @@ const {
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const locale = getLocale(Astro.currentLocale, Astro.url.pathname);
+const t = useT(locale);
+const alternates = hreflangLinks(Astro.url.pathname, Astro.site);
+const ogLocaleAlternate = locale === "en" ? "fr_FR" : "en_GB";
 ---
 
 <!DOCTYPE html>
-<html lang="fr">
+<html lang={t.meta.htmlLang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
@@ -52,14 +57,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
           image: openGraphImage ? openGraphImage : "/images/og/og-default.jpg",
         },
         image: {
-          alt: openGraphImageAlt
-            ? openGraphImageAlt
-            : "Découvrez les cours de natation pour tous les âges chez Maître Baigneur - de la piscine pour les bébés nageurs dès 3 mois aux leçons de natation pour enfants et adultes débutants ou confirmés.",
+          alt: openGraphImageAlt ? openGraphImageAlt : t.meta.defaultOgImageAlt,
         },
         optional: {
-          description: openGraphDescription
-            ? openGraphDescription
-            : "Découvrez les cours de natation pour tous les âges chez Maître Baigneur - de la piscine pour les bébés nageurs dès 3 mois aux leçons de natation pour enfants et adultes débutants ou confirmés.",
+          description: openGraphDescription ? openGraphDescription : t.meta.poolOgDescription,
+          locale: t.meta.ogLocale,
+          localeAlternate: [ogLocaleAlternate],
         },
       }}
     />
@@ -71,6 +74,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 
     <!-- SITEMAP -->
     <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- HREFLANG -->
+    {alternates.map((link) => <link rel="alternate" hreflang={link.hreflang} href={link.href} />)}
 
     <!-- FAVICON -->
     <Favicon />

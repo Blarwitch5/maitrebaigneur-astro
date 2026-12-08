@@ -6,6 +6,11 @@ import site from '@assets/data/data.json';
 import { Icon } from 'astro-icon/components';
 
 import { Image } from 'astro:assets';
+import LangSwitch from '@components/header/LangSwitch.astro';
+import { getLocale, useT } from '@i18n/index';
+
+const locale = getLocale(Astro.currentLocale, Astro.url.pathname);
+const t = useT(locale);
 
 const { siteLinks } = site;
 const secondaryNav = siteLinks.secondary;
@@ -25,14 +30,14 @@ const logo = {
   class='modal'
   role='dialog'
   aria-modal='false'
-  aria-label='Menu de navigation'
+  aria-label={t.sideNav.dialog}
   aria-hidden='true'
   inert
 >
   <div class='modal__content'>
     <Image src={logo.path} alt='' class='logo' width={200} height={167} layout='none' aria-hidden='true' />
     <div class='sidenav'>
-      <nav id='side-navigation' aria-label='Navigation principale'>
+      <nav id='side-navigation' aria-label={t.sideNav.nav}>
       <ul class='navbar-nav' role='list'>
         {
           secondaryNav.map((item) => (
@@ -72,7 +77,7 @@ const logo = {
                   <Icon name={item.icon} aria-hidden='true' />
                   <Button class='nav-link' href={item.href} newTab={item.inNewTab}>
                     {item.name}
-                    {item.inNewTab && <span class='sr-only'> (nouvel onglet)</span>}
+                    {item.inNewTab && <span class='sr-only'>{t.sideNav.newTab}</span>}
                   </Button>
                 </li>
               )}
@@ -81,6 +86,7 @@ const logo = {
         }
       </ul>
       </nav>
+      <LangSwitch class='sidenav__lang' />
       <Socials iconVersion='light' />
     </div>
     <!-- close button -->
@@ -132,6 +138,11 @@ const logo = {
 
     > nav {
       width: 100%;
+    }
+
+    :global(.sidenav__lang) {
+      color: var(--color-white);
+      margin-block: var(--space-xs);
     }
   }
   .logo {

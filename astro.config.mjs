@@ -3,10 +3,19 @@ import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import vercel from "@astrojs/vercel";
 import icon from "astro-icon";
+import { alternatePaths } from "./src/i18n/routes.ts";
+
+const SITE = "https://maitrebaigneur.com";
 
 // https://astro.build/config
 export default defineConfig({
-	site: "https://maitrebaigneur.com",
+	site: SITE,
+	// Français à la racine, anglais sous /en (voir src/i18n/routes.ts pour les slugs traduits).
+	i18n: {
+		locales: ["fr", "en"],
+		defaultLocale: "fr",
+		routing: { prefixDefaultLocale: false },
+	},
 	adapter: vercel(),
 	vite: {
 		customLogger: {
@@ -53,6 +62,21 @@ export default defineConfig({
 		react(),
 		sitemap({
 			changefreq: "weekly",
+			// Les slugs diffèrent selon la langue : les alternates viennent de la table des routes,
+			// pas de l'option i18n du plugin (qui suppose des chemins identiques).
+			serialize(item) {
+				const alt = alternatePaths(new URL(item.url).pathname);
+				if (alt) {
+					const fr = `${SITE}${alt.fr === "/" ? "/" : `${alt.fr}/`}`;
+					const en = `${SITE}${alt.en}/`;
+					item.links = [
+						{ lang: "fr-FR", url: fr },
+						{ lang: "en-GB", url: en },
+						{ lang: "x-default", url: fr },
+					];
+				}
+				return item;
+			},
 		}),
 	],
 });

@@ -7,6 +7,7 @@ import { Icon } from 'astro-icon/components';
 import Waves from '@components/ui/shapes/Waves.astro';
 import GoToTop from '@components/ui/GoToTop.astro';
 import StickyBtns from '@components/ui/StickyBtns.astro';
+import LangSwitch from '@components/header/LangSwitch.astro';
 
 import site from '@assets/data/data.json';
 import { Image } from 'astro:assets';
@@ -60,6 +61,7 @@ const FACEBOOK_REVIEW_URL = 'https://www.facebook.com/MaitreBaigneur/reviews';
           </ul>
         </address>
         <Socials iconVersion='light' />
+        <LangSwitch class='footer__lang' />
       </div>
 
       <nav class='footer__col useful-links' aria-label='Infos pratiques'>
@@ -317,6 +319,11 @@ const FACEBOOK_REVIEW_URL = 'https://www.facebook.com/MaitreBaigneur/reviews';
 
     address {
       font-style: normal;
+    }
+
+    :global(.footer__lang) {
+      min-height: 2.75rem;
+      color: var(--color-white);
     }
 
     .info {

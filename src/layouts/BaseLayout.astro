@@ -2,13 +2,19 @@
 import Favicon from "@components/head/Favicon.astro";
 import JsonLd from "@components/head/JsonLd.astro";
 import siteData from "@assets/data/data.json";
+import { getLocale, useT, localizePath, hreflangLinks } from "@i18n/index";
+
+const locale = getLocale(Astro.currentLocale, Astro.url.pathname);
+const t = useT(locale);
+const serviceUrl = (frPath: string) => `https://maitrebaigneur.com${localizePath(frPath, locale)}`;
 
 const localBusinessSchema = {
   "@context": "https://schema.org",
   "@type": ["LocalBusiness", "SportsActivityLocation"],
   "name": "Maître Baigneur",
-  "description": "Cours de natation pour tous les âges à Aix-en-Provence et ses environs. Bébés nageurs dès 3 mois, enfants, adultes débutants ou confirmés. Maîtres nageurs qualifiés.",
+  "description": t.jsonLd.description,
   "url": "https://maitrebaigneur.com",
+  ...(locale === "en" ? { "inLanguage": "en-GB" } : {}),
   "logo": {
     "@type": "ImageObject",
     "url": "https://maitrebaigneur.com/images/logo.svg"
@@ -47,38 +53,38 @@ const localBusinessSchema = {
   ],
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
-    "name": "Prestations",
+    "name": t.jsonLd.catalogName,
     "itemListElement": [
       {
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
-          "name": "Cours de natation",
-          "url": "https://maitrebaigneur.com/prestations/cours-de-natation"
+          "name": t.jsonLd.services.swimming,
+          "url": serviceUrl("/prestations/cours-de-natation")
         }
       },
       {
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
-          "name": "Cours bébé nageur",
-          "url": "https://maitrebaigneur.com/prestations/cours-bebe-nageur"
+          "name": t.jsonLd.services.baby,
+          "url": serviceUrl("/prestations/cours-bebe-nageur")
         }
       },
       {
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
-          "name": "Aquaversaire",
-          "url": "https://maitrebaigneur.com/prestations/aquaversaire"
+          "name": t.jsonLd.services.birthday,
+          "url": serviceUrl("/prestations/aquaversaire")
         }
       },
       {
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
-          "name": "Événements & Sécurité",
-          "url": "https://maitrebaigneur.com/prestations/evenement-securite"
+          "name": t.jsonLd.services.lifeguard,
+          "url": serviceUrl("/prestations/evenement-securite")
         }
       }
     ]
@@ -101,6 +107,8 @@ export interface SeoProps {
   openGraphImageAlt?: string;
 }
 const canonical: URL = new URL(Astro.url.pathname, Astro.site);
+const alternates = hreflangLinks(Astro.url.pathname, Astro.site);
+const ogLocaleAlternate = locale === "en" ? "fr_FR" : "en_GB";
 
 const {
   title,
@@ -120,7 +128,7 @@ import "../assets/styles/main.scss";
 ---
 
 <!DOCTYPE html>
-<html lang="fr">
+<html lang={t.meta.htmlLang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
@@ -137,14 +145,12 @@ import "../assets/styles/main.scss";
           url: canonical.toString(),
         },
         image: {
-          alt: openGraphImageAlt
-            ? openGraphImageAlt
-            : "Découvrez les cours de natation pour tous les âges chez Maître Baigneur - de la piscine pour les bébés nageurs dès 3 mois aux leçons de natation pour enfants et adultes débutants ou confirmés.",
+          alt: openGraphImageAlt ? openGraphImageAlt : t.meta.defaultOgImageAlt,
         },
         optional: {
-          description: openGraphDescription
-            ? openGraphDescription
-            : "Cours de natation pour tous les âges chez Maître Baigneur - bébés nageurs dès 3 mois, enfants, adultes débutants ou confirmés. Maîtres nageurs qualifiés pour une expérience de natation optimale.",
+          description: openGraphDescription ? openGraphDescription : t.meta.defaultOgDescription,
+          locale: t.meta.ogLocale,
+          localeAlternate: [ogLocaleAlternate],
         },
       }}
       extend={{
@@ -161,8 +167,7 @@ import "../assets/styles/main.scss";
           { name: "twitter:title", content: "Maître-Baigneur" },
           {
             name: "twitter:description",
-            content:
-              "Cours de natation pour tous les âges chez Maître Baigneur - bébés nageurs dès 3 mois, enfants, adultes débutants ou confirmés. Maîtres nageurs qualifiés pour une expérience de natation optimale.",
+            content: t.meta.defaultOgDescription,
           },
         ],
       }}
@@ -175,6 +180,9 @@ import "../assets/styles/main.scss";
 
     <!-- SITEMAP -->
     <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- HREFLANG -->
+    {alternates.map((link) => <link rel="alternate" hreflang={link.hreflang} href={link.href} />)}
 
     <!-- FAVICON -->
     <Favicon />
