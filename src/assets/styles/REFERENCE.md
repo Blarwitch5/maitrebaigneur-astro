@@ -17,6 +17,7 @@ Les composants doivent consommer ces variables. Une valeur en dur est une except
 | `--color-error-text` | `#9c2d1c` | Message d'erreur | 7,5:1 sur blanc |
 | `--color-success` | `#5aecc1` | Confirmation | 1,5:1 sur blanc — fond uniquement, avec texte `--color-primary` |
 | `--color-info` | `#cbe8e7` | Information | fond uniquement |
+| `--color-lane-red` | `#e3262f` | Flotteurs rouges des lignes d'eau (page 404) | décor uniquement, jamais pour du texte |
 
 Règle : le texte et les libellés de boutons restent en `--color-txt`, `--color-primary` ou `--color-white` sur `--color-primary`. `--color-secondary` sert de fond ou de filet, pas de couleur de paragraphe.
 

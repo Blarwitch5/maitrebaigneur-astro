@@ -1,24 +1,49 @@
 ---
+/**
+ * Page 404 — un seul fond clair, le logo Maître-Baigneur à la place du 0.
+ * La ligne d'eau (rouge aux bouts, bleu et blanc au milieu) sépare le message
+ * des couloirs ouverts, qui mènent aux vraies pages.
+ * Page autonome (pas de BaseLayout) : pas de canonical, pas de chat, noindex.
+ */
+import 'sanitize.css';
+import '../assets/styles/main.scss';
+
+import Favicon from '@components/head/Favicon.astro';
+import { Icon } from 'astro-icon/components';
+import Logo from '@assets/images/marque/logo-maitre-baigneur-recadre.svg';
+
 const page = {
   metaTitle: 'Page introuvable',
   description:
     "Cette page n'existe pas ou a été déplacée. Retrouvez nos cours de natation, bébé nageur et aquaversaire sur le site Maître Baigneur.",
-  title: '404',
 };
-import Favicon from '@components/head/Favicon.astro';
 
-import '../assets/styles/main.scss';
-import Title from '@components/ui/Title.astro';
-
-import services from '@assets/data/services.ts';
-const swimming = services.find((service) => service.name.includes('natation')) ?? {
-  name: 'cours de natation',
-  href: '/prestations/cours-de-natation',
-};
-const babySwimming = services.find((service) => service.name.includes('bébé')) ?? {
-  name: 'cours bébé nageur',
-  href: '/prestations/cours-bebe-nageur',
-};
+const lanes = [
+  {
+    href: '/prestations/cours-de-natation',
+    name: 'Cours de natation',
+    desc: 'Enfants et adultes, du premier plouf au crawl',
+    icon: 'swimmer',
+  },
+  {
+    href: '/prestations/cours-bebe-nageur',
+    name: 'Cours bébé nageur',
+    desc: 'Dès 3 mois, en petit groupe le week-end',
+    icon: 'baby',
+  },
+  {
+    href: '/prestations/aquaversaire',
+    name: 'Aquaversaire',
+    desc: 'Un anniversaire à la piscine, surveillé et animé',
+    icon: 'aquaversaire',
+  },
+  {
+    href: '/bassins',
+    name: 'Nos bassins',
+    desc: 'Trouver la piscine la plus proche de chez vous',
+    icon: 'pool',
+  },
+];
 ---
 
 <!doctype html>
@@ -29,49 +54,319 @@ const babySwimming = services.find((service) => service.name.includes('bébé'))
     <meta name='generator' content={Astro.generator} />
 
     <title>{page.metaTitle} | Maître Baigneur</title>
-    <meta name="description" content={page.description} />
-    <meta name="robots" content="noindex" />
+    <meta name='description' content={page.description} />
+    <meta name='robots' content='noindex' />
 
-    <!-- FAVICON -->
+    <link rel='preload' href='/fonts/pacifico/pacifico-v22-latin-regular.woff2' as='font' type='font/woff2' crossorigin />
+    <link rel='preload' href='/fonts/raleway/raleway-v28-latin-regular.woff2' as='font' type='font/woff2' crossorigin />
+    <link rel='preload' href='/fonts/raleway/raleway-v28-latin-700.woff2' as='font' type='font/woff2' crossorigin />
+
     <Favicon />
-    <!-- /FAVICON -->
   </head>
-  <body>
-    <main class='page-404'>
-      <p>404</p>
-      <Title level='1' animate>🌊 Oups !</Title>
-      <p>On dirait que cette page a été emportée par les vagues !</p>
-      <p>Ne t'inquiète pas, notre équipe de Maîtres-Baigneurs est déjà à sa recherche.</p>
-      <p>
-        En attendant, pourquoi ne pas retourner à la <a href='/'>page d'accueil</a> et découvrir nos
-        fantastiques <a href={swimming.href}>{swimming.name}</a> et <a href={babySwimming.href}
-          >{babySwimming.name}</a
-        > ?
-      </p>
-      <p>À bientôt dans l'eau ! 🏊‍♂️</p>
+  <body class='lost-body'>
+    <main class='lost'>
+      <section class='lost__message' aria-labelledby='lost-title'>
+        <p class='lost__code' aria-hidden='true'>
+          <span>4</span>
+          <Logo class='lost__logo' focusable='false' />
+          <span>4</span>
+        </p>
+
+        <h1 id='lost-title' class='lost__title'>Vous avez nagé un peu trop loin</h1>
+        <p>
+          Cette page a changé d'adresse ou n'existe plus. Remontez au bord et choisissez un couloir.
+        </p>
+        <div class='lost__actions'>
+          <a class='btn lost-btn lost-btn--fill' href='/'>Revenir à l'accueil</a>
+          <a class='btn lost-btn lost-btn--line' href='/contact'>Nous écrire</a>
+        </div>
+      </section>
+
+      <div class='lost__rope' aria-hidden='true'></div>
+
+      <nav class='lost__lanes' aria-label='Les couloirs ouverts'>
+        <ul>
+          {
+            lanes.map((lane) => (
+              <li>
+                <div class='lost__rope lane__rope' aria-hidden='true' />
+                <a class='lane' href={lane.href}>
+                  <Icon name={lane.icon} class='lane__icon' aria-hidden='true' />
+                  <span class='lane__name'>{lane.name}</span>
+                  <span class='lane__desc'>{lane.desc}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <div class='lost__rope lost__rope--end' aria-hidden='true'></div>
+      </nav>
     </main>
+
     <style lang='scss'>
-      .page-404 {
+      /* Un seul fond pour toute la page. */
+      .lost-body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background-color: var(--color-bg-light);
+        color: var(--color-primary);
+      }
+
+      /* Plus d'en-tête : le contenu se centre dans la hauteur de l'écran. */
+      .lost {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        width: min(100% - 2 * var(--space-gutter), 72rem);
+        margin-inline: auto;
+        padding-block: var(--space-2xl);
+      }
+
+      /* Message, centré */
+      .lost__message {
+        text-align: center;
+        /* Le 404 se règle sur la largeur de ce bloc (unités cqi). */
+        container-type: inline-size;
+
+        /* Le 404 prend toute la largeur ; le texte garde une colonne lisible. */
+        > :not(.lost__code) {
+          max-width: 38rem;
+          margin-inline: auto;
+        }
+
+        /* :not() : sans lui, cette règle passe devant .lost__code (aussi un <p>)
+           et ramène le 404 à la taille du texte. */
+        p:not(.lost__code) {
+          font-size: var(--fs-xs);
+          line-height: 1.55;
+          /* auto à gauche et à droite : la colonne de 38rem reste centrée. */
+          margin: 0 auto var(--space-xs);
+        }
+      }
+
+      /* 4 [logo] 4 */
+      .lost__code {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.06em;
+        margin: 0 0 var(--space-md);
+        font-family: var(--ff-pacifico);
+        /* Exception assumée à l'échelle : élément graphique, pas un titre.
+           « 4 » Pacifico = 0,577em, logo = 1,41em (0,9em de haut, ratio 598/382),
+           2 écarts de 0,06em : 2,68em au total.
+           À 35cqi, le 404 occupe 94 % de la largeur du bloc sans jamais déborder. */
+        font-size: min(calc(var(--fs-2xl) * 3.5), 35cqi);
+        line-height: 1;
+        color: var(--color-primary);
+        user-select: none;
+
+        span {
+          /* Pacifico porte une descente haute : on recentre le chiffre sur le logo. */
+          transform: translateY(-0.08em);
+        }
+      }
+
+      .lost__logo {
+        /* Même hauteur que l'ancienne bouée seule ; largeur selon le cadrage du SVG. */
+        height: 0.9em;
+        width: auto;
+        aspect-ratio: 598 / 382;
+        flex-shrink: 0;
+        overflow: visible;
+        animation: logo-drop 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      /* Une seule animation : le logo est lancé comme une bouée, tombe, tourne et se pose. */
+      @keyframes logo-drop {
+        0% {
+          opacity: 0;
+          transform: translateY(-0.6em) rotate(-140deg);
+        }
+        55% {
+          opacity: 1;
+          transform: translateY(0.05em) rotate(8deg);
+        }
+        75% {
+          transform: translateY(-0.02em) rotate(-3deg);
+        }
+        100% {
+          transform: translateY(0) rotate(0);
+        }
+      }
+
+      .lost__title {
+        font-size: var(--fs-xl);
+        margin-bottom: var(--space-base);
+        text-wrap: balance;
+      }
+
+      .lost__actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: var(--space-xs);
+        margin-top: var(--space-md);
+      }
+
+      .lost-btn {
+        display: inline-flex;
+        align-items: center;
+        min-height: 3rem;
+        padding: 0 var(--space-sm);
+        border-radius: var(--border-radius);
+        font-weight: 700;
+        text-decoration: none;
+        transition:
+          background-color 0.3s,
+          color 0.3s,
+          box-shadow 0.3s;
+      }
+      .lost-btn--fill {
+        background-color: var(--color-primary);
+        color: var(--color-white);
+
+        &:hover {
+          background-color: var(--color-secondary);
+          color: var(--color-primary);
+        }
+      }
+      .lost-btn--line {
+        color: var(--color-primary);
+        box-shadow: inset 0 0 0 1px var(--color-primary);
+
+        &:hover {
+          box-shadow: inset 0 0 0 2px var(--color-primary);
+        }
+      }
+
+      /* Ligne d'eau de compétition : rouge sur les 5 derniers mètres de chaque côté
+         (10 % d'un bassin de 50 m), puis bleu et blanc en alternance.
+         Un flotteur = 13px ; les couleurs changent tous les 3 flotteurs. */
+      /* Le contour vit sur le parent : un filtre posé sous le masque serait masqué avec. */
+      .lost__rope {
+        margin-block: var(--space-xl) var(--space-lg);
+        filter: drop-shadow(0 0 0.75px hsla(var(--link-color-primary-hsl), 0.6));
+      }
+      .lost__rope--end {
+        margin-block: var(--space-lg) 0;
+      }
+      .lost__rope::before {
+        content: '';
+        display: block;
+        height: 10px;
+        background:
+          linear-gradient(
+            90deg,
+            var(--color-lane-red) 0 10%,
+            transparent 10% 90%,
+            var(--color-lane-red) 90%
+          ),
+          repeating-linear-gradient(
+            90deg,
+            var(--color-secondary) 0 39px,
+            var(--color-white) 39px 78px
+          );
+        -webkit-mask: radial-gradient(circle 5px, #000 92%, transparent) 0 0 / 13px 10px repeat-x;
+        mask: radial-gradient(circle 5px, #000 92%, transparent) 0 0 / 13px 10px repeat-x;
+      }
+
+      /* Couloirs ouverts : 4 colonnes, sans cartes ni fonds. */
+      .lost__lanes ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: var(--space-md);
+
+        @media screen and (max-width: 992px) {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          row-gap: var(--space-2xl);
+        }
+        @media screen and (max-width: 480px) {
+          grid-template-columns: 1fr;
+          row-gap: var(--space-xl);
+        }
+      }
+
+      /* Lignes d'eau entre les rangées de couloirs, seulement quand la grille se replie.
+         Chaque couloir porte sa ligne, cachée par défaut, posée au milieu de l'écart
+         au-dessus de lui (10px de hauteur, d'où le -5px). */
+      .lost__lanes li {
+        position: relative;
+      }
+      .lane__rope {
+        display: none;
+        position: absolute;
+        left: 0;
+        margin: 0;
+      }
+
+      /* 2 colonnes : une ligne entre les deux rangées, portée par le 3e couloir
+         et tendue sur toute la largeur (2 colonnes + l'écart entre elles). */
+      @media screen and (min-width: 481px) and (max-width: 992px) {
+        .lost__lanes li:nth-child(3) .lane__rope {
+          display: block;
+          top: calc(var(--space-2xl) / -2 - 5px);
+          width: calc(200% + var(--space-md));
+        }
+      }
+
+      /* 1 colonne : une ligne entre chaque couloir. */
+      @media screen and (max-width: 480px) {
+        .lost__lanes li:not(:first-child) .lane__rope {
+          display: block;
+          top: calc(var(--space-xl) / -2 - 5px);
+          width: 100%;
+        }
+      }
+
+      .lane {
         display: flex;
         flex-direction: column;
         align-items: center;
-        justify-content: center;
-        height: 100vh;
         text-align: center;
-        font-size: 1.5rem;
-        line-height: 1.5;
-        font-weight: 300;
+        gap: var(--space-4xs);
         color: var(--color-primary);
-        h1 {
-          font-size: 3rem;
-          font-weight: 700;
-          margin-bottom: var(--space-base);
+        text-decoration: none;
+
+        &:hover .lane__name {
+          text-decoration: wavy underline var(--color-secondary);
+          text-underline-offset: 0.3em;
         }
-        a {
-          color: var(--color-primary);
-          &:hover {
-            color: var(--color-primary-dark);
-          }
+      }
+
+      .lane__icon {
+        width: 2.5rem;
+        height: 2.5rem;
+        margin-bottom: var(--space-3xs);
+      }
+
+      .lane__name {
+        font-size: var(--fs-sm);
+        font-weight: 700;
+        line-height: 1.2;
+      }
+
+      .lane__desc {
+        color: var(--color-txt);
+      }
+
+      .lost a:focus-visible {
+        outline: 3px solid var(--color-secondary);
+        outline-offset: 3px;
+        border-radius: var(--small-border-radius);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .lost__logo {
+          animation: none;
+        }
+        .lost-btn {
+          transition: none;
         }
       }
     </style>
