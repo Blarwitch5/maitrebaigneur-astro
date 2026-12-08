@@ -6,6 +6,7 @@ title: "Le Grain de Beauté"
 pool:
   name: "Le Grain de Beauté"
   location: "Velaux"
+  heading: "Nos cours à Velaux"
   desc: "<p>Héléna nous accueille au Grain de Beauté, son établissement de Velaux. Toute l'année, nous y donnons nos cours dans sa piscine intérieure chauffée, que nous privatisons pendant nos séances. Merci à elle pour sa confiance.</p><p>Nos maîtres-nageurs diplômés encadrent enfants et adultes en petits groupes de même niveau. Les débutants découvrent l'eau par le jeu et apprennent à nager en sécurité. Les nageurs plus à l'aise travaillent leurs nages.</p>"
   facts:
     - label: "Eau"

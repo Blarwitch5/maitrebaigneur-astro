@@ -89,7 +89,7 @@ const fr = {
       },
       {
         name: 'Pour tous',
-        txt: "Nos cours sont ouverts à tous, quel que soit votre âge ou votre niveau. Que vous soyez un tout-petit de 3 mois ou un adulte, nous avons des cours adaptés à vos besoins.\nLes cours de bébé-nageur sont disponibles dès l'âge de 3 mois, offrant une introduction douce et sécurisée à l'eau.",
+        txt: "Nos cours sont ouverts à tous, quel que soit votre âge ou votre niveau. Que vous soyez un tout-petit ou un adulte, nous avons des cours adaptés à vos besoins.\nLes cours de bébé nageur, dès 3 mois, offrent une introduction douce et sécurisée à l'eau.",
       },
     ],
   },
@@ -413,6 +413,44 @@ const fr = {
     close: "Fermer",
     prev: "Photo précédente",
     next: "Photo suivante",
+  },
+  chat: {
+    open: 'Ouvrir le chat',
+    close: 'Fermer le chat',
+    toggleLabel: 'Natoo',
+    dialog: 'Natoo, assistante virtuelle Maître-Baigneur',
+    subtitle: 'Assistante virtuelle Maître-Baigneur',
+    welcome:
+      "Bonjour ! Moi c'est Natoo, l'assistante virtuelle de Maître-Baigneur. Tarifs, bassins, prestations : plongeons dans le vif du sujet !",
+    followup: "Qu'est-ce qui vous amène ?",
+    suggestions: [
+      'Quels sont vos tarifs ?',
+      'Cours bébé nageur dès quel âge ?',
+      'Quels bassins proposez-vous ?',
+      'Comment réserver un cours ?',
+    ],
+    privacy:
+      "Natoo est une assistante virtuelle : ses réponses sont générées automatiquement et peuvent contenir des erreurs. Vos questions sont transmises à notre prestataire d'intelligence artificielle. N'y indiquez aucune donnée personnelle (nom, téléphone, e-mail, santé).",
+    privacyLink: 'En savoir plus',
+    personalData:
+      'Pour protéger vos données, je ne traite pas les numéros de téléphone ni les adresses e-mail. Retirez-les de votre message, ou écrivez-nous directement sur WhatsApp.',
+    loading: 'Chargement',
+    answering: 'Réponse en cours',
+    clear: 'Effacer la conversation',
+    newChat: 'Nouvelle conversation',
+    placeholder: 'Votre question...',
+    inputLabel: 'Votre question',
+    send: 'Envoyer',
+    bookOnline: 'Réserver en ligne',
+    whatsappContact: 'Contacter par WhatsApp',
+    whatsappContinue: 'Continuer par WhatsApp',
+    whatsappPrefix: "Bonjour, j'ai une question : ",
+    whatsappDefault: "Je souhaite plus d'informations",
+    unavailable: 'Désolé, je suis momentanément indisponible.',
+    limitFallback: 'Limite atteinte. Contactez-nous par WhatsApp.',
+    limitReached: 'Vous avez utilisé vos {n} questions de cette session.',
+    remainingOne: '{n} question restante',
+    remainingMany: '{n} questions restantes',
   },
 } as const;
 

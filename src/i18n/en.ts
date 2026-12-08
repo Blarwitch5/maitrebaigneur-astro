@@ -89,7 +89,7 @@ const en: Dictionary = {
       },
       {
         name: 'For everyone',
-        txt: 'Our lessons are open to everyone, whatever your age or level. From a 3-month-old baby to an adult, we have lessons that suit your needs.\nBaby swimming starts at 3 months, a gentle and safe first contact with the water.',
+        txt: 'Our lessons are open to everyone, whatever your age or level. From toddlers to adults, we have lessons that suit your needs.\nBaby swimming, from 3 months, offers a gentle and safe first contact with the water.',
       },
     ],
   },
@@ -413,6 +413,44 @@ const en: Dictionary = {
     close: "Close",
     prev: "Previous photo",
     next: "Next photo",
+  },
+  chat: {
+    open: 'Open the chat',
+    close: 'Close the chat',
+    toggleLabel: 'Natoo',
+    dialog: 'Natoo, Maître-Baigneur virtual assistant',
+    subtitle: 'Maître-Baigneur virtual assistant',
+    welcome:
+      "Hello! I'm Natoo, Maître-Baigneur's virtual assistant. Prices, pools, services: let's dive right in!",
+    followup: 'What brings you here?',
+    suggestions: [
+      'What are your prices?',
+      'From what age is baby swimming?',
+      'Which pools do you use?',
+      'How do I book a lesson?',
+    ],
+    privacy:
+      'Natoo is a virtual assistant: its answers are generated automatically and may contain mistakes. Your questions are sent to our artificial intelligence provider. Please do not include any personal data (name, phone number, email, health).',
+    privacyLink: 'Find out more',
+    personalData:
+      'To protect your data, I do not handle phone numbers or email addresses. Please remove them from your message, or message us directly on WhatsApp.',
+    loading: 'Loading',
+    answering: 'Writing an answer',
+    clear: 'Clear the conversation',
+    newChat: 'New conversation',
+    placeholder: 'Your question...',
+    inputLabel: 'Your question',
+    send: 'Send',
+    bookOnline: 'Book online',
+    whatsappContact: 'Contact us on WhatsApp',
+    whatsappContinue: 'Continue on WhatsApp',
+    whatsappPrefix: 'Hello, I have a question: ',
+    whatsappDefault: 'I would like more information',
+    unavailable: 'Sorry, I am unavailable right now.',
+    limitFallback: 'Limit reached. Please contact us on WhatsApp.',
+    limitReached: 'You have used your {n} questions for this session.',
+    remainingOne: '{n} question left',
+    remainingMany: '{n} questions left',
   },
 };
 

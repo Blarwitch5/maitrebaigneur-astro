@@ -6,6 +6,7 @@ title: "Le Carré d'Ô"
 pool:
   name: "Le Carré d'Ô"
   location: "Aix Centre"
+  heading: "Nos cours en centre-ville d'Aix-en-Provence"
   desc: "<p>Le Carré d'Ô, en centre-ville d'Aix-en-Provence, nous accueille le samedi et le dimanche pour les cours de bébé nageur (3 à 36 mois) et de natation (dès 2 ans et demi). Ses bassins mesurent 8 mètres sur 5 pour 1,30 mètre de profondeur, et l'eau dépasse 30 °C.</p><p>Dans une eau aussi chaude, les tout-petits restent dans le bassin sans grelotter et profitent de toute la séance.</p>"
   facts:
     - label: "Eau"

@@ -6,6 +6,7 @@ title: "Saint-Maximin Balnéo"
 pool:
   name: "Saint-Maximin Balnéo"
   location: "Saint-Maximin"
+  heading: "Nos cours à Saint-Maximin"
   desc: "<p>À Saint-Maximin-la-Sainte-Baume, l'eau de notre bassin de balnéothérapie est à 33 °C, pour 1,20 m de profondeur. Nous y donnons cours toute l'année.</p><ul><li><strong>Natation</strong> : apprendre à nager ou travailler sa technique, à tout âge et à tout niveau.</li><li><strong>Bébés nageurs</strong> : de 3 mois à 3 ans, votre enfant découvre l'eau par le jeu.</li></ul>"
   facts:
     - label: "Eau"

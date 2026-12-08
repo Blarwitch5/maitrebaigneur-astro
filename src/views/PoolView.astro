@@ -86,7 +86,7 @@ const poolSchema = poolAddress
     <section class='single-pool'>
       <div class='container'>
         <Title animate level='2' class='single-pool__title'>
-          {poolSlug === 'domicile' ? tp.titleHome : `${tp.titleAt}${pool.location}`}
+          {pool.heading ?? (poolSlug === 'domicile' ? tp.titleHome : `${tp.titleAt}${pool.location}`)}
         </Title>
 
         <div class='single-pool__content'>

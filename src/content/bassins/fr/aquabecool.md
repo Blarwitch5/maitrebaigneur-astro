@@ -6,6 +6,7 @@ title: "Aquabecool"
 pool:
   name: "Aquabecool"
   location: "Aix Sud"
+  heading: "Nos cours au sud d'Aix-en-Provence"
   desc: "<p>Nous donnons nos cours de natation chez Aquabecool, au sud d'Aix-en-Provence.</p><p>Nos maîtres-nageurs diplômés d'État y accueillent enfants et adultes, quel que soit leur niveau. Les débutants découvrent l'eau par le jeu et apprennent à nager en sécurité. Les nageurs plus à l'aise travaillent leurs nages.</p>"
   facts:
     - label: "Ouverture"

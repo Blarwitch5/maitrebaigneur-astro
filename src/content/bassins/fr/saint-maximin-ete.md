@@ -6,6 +6,7 @@ title: "Saint-Maximin été"
 pool:
   name: "Saint-Maximin été"
   location: "Saint-Maximin"
+  heading: "Nos cours à Saint-Maximin"
   desc: "<p>À Saint-Maximin, nous ouvrons ce bassin chaque été, de juin à août, tous les jours de la semaine. La piscine est couverte et l'eau chauffée à 30 °C : vos enfants nagent même par temps gris.</p><p>Nous y proposons l'apprentissage de la natation dès 2 ans et demi, et celui des réflexes anti-noyade dès 3 ans. Les adultes viennent vaincre leur peur de l'eau ou se perfectionner.</p><p>Nos maîtres-nageurs enseignent par le jeu et partent du niveau de chaque enfant.</p>"
   facts:
     - label: "Eau"

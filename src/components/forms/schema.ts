@@ -35,7 +35,7 @@ export const childrenFirstNames = z
 export const emailSchema = z
   .string()
   .trim()
-  .email({ message: 'Email invalide. Veuillez entrer une adresse mail valide' })
+  .email({ message: 'Adresse mail invalide. Veuillez entrer une adresse mail valide.' })
   .max(100, 'L\u2019adresse mail ne doit pas dépasser 100 caractères.');
 
 export const phoneSchema = z
@@ -122,8 +122,8 @@ export const zipCodeSchema = z
   .string()
   .trim()
   .regex(/^\d{5}$/, 'Le code postal doit contenir 5 chiffres.')
-  .refine((value) => value.startsWith('13') || value.startsWith('84'), {
-    message: 'Seules les adresses des départements 13 et 84 sont acceptées.',
+  .refine((value) => ['13', '83', '84'].some((dept) => value.startsWith(dept)), {
+    message: 'Seules les adresses des départements 13, 83 et 84 sont acceptées.',
   });
 
 export const citySchema = z

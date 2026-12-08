@@ -6,6 +6,7 @@ title: "Kinémouv'"
 pool:
   name: "Kinémouv'"
   location: "Pertuis"
+  heading: "Nos cours à Pertuis"
   desc: "<p>Depuis 2022, nous donnons nos cours chez Kinémouv', à Pertuis.</p><ul><li><strong>Samedi matin</strong> : bébés nageurs.</li><li><strong>Samedi après-midi</strong> : cours de natation, pour apprendre ou progresser.</li><li><strong>Mardi et jeudi soir</strong> : aquabike et aquafitness pour les adultes.</li></ul><p>Le centre Kinémouv' propose aussi des séances de kinésithérapie tous les jours.</p>"
   facts:
     - label: "Bébés nageurs"

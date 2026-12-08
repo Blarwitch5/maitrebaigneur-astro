@@ -63,7 +63,7 @@ const AquaversaryForm = () => {
         autoComplete="on"
       >
         <fieldset className="form__section" id="aquaversary">
-          <legend id="aquaversary-legend">Contact pour un Aquaversaire</legend>
+          <legend id="aquaversary-legend">Contact pour un aquaversaire</legend>
 
           <div className={`form__field ${errors.name ? 'error' : ''}`}>
             <label htmlFor="name">
@@ -150,7 +150,7 @@ const AquaversaryForm = () => {
 
           <div className={`form__field col-100 ${errors.message ? 'error' : ''}`}>
             <label htmlFor="message">
-              Où ? Quand ? Et combien de baigneurs <span className="required">*</span>
+              Où ? Quand ? Et combien d’enfants (15 maximum) ? <span className="required">*</span>
             </label>
             <textarea
               id="message"

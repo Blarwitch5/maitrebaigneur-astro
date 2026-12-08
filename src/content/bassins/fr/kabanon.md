@@ -6,6 +6,7 @@ title: "Kabanon"
 pool:
   name: "Kabanon"
   location: "Saint-Marc-Jaumegarde"
+  heading: "Nos cours à Saint-Marc-Jaumegarde"
   desc: "<p>Le Kabanon occupe les anciennes écuries du domaine des Écuries de l'Aube, à Saint-Marc-Jaumegarde, à quelques minutes d'Aix-en-Provence. Son restaurant sert une cuisine provençale du terroir.</p><p>L'été, nous y donnons nos cours de natation. Le domaine compte deux piscines, un court de tennis, un terrain de beach-volley et un terrain de pétanque, et vous pouvez vous balader dans la pinède autour.</p>"
   facts:
     - label: "Bassins"

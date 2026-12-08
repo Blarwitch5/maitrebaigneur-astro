@@ -6,6 +6,7 @@ title: "Country Club Aixois"
 pool:
   name: "Country Club Aixois"
   location: "Aix-en-Provence"
+  heading: "Nos cours au Country Club Aixois"
   desc: "<p>Le Country Club Aixois est un club privé d'Aix-en-Provence, avec tennis, padel et pétanque dans un cadre verdoyant. Il compte deux piscines, où notre équipe surveille et encadre les baigneurs.</p><p>De début juin à mi-septembre, nous y donnons aussi nos cours de natation. Membres du club et personnes extérieures y ont accès, de 2 ans et demi à l'âge adulte, pour apprendre, se perfectionner ou gagner en aisance.</p><p>Vous pouvez venir pour le seul cours, comme dans nos autres bassins. Vous pouvez aussi prendre un accès à la journée, selon les conditions du club : déjeuner au restaurant, goûter au snack, transat réservé pour l'après-midi.</p>"
   facts:
     - label: "Ouverture"

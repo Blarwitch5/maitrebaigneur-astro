@@ -7,7 +7,7 @@ const BabySwimmerForm = () => {
       <legend>Cours bébé nageur</legend>
 
       <p>
-        Pour vous inscrire aux cours de bébé nageur, utilisez notre nouveau
+        Pour vous inscrire aux cours de bébé nageur, utilisez notre
         système de réservation en ligne.
       </p>
       <a

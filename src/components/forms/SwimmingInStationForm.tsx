@@ -13,7 +13,7 @@ const SwimmingInStationForm = ({ pools }: { pools?: ReactNode }) => {
       <p>
         Pour vous inscrire aux cours de natation dans un de{" "}
         <a href="/bassins">nos bassins d'apprentissage</a>, utilisez notre
-        nouveau système de réservation en ligne.
+        système de réservation en ligne.
       </p>
       <a
         className="btn btn__regular"

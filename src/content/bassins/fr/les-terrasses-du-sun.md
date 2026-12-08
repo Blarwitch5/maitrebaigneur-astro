@@ -6,6 +6,7 @@ title: "Les Terrasses du Sun"
 pool:
   name: "Les Terrasses du Sun"
   location: "Aix Sud Ouest"
+  heading: "Nos cours au sud-ouest d'Aix-en-Provence"
   desc: "<p>Aux Terrasses du Sun, à Aix-en-Provence, nous donnons nos cours de natation chaque matin de la semaine pendant l'été.</p><p>Nos maîtres-nageurs diplômés d'État accueillent tous les âges, de l'enfant qui découvre l'eau à l'adulte qui veut progresser. Autour de la piscine, vous trouvez des transats, des parasols et une paillote.</p>"
   facts:
     - label: "Cours"

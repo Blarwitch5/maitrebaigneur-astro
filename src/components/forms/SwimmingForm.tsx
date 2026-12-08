@@ -272,7 +272,7 @@ const SwimmingForm = () => {
               {...register('zipCode')}
               autoComplete="postal-code"
             />
-            <small id="zipCode-hint">Intervention dans les départements 13 et 84 uniquement</small>
+            <small id="zipCode-hint">Intervention dans les départements 13, 83 et 84 uniquement</small>
             {errors?.zipCode?.message && (
               <p id="zipCode-error" className="error-message" role="alert">
                 {errors.zipCode.message}

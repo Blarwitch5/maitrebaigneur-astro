@@ -85,7 +85,7 @@ const ogLocaleAlternate = locale === "en" ? "fr_FR" : "en_GB";
   </head>
   <body>
     <slot />
-    <ChatWidget client:idle />
+    <ChatWidget client:idle locale={locale} labels={t.chat} privacyHref='/mentions-legales#chatbot' />
     <Analytics />
     <script src="../assets/scripts/navbar.js"></script>
     <script is:inline>
