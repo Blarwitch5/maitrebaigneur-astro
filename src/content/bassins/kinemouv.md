@@ -1,25 +1,32 @@
 ---
 metaTitle: "Notre bassin d'apprentissage à Kinémouv'"
-metaDesc: "Découvrez notre partenariat avec Kinemouv' à Pertuis pour des activités aquatiques variées. Initiez vos bébés à l'eau, perfectionnez vos compétences en natation, ou profitez de nos séances d'aquabike et d'Aquafitness pour adultes. De plus, des séances de kinésithérapie sont disponibles tous les jours. Rejoignez-nous à Pertuis pour plonger dans l'action !"
+metaDesc: "Bébés nageurs, cours de natation, aquabike et aquafitness chez Kinémouv' à Pertuis avec les maîtres-nageurs de Maître Baigneur. Séances le samedi, le mardi et le jeudi soir."
 
 title: "Kinémouv'"
 pool:
   name: "Kinémouv'"
   location: "Pertuis"
-  desc: "<p>Nous sommes ravis de vous annoncer notre récent partenariat avec Kinemouv' à Pertuis, depuis 2022. Nous vous invitons chaleureusement à profiter de nos activités aquatiques : <ul> <li><strong>Samedi matin</strong> : Plongez dans le plaisir avec nos séances de bébés nageurs.</li> <li><strong>Samedi après-midi</strong> : Perfectionnez vos compétences en natation lors de nos cours dédiés.</li></ul></p><p> Pour les adultes, nous proposons des séances dynamiques d'aquabike et d'Aquafitness les mardis et jeudis soir.</p><p>De plus, notre centre vous offre des séances de kinésithérapie tous les jours, dans une ambiance conviviale.</p><p>Découvrez un monde de divertissement aquatique et de bien-être dans notre établissement à Pertuis. Rejoignez-nous dès aujourd'hui pour plonger dans l'action !</p>"
+  desc: "<p>Depuis 2022, nous donnons nos cours chez Kinémouv', à Pertuis.</p><ul><li><strong>Samedi matin</strong> : bébés nageurs.</li><li><strong>Samedi après-midi</strong> : cours de natation, pour apprendre ou progresser.</li><li><strong>Mardi et jeudi soir</strong> : aquabike et aquafitness pour les adultes.</li></ul><p>Le centre Kinémouv' propose aussi des séances de kinésithérapie tous les jours.</p>"
+  facts:
+    - label: "Bébés nageurs"
+      value: "Samedi matin"
+    - label: "Natation"
+      value: "Samedi après-midi"
+    - label: "Aquabike"
+      value: "Mardi et jeudi soir"
   image:
-    path: "../../assets/images/page-title/page_kinemouv-bassins.jpg"
-    alt: "Bassin de Kinémouv' à Pertuis"
+    path: "../../assets/images/bassins/kinemouv/kinemouv-bandeau.jpg"
+    alt: "Bassin intérieur carrelé de Kinémouv’ à Pertuis"
   address: "434 Chem. de Saint-Martin, 84120 Pertuis"
   link:
     url: "https://www.facebook.com/kinemouv/"
     text: "Page de Kinémouv'"
   gallery:
-    - path: "../../assets/images/pools/kinemouv/kinemouv-1.jpg"
-      alt: "Bassin de Kinémouv' à Pertuis"
-    - path: "../../assets/images/pools/kinemouv/kinemouv-2.jpg"
-      alt: "Bassin de Kinémouv' à Pertuis"
-    - path: "../../assets/images/pools/kinemouv/kinemouv-3.jpg"
-      alt: "Bassin de Kinémouv' à Pertuis"
+    - path: "../../assets/images/bassins/kinemouv/kinemouv-01-cours-enfants.jpg"
+      alt: "Cours de natation enfants dans le bassin intérieur de Kinémouv’ à Pertuis"
+    - path: "../../assets/images/bassins/kinemouv/kinemouv-02-bassin-interieur.jpg"
+      alt: "Bassin intérieur carrelé de Kinémouv’ à Pertuis"
+    - path: "../../assets/images/bassins/kinemouv/kinemouv-03-escalier-bassin.jpg"
+      alt: "Bassin de Kinémouv’ et son escalier d’accès"
 
 ---

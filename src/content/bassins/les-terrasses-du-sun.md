@@ -6,22 +6,27 @@ title: "Les Terrasses du Sun"
 pool:
   name: "Les Terrasses du Sun"
   location: "Aix Sud Ouest"
-  desc: "<p>Bienvenue aux Terrasses du Sun, l'endroit idéal pour vivre une expérience de baignade innovante et divertissante à Aix-en-Provence. Nos cours de natation sont conçus pour convenir à tous les âges, vous permettant de découvrir le plaisir de nager tout en vous amusant. Rejoignez-nous aux Terrasses du Sun pour des cours de natation inoubliables.</p><p>Nos cours ont lieu chaque matin de la semaine, offrant une opportunité de développer vos compétences en natation dans un environnement agréable. Venez découvrir le plaisir de la natation dans une atmosphère unique et conviviale.</p>"
+  desc: "<p>Aux Terrasses du Sun, à Aix-en-Provence, nous donnons nos cours de natation chaque matin de la semaine pendant l'été.</p><p>Nos maîtres-nageurs diplômés d'État accueillent tous les âges, de l'enfant qui découvre l'eau à l'adulte qui veut progresser. Autour de la piscine, vous trouvez des transats, des parasols et une paillote.</p>"
+  facts:
+    - label: "Cours"
+      value: "Chaque matin en semaine"
+    - label: "Ouverture"
+      value: "L'été"
   image:
-    path: "../../assets/images/page-title/page_les-terrasses-du-sun-bassins.jpg"
-    alt: "Bassin des Terrasses du Sun à Aix-en-Provence"
+    path: "../../assets/images/bassins/les-terrasses-du-sun/les-terrasses-du-sun-bandeau.jpg"
+    alt: "Piscine des Terrasses du Sun à Aix-en-Provence, avec paillote et parasols"
   address: "165 Chem. de la Valette, 13290 Aix-en-Provence"
   link:
     url: "https://lesterrassesdusun.fr/"
     text: "Site web des Terrasses du Sun"
   gallery:
-    - path: "../../assets/images/pools/les-terrasses-du-sun/les-terrasses-du-sun-1.jpg"
-      alt: "Bassin des Terrasses du Sun à Aix-en-Provence Sud Ouest"
-    - path: "../../assets/images/pools/les-terrasses-du-sun/les-terrasses-du-sun-2.jpg"
-      alt: "Bassin des Terrasses du Sun à Aix-en-Provence Sud Ouest"
-    - path: "../../assets/images/pools/les-terrasses-du-sun/les-terrasses-du-sun-3.jpg"
-      alt: "Bassin des Terrasses du Sun à Aix-en-Provence Sud Ouest"
-    - path: "../../assets/images/pools/les-terrasses-du-sun/les-terrasses-du-sun-4.jpg"
-      alt: "Bassin des Terrasses du Sun à Aix-en-Provence Sud Ouest"
+    - path: "../../assets/images/bassins/les-terrasses-du-sun/les-terrasses-du-sun-01-piscine-paillote.jpg"
+      alt: "Piscine des Terrasses du Sun à Aix-en-Provence, avec paillote et parasols"
+    - path: "../../assets/images/bassins/les-terrasses-du-sun/les-terrasses-du-sun-02-piscine-transats.jpg"
+      alt: "Piscine extérieure des Terrasses du Sun bordée de transats"
+    - path: "../../assets/images/bassins/les-terrasses-du-sun/les-terrasses-du-sun-03-materiel-de-cours.jpg"
+      alt: "Frites et planches de cours posées au bord de la piscine des Terrasses du Sun"
+    - path: "../../assets/images/bassins/les-terrasses-du-sun/les-terrasses-du-sun-04-echelle-materiel.jpg"
+      alt: "Panier de matériel pédagogique près de l’échelle de la piscine des Terrasses du Sun"
 
 ---

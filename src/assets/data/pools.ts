@@ -1,14 +1,15 @@
 import type { ImageMetadata } from 'astro';
 
-import kabanonImg from '../images/pools/kabanon.jpg';
-import aquabecoolImg from '../images/pools/fallback.jpg';
-import kinemouvImg from '../images/pools/kinemouv.jpg';
-import lesTerrassesDuSunImg from '../images/pools/les-terrasses-du-sun.jpg';
-import leCarreDOImg from '../images/pools/le-carre-d-o.jpg';
-import saintMaximinImg from '../images/pools/saint-maximin.jpg';
-import saintMaximinBalneoImg from '../images/pools/saint-maximin-balneo.jpg';
-import domicileImg from '../images/pools/domicile.jpg';
-import countryClubAixoisImg from '../images/pools/country-club-aixois.jpg';
+import kabanonImg from '../images/bassins/kabanon/kabanon-vignette.jpg';
+import aquabecoolImg from '../images/bassins/vignette-par-defaut.jpg';
+import kinemouvImg from '../images/bassins/kinemouv/kinemouv-vignette.jpg';
+import lesTerrassesDuSunImg from '../images/bassins/les-terrasses-du-sun/les-terrasses-du-sun-vignette.jpg';
+import leCarreDOImg from '../images/bassins/le-carre-d-o/le-carre-d-o-vignette.jpg';
+import saintMaximinImg from '../images/bassins/saint-maximin-ete/saint-maximin-ete-vignette.jpg';
+import saintMaximinBalneoImg from '../images/bassins/saint-maximin-balneo/saint-maximin-balneo-vignette.jpg';
+import domicileImg from '../images/bassins/domicile/domicile-vignette.jpg';
+import countryClubAixoisImg from '../images/bassins/country-club-aixois/country-club-aixois-vignette.jpg';
+import leGrainDeBeauteImg from '../images/bassins/le-grain-de-beaute/le-grain-de-beaute-vignette.jpg';
 
 interface Pool {
   name: string;
@@ -33,7 +34,7 @@ const pools: Pool[] = [
     href: '/bassins/kabanon',
     image: {
       path: kabanonImg,
-      alt: "Bassin du Kabanon des écuries de l'aube",
+      alt: 'Piscine du Kabanon à Saint-Marc-Jaumegarde',
     },
     period: 'Summer',
     location: 'Saint-Marc-Jaumegarde',
@@ -51,11 +52,11 @@ const pools: Pool[] = [
     href: '/bassins/aquabecool',
     image: {
       path: aquabecoolImg,
-      alt: 'Bassin de Aquabecool',
+      alt: 'Piscine extérieure entourée de pins et de palmiers',
     },
     period: 'All year',
     location: 'Aix Sud',
-    address: 'Chemin de la Blaque, 13090 Aix-en-Provence',
+    address: '700 Chemin de la Beauvalle, 13090 Aix-en-Provence',
     services: [
       {
         name: 'Cours de natation',
@@ -70,7 +71,7 @@ const pools: Pool[] = [
     href: '/bassins/kinemouv',
     image: {
       path: kinemouvImg,
-      alt: 'Bassin de Kinémouv',
+      alt: 'Bassin intérieur de Kinémouv’ à Pertuis',
     },
     period: 'All year',
     location: 'Pertuis',
@@ -94,7 +95,7 @@ const pools: Pool[] = [
     href: '/bassins/les-terrasses-du-sun',
     image: {
       path: lesTerrassesDuSunImg,
-      alt: 'Bassin des Terrasses du Sun',
+      alt: 'Piscine des Terrasses du Sun à Aix-en-Provence',
     },
     period: 'Summer',
     location: 'Aix Sud Ouest',
@@ -112,7 +113,7 @@ const pools: Pool[] = [
     href: '/bassins/le-carre-d-o',
     image: {
       path: leCarreDOImg,
-      alt: "Bassin du Carré d'Ô",
+      alt: 'Bassin intérieur du Carré d’Ô à Aix-en-Provence',
     },
     period: 'All year',
     location: 'Aix Centre',
@@ -131,11 +132,29 @@ const pools: Pool[] = [
     ],
   },
   {
+    name: 'Le Grain de Beauté',
+    href: '/bassins/le-grain-de-beaute',
+    image: {
+      path: leGrainDeBeauteImg,
+      alt: 'Piscine intérieure du Grain de Beauté à Velaux',
+    },
+    period: 'All year',
+    location: 'Velaux',
+    address: '1900 Avenue Jean Pallet, 13880 Velaux',
+    services: [
+      {
+        name: 'Cours de natation',
+        icon: 'swimmer',
+        href: '/prestations/cours-de-natation',
+      },
+    ],
+  },
+  {
     name: 'Saint-Maximin Été',
     href: '/bassins/saint-maximin-ete',
     image: {
       path: saintMaximinImg,
-      alt: 'Bassin à Saint-Maximin',
+      alt: 'Piscine de Saint-Maximin avec abri télescopique',
     },
     period: 'Summer',
     location: 'Saint-Maximin',
@@ -153,7 +172,7 @@ const pools: Pool[] = [
     href: '/bassins/country-club-aixois',
     image: {
       path: countryClubAixoisImg,
-      alt: 'Bassin au Country Club Aixois',
+      alt: 'Piscine extérieure du Country Club Aixois',
     },
 
     period: 'Summer',
@@ -177,7 +196,7 @@ const pools: Pool[] = [
     href: '/bassins/saint-maximin-balneo',
     image: {
       path: saintMaximinBalneoImg,
-      alt: 'Bassin balnéothérapie à Saint-Maximin',
+      alt: 'Bassin de balnéothérapie de Saint-Maximin',
     },
     period: 'All year',
     location: 'Saint-Maximin',
@@ -201,7 +220,7 @@ const pools: Pool[] = [
     href: '/bassins/domicile',
     image: {
       path: domicileImg,
-      alt: 'Bassin à domicile',
+      alt: 'Piscine privée pour des cours de natation à domicile',
     },
     period: 'All year',
     location: '',

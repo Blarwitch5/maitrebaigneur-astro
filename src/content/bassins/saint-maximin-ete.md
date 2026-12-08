@@ -1,24 +1,31 @@
 ---
 metaTitle: "Cours de natation d'été à Saint-Maximin"
-metaDesc: "Cours de natation et bébé nageur à Saint-Maximin de mai à juin. Bassin couvert et chauffé, ouvert 7j/7. Maîtres-nageurs diplômés, apprentissage dès 3 ans."
+metaDesc: "Cours de natation et bébé nageur à Saint-Maximin de juin à août. Bassin couvert et chauffé, ouvert 7j/7. Maîtres-nageurs diplômés, apprentissage dès 3 ans."
 
 title: "Saint-Maximin été"
 pool:
   name: "Saint-Maximin été"
   location: "Saint Maximin"
-  desc: "<p>Il ne manquait plus que ça à Saint Maximin : dans ce bassin uniquement ouvert l'été, vos enfants pourront découvrir les joies de l'eau. Chauffé et couvert, ils pourront nager quelles que soient les conditions climatiques.</p><p>De mai à juin, du lundi au dimanche, nous vous accueillons dans de l'eau maintenue à 30°C. Nos techniques d'apprentissage ludiques et rapides permettront à vos enfants d'apprendre et de progresser quel que soit leur niveau, tout en s'amusant. Cours de bébé nageur à la demande, réflexes anti-noyade et apprentissage de la natation à partir de 3 ans, et aquaphobie/perfectionnement pour les adultes.</p><p>N'hésitez plus et venez nous voir à Saint Maximin.</p>"
+  desc: "<p>À Saint-Maximin, nous ouvrons ce bassin chaque été, de juin à août, tous les jours de la semaine. La piscine est couverte et l'eau chauffée à 30 °C : vos enfants nagent même par temps gris.</p><p>Nous y proposons des cours de bébé nageur à la demande, et dès 3 ans l'apprentissage de la natation et des réflexes anti-noyade. Les adultes viennent vaincre leur peur de l'eau ou se perfectionner.</p><p>Nos maîtres-nageurs enseignent par le jeu et partent du niveau de chaque enfant.</p>"
+  facts:
+    - label: "Eau"
+      value: "30 °C"
+    - label: "Ouverture"
+      value: "Juin à août"
+    - label: "Cours"
+      value: "Tous les jours"
 
   image:
-    path: "../../assets/images/page-title/page_saintmaximin-bassins.jpg"
-    alt: "Bassin à Saint-Maximin"
+    path: "../../assets/images/bassins/saint-maximin-ete/saint-maximin-ete-bandeau.jpg"
+    alt: "Piscine de Saint-Maximin avec abri télescopique"
   address: "05 bis chemin du petit ruisseau, 83470 Saint Maximin"
   link:
     url: ""
     text: ""
   gallery:
-    - path: "../../assets/images/pools/saint-maximin/saint-maximin-1.jpg"
-      alt: "Bassin à Saint-Maximin"
-    - path: "../../assets/images/pools/saint-maximin/saint-maximin-2.jpg"
-      alt: "Bassin à Saint-Maximin"
+    - path: "../../assets/images/bassins/saint-maximin-ete/saint-maximin-ete-01-piscine-abri.jpg"
+      alt: "Piscine de Saint-Maximin avec abri télescopique"
+    - path: "../../assets/images/bassins/saint-maximin-ete/saint-maximin-ete-02-vue-jardin.jpg"
+      alt: "Piscine couverte et jardin arboré à Saint-Maximin"
 
 ---

@@ -1,6 +1,5 @@
 ---
 import Favicon from "@components/head/Favicon.astro";
-import GeoTag from "@components/head/GeoTag.astro";
 import JsonLd from "@components/head/JsonLd.astro";
 import siteData from "@assets/data/data.json";
 
@@ -118,11 +117,6 @@ const siteTitle: string = "Maître Baigneur";
 import "sanitize.css";
 import "../assets/styles/main.scss";
 
-//differents geotag for the different pools, default is aix-en-provence (10KM acurancy)
-const region: string = "FR-13";
-const placename: string = "Aix-en-Provence";
-const position: string = "43.5;5.4";
-const icbm: string = "43.5, 5.4";
 ---
 
 <!DOCTYPE html>
@@ -181,15 +175,6 @@ const icbm: string = "43.5, 5.4";
 
     <!-- SITEMAP -->
     <link rel="sitemap" href="/sitemap-index.xml" />
-
-    <!-- GEOTAG -->
-    <GeoTag
-      region={region}
-      placename={placename}
-      position={position}
-      icbm={icbm}
-    />
-    <!-- /GEOTAG -->
 
     <!-- FAVICON -->
     <Favicon />

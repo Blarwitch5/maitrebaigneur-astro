@@ -8,10 +8,9 @@ import SkipToContent from '@components/ui/SkipToContent.astro';
 import { Icon } from 'astro-icon/components';
 import Title from '@components/ui/Title.astro';
 import { type CollectionEntry, getCollection } from 'astro:content';
-import type { ImageMetadata } from 'astro';
 import JsonLd from '@components/head/JsonLd.astro';
 
-import { getImage, Image, Picture } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 
 import poolsData from '@assets/data/pools.ts';
 
@@ -29,22 +28,29 @@ interface Props {
 }
 
 const { poolData } = Astro.props;
+const pool = poolData.data.pool;
 
+// Vignette : optimisée par <Image> (srcset). Plein écran : plusieurs largeurs pour la lightbox,
+// le navigateur choisit selon l'écran (affichage max : min(90vw, 1200px), voir .lightbox__img).
+const lightboxSizes = '(max-width: 1333px) 90vw, 1200px';
 const galleryImages = await Promise.all(
-  poolData.data.pool.gallery.map(async (image) => {
-    const [thumb, full] = await Promise.all([
-      getImage({ src: image.path, format: 'webp', width: 512, height: 384 }),
-      getImage({ src: image.path, format: 'webp', width: 1200 }),
-    ]);
+  pool.gallery.map(async (image) => {
+    const full = await getImage({
+      src: image.path,
+      format: 'webp',
+      width: 1600,
+      widths: [640, 960, 1280, 1600],
+      quality: 75,
+    });
     return {
-      path: thumb.src,
+      path: image.path,
       fullPath: full.src,
+      fullSrcset: full.srcSet.attribute,
       alt: image.alt,
     };
   })
 );
-
-import fallback from '@assets/images/page-title/fallback.jpg';
+const isSingleImage = galleryImages.length === 1;
 
 const poolSlug = Astro.params.slug;
 const poolServices = poolsData.find((p) => p.href === `/bassins/${poolSlug}`)?.services ?? [];
@@ -82,101 +88,140 @@ const poolSchema = poolAddress
   <Main>
     <section class='single-pool'>
       <div class='container'>
-        {
-          poolData.data.pool.name === 'Domicile' ? (
-            <Title animate level='2' class='single-pool__title'>
-              Maître-Baigneur à domicile, chez vous !
-            </Title>
-          ) : (
-            <Title animate level='2' class='single-pool__title'>
-              Découvrez la piscine {poolData.data.pool.name} à {poolData.data.pool.location}
-            </Title>
-          )
-        }
+        <Title animate level='2' class='single-pool__title'>
+          {pool.name === 'Domicile' ? 'Nos cours chez vous' : `Nos cours à ${pool.location}`}
+        </Title>
 
         <div class='single-pool__content'>
-          <div class='single-pool__desc' set:html={poolData.data.pool.desc} />
-          <div class='single-pool__details'>
-            <Title animate level='3'>
-              Informations concernant notre bassin {poolData.data.pool.name}
-            </Title>
-            <Title animate level='4'>Prestations proposées</Title>
+          <div class='single-pool__main'>
+            {
+              pool.facts && pool.facts.length > 0 && (
+                <dl class='pool-facts' aria-label='Infos pratiques'>
+                  {pool.facts.map((fact) => (
+                    <div class='pool-facts__item'>
+                      <dt>{fact.label}</dt>
+                      <dd>{fact.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )
+            }
+            <div class='single-pool__desc' set:html={pool.desc} />
+            {
+              pool.nearby && pool.nearby.length > 0 && (
+                <div class='single-pool__nearby'>
+                  <Title level='3'>Communes proches</Title>
+                  <ul>
+                    {pool.nearby.map((item) => (
+                      <li>
+                        <span>{item.town}</span>
+                        <span>{item.distance}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p><small>Distances à vol d'oiseau depuis le centre de {pool.location}.</small></p>
+                </div>
+              )
+            }
+          </div>
+          <aside class='single-pool__details' aria-label='Prestations et adresse'>
+            <Title level='3'>Prestations proposées</Title>
             <ul>
               {
                 poolServices.map((item) => (
                   <li>
                     <a href={item.href}>
-                      <Icon name={item.icon} /> {item.name}
+                      <Icon name={item.icon} aria-hidden='true' /> {item.name}
                     </a>
                   </li>
                 ))
               }
             </ul>
-            <Title animate level='4'>Situation géographique</Title>
+            <Title level='3'>Adresse</Title>
             <ul>
               <li>
                 <a
-                  href={`https://maps.google.com?q=${poolData.data.pool.address}`}
+                  href={`https://maps.google.com?q=${encodeURIComponent(pool.address)}`}
                   target='_blank'
-                  rel='noopener noreferrer'><Icon name='map' />{poolData.data.pool.address}</a
+                  rel='noopener noreferrer'
+                  ><Icon name='map' aria-hidden='true' />{pool.address}</a
                 >
               </li>
               {
-                poolData.data.pool.link.text !== '' ? (
+                pool.link.text !== '' ? (
                   <li>
-                    <a href={poolData.data.pool.link.url} target='_blank'>
-                      <Icon name='link' />
-                      {poolData.data.pool.link.text}
+                    <a href={pool.link.url} target='_blank' rel='noopener noreferrer'>
+                      <Icon name='link' aria-hidden='true' />
+                      {pool.link.text}
                     </a>
                   </li>
                 ) : null
               }
             </ul>
-          </div>
+          </aside>
         </div>
       </div>
     </section>
-    <div class='container-fluid'>
-      <div class='single-pool__gallery' role='region' aria-label='Galerie de photos'>
-        <div class='track'>
-          <ul
-            class='track__list'
-            aria-label={`${galleryImages.length} photos — glissez pour naviguer`}
-            tabindex='0'
-          >
-            {
-              galleryImages.map((image, index) => (
-                <li class='track__item' id={(index + 1).toString()}>
-                  <button
-                    class='track__item__btn'
-                    aria-label={`Agrandir : ${image.alt}`}
-                    data-lightbox-src={image.fullPath}
-                    data-lightbox-alt={image.alt}
-                    data-lightbox-index={index}
-                  >
-                    <Image
-                      src={image.path}
-                      alt={image.alt}
-                      width={512}
-                      height={384}
-                      loading='lazy'
-                      format='webp'
-                    />
-                  </button>
-                </li>
-              ))
-            }
-          </ul>
-          <div class='track__indicators' aria-hidden='true'>
-            {
-              galleryImages.map((_: any, index: number) => {
-                return <span class='indicator' />;
-              })
-            }
+    {
+      galleryImages.length > 0 ? (
+        <div class='container-fluid'>
+          <div class='single-pool__gallery' role='region' aria-label='Galerie de photos'>
+            <div class:list={['track', { 'track--single': isSingleImage }]}>
+              <ul
+                class='track__list'
+                aria-label={
+                  isSingleImage ? undefined : `${galleryImages.length} photos, glissez pour naviguer`
+                }
+                tabindex={isSingleImage ? undefined : '0'}
+              >
+                {galleryImages.map((image, index) => (
+                  <li class='track__item' id={(index + 1).toString()}>
+                    <button
+                      class='track__item__btn'
+                      aria-label={`Agrandir : ${image.alt}`}
+                      data-lightbox-src={image.fullPath}
+                      data-lightbox-srcset={image.fullSrcset}
+                      data-lightbox-alt={image.alt}
+                      data-lightbox-index={index}
+                    >
+                      <Image
+                        src={image.path}
+                        alt={image.alt}
+                        width={600}
+                        height={450}
+                        format='webp'
+                        quality={70}
+                        sizes='(max-width: 600px) calc(100vw - 6rem), clamp(300px, 50vmin, 600px)'
+                      />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              {!isSingleImage && (
+                <div class='track__indicators' aria-hidden='true'>
+                  {galleryImages.map(() => (
+                    <span class='indicator' />
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         </div>
-      </div>
-    </div>
+      ) : (
+        <div class='container'>
+          <figure class='gallery-placeholder'>
+            <ul aria-hidden='true'>
+              {[1, 2, 3].map(() => (
+                <li>
+                  <Icon name='pool' />
+                </li>
+              ))}
+            </ul>
+            <figcaption>Les photos du bassin arrivent bientôt.</figcaption>
+          </figure>
+        </div>
+      )
+    }
     <div class='container'>
       <div class='related-pools'>
         <Title animate level='5'> Découvrez aussi nos autres bassins d'apprentissage </Title>
@@ -190,7 +235,7 @@ const poolSchema = poolAddress
                   <li>
                     <a href={item.href}>
                       <div class='related-pool__img-wrap'>
-                        <Image src={item.image.path} alt={item.image.alt || ''} width={72} height={72} format="webp" />
+                        <Image src={item.image.path} alt={item.image.alt || ''} width={72} height={72} format='webp' layout='fixed' />
                       </div>
                       <div class='related-pool__info'>
                         <span class='related-pool__name'>{item.name}</span>
@@ -211,7 +256,7 @@ const poolSchema = poolAddress
 
   <dialog class='lightbox' id='gallery-lightbox' aria-label='Photo en plein écran'>
     <button class='lightbox__close' aria-label='Fermer'>✕</button>
-    <img src='' alt='' class='lightbox__img' />
+    <img src='' alt='' class='lightbox__img' sizes={lightboxSizes} />
     <div class='lightbox__controls'>
       <button class='lightbox__prev' aria-label='Photo précédente'>❮</button>
       <span class='lightbox__caption'></span>
@@ -228,18 +273,23 @@ const poolSchema = poolAddress
   const prevBtn = dialog.querySelector<HTMLButtonElement>('.lightbox__prev')!;
   const nextBtn = dialog.querySelector<HTMLButtonElement>('.lightbox__next')!;
 
-  type ImgData = { src: string; alt: string };
+  type ImgData = { src: string; srcset: string; alt: string };
   const images: ImgData[] = [];
   let current = 0;
   let opener: HTMLButtonElement | null = null;
 
   document.querySelectorAll<HTMLButtonElement>('[data-lightbox-src]').forEach((btn, i) => {
-    images.push({ src: btn.dataset.lightboxSrc!, alt: btn.dataset.lightboxAlt! });
+    images.push({
+      src: btn.dataset.lightboxSrc!,
+      srcset: btn.dataset.lightboxSrcset ?? '',
+      alt: btn.dataset.lightboxAlt!,
+    });
     btn.addEventListener('click', () => { opener = btn; show(i); });
   });
 
   function show(index: number) {
     current = index;
+    lightboxImg.srcset = images[index].srcset;
     lightboxImg.src = images[index].src;
     lightboxImg.alt = images[index].alt;
     caption.textContent = images[index].alt;
@@ -278,36 +328,97 @@ const poolSchema = poolAddress
   .single-pool {
     &__content {
       display: grid;
-      grid-template-columns: calc((100% * 2 / 5) - 2rem) calc((100% * 3 / 5) - 2rem);
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
       gap: var(--space-section);
-      align-items: center;
-      padding-bottom: var(--space-lg);
+      align-items: start;
 
       @media screen and (max-width: 992px) {
         grid-template-columns: 1fr;
-        gap: var(--space-block);
-      }
-      @media screen and (min-width: 993px) {
-        align-items: start;
+        gap: var(--space-block-lg);
       }
     }
+
+    &__main {
+      max-width: 64ch;
+    }
+
+    &__desc {
+      :global(p) {
+        line-height: 1.75;
+        margin-block: 0 var(--space-sm);
+      }
+      :global(h3) {
+        font-size: var(--fs-sm);
+        margin-block: var(--space-lg) var(--space-xs);
+      }
+      :global(ul) {
+        padding-left: var(--space-sm);
+        line-height: 1.6;
+        margin-block: var(--space-xs) var(--space-sm);
+      }
+      :global(li + li) {
+        margin-top: var(--space-3xs);
+      }
+      :global(li::marker) {
+        color: var(--color-secondary);
+      }
+    }
+
+    &__nearby {
+      margin-top: var(--space-lg);
+
+      h3 {
+        font-family: var(--ff-pacifico);
+        font-weight: 400;
+        font-size: var(--fs-sm);
+        margin-block: 0 var(--space-xs);
+      }
+
+      ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: var(--space-block);
+
+        @media screen and (max-width: 480px) {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      li {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--space-3xs);
+        padding-block: var(--space-3xs);
+        border-bottom: 1px dotted hsla(var(--link-color-primary-hsl), 0.3);
+
+        span:last-child {
+          font-variant-numeric: tabular-nums;
+          white-space: nowrap;
+          color: var(--color-primary);
+          font-weight: 600;
+        }
+      }
+
+      p {
+        margin: var(--space-xs) 0 0;
+        opacity: 0.75;
+      }
+    }
+
     &__details {
       background-color: var(--color-bg-light);
       border-radius: var(--regular-border-radius);
       padding: var(--space-lg);
-      box-shadow:
-        0 10px 15px -3px hsla(var(--link-color-secondary-hsl), 0.1),
-        0 4px 6px -4px hsla(var(--link-color-secondary-hsl), 0.1);
-      position: relative;
       display: flex;
       flex-direction: column;
-      gap: var(--space-sm);
+      gap: var(--space-xs);
+
       @media screen and (min-width: 993px) {
-        position: -webkit-sticky;
-        position: sticky !important;
+        position: sticky;
         top: var(--space-block);
-        align-self: start;
-        z-index: 2;
       }
 
       * {
@@ -321,57 +432,33 @@ const poolSchema = poolAddress
         }
       }
 
-      &::after {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        border-radius: var(--regular-border-radius);
-        background-image: url('../../assets/images/icons/event.svg');
-        background-repeat: no-repeat;
-        background-size: contain;
-        background-position: bottom right;
-        opacity: 0.05;
-        z-index: -1;
-      }
       h3 {
-        font-size: var(--fs-md);
+        font-family: var(--ff-pacifico);
+        font-weight: 400;
+        font-size: var(--fs-sm);
       }
 
-      h4 {
-        font-family: var(--ff-pacifico);
-        font-size: var(--fs-sm);
+      ul + h3 {
+        margin-top: var(--space-sm);
       }
 
       ul {
         list-style: none;
-        padding-left: var(--space-sm);
-        display: block;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3xs);
 
-        @media screen and (max-width: 768px) {
-          display: flex;
-          flex-direction: column;
-          align-items: flex-start;
-        }
-        & > li {
-          display: flex;
-          flex-wrap: nowrap;
+        & > li a {
+          display: grid;
+          grid-template-columns: 2rem 1fr;
           align-items: center;
-          a {
-            display: grid;
-            grid-template-columns: 2rem 1fr;
-            gap: var(--space-sm);
-            // flex-wrap: nowrap;
-            // align-items: center;
-            // width: 100%;
-            & > svg {
-              width: 2rem;
-              height: 2rem;
-            }
+          gap: var(--space-xs);
+
+          & > :global(svg) {
+            width: 2rem;
+            height: 2rem;
           }
-          //
         }
       }
     }
@@ -403,6 +490,94 @@ const poolSchema = poolAddress
       }
     }
   }
+  .pool-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm) var(--space-lg);
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 0 var(--space-lg);
+    padding: var(--space-md) var(--space-lg);
+    background-color: var(--color-bg-light);
+    border-radius: var(--regular-border-radius);
+    color: var(--color-primary);
+
+    &:has(> :nth-child(4)) {
+      display: grid;
+      grid-template-columns: repeat(2, auto);
+    }
+
+    &__item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5xs);
+    }
+
+    dt {
+      font-family: var(--ff-pacifico);
+      font-size: var(--fs-xs);
+      line-height: 1.4;
+    }
+
+    dd {
+      margin: 0;
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    @media screen and (max-width: 600px) {
+      padding: var(--space-sm) var(--space-md);
+
+      &:has(> :nth-child(2)) {
+        display: grid;
+        grid-template-columns: repeat(2, auto);
+      }
+    }
+  }
+
+  .gallery-placeholder {
+    margin: 0 0 var(--space-block-lg);
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+
+      @media screen and (max-width: 600px) {
+        gap: var(--space-3xs);
+      }
+    }
+
+    li {
+      aspect-ratio: 4 / 3;
+      display: grid;
+      place-items: center;
+      border-radius: var(--regular-border-radius);
+      border: 2px dashed hsla(var(--link-color-secondary-hsl), 0.35);
+      background-color: var(--color-bg-light);
+      color: hsla(var(--link-color-secondary-hsl), 0.45);
+
+      :global(svg) {
+        width: 28%;
+        height: auto;
+      }
+
+      @media screen and (max-width: 600px) {
+        border-radius: var(--small-border-radius);
+      }
+    }
+
+    figcaption {
+      margin-top: var(--space-xs);
+      text-align: center;
+      opacity: 0.75;
+    }
+  }
+
   .related-pools {
     padding-top: 0;
     padding-bottom: var(--space-xl);
@@ -542,6 +717,13 @@ const poolSchema = poolAddress
         padding: 0;
         margin: 0;
       }
+    }
+
+    &--single ul {
+      overflow: visible;
+      scroll-snap-type: none;
+      padding-inline: 0;
+      justify-content: center;
     }
 
     &__indicators {

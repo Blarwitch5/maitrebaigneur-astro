@@ -14,6 +14,12 @@ const poolsCollection = defineCollection({
       name: z.string(),
       location: z.string(),
       desc: z.string(),
+      facts: z
+        .array(z.object({ label: z.string(), value: z.string() }))
+        .optional(),
+      nearby: z
+        .array(z.object({ town: z.string(), distance: z.string() }))
+        .optional(),
       image: z.object({
         path: image(),
         alt: z.string(),
@@ -23,12 +29,14 @@ const poolsCollection = defineCollection({
         url: z.string(),
         text: z.string(),
       }),
-      gallery: z.array(
-        z.object({
-          path: image(),
-          alt: z.string(),
-        })
-      ),
+      gallery: z
+        .array(
+          z.object({
+            path: image(),
+            alt: z.string(),
+          })
+        )
+        .default([]),
     }),
   }),
 });

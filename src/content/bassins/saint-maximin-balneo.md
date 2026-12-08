@@ -6,20 +6,29 @@ title: "Saint-Maximin Balnéo"
 pool:
   name: "Saint-Maximin Balnéo"
   location: "Saint Maximin"
-  desc: "<p>Plongez dans notre bassin chauffé à une température agréable de 33°C, avec une profondeur sécurisée de 1,20 m. Parfait pour la détente et la tranquillité d'esprit, notre piscine est idéale pour toute la famille.<ul><li>Natation : Apprenez à nager ou perfectionnez votre technique avec des cours adaptés à tous les âges et niveaux.</li><li>Bébés Nageurs : Offrez à votre enfant (3 mois à 3 ans) une initiation ludique à l’eau dans un cadre sécurisé.</li></ul></p><p>Rejoignez-nous et découvrez les plaisirs de l’eau en toute sérénité !</p>"
+  desc: "<p>À Saint-Maximin-la-Sainte-Baume, l'eau de notre bassin de balnéothérapie est à 33 °C, pour 1,20 m de profondeur. Nous y donnons cours toute l'année.</p><ul><li><strong>Natation</strong> : apprendre à nager ou travailler sa technique, à tout âge et à tout niveau.</li><li><strong>Bébés nageurs</strong> : de 3 mois à 3 ans, votre enfant découvre l'eau par le jeu.</li></ul>"
+  facts:
+    - label: "Eau"
+      value: "33 °C"
+    - label: "Profondeur"
+      value: "1,20 m"
+    - label: "Ouverture"
+      value: "Toute l'année"
+    - label: "Âge"
+      value: "Dès 3 mois"
   image:
-    path: "../../assets/images/page-title/page_saintmaximin-balneo-bassins.jpg"
-    alt: "Bassin balnéothérapie à Saint-Maximin"
+    path: "../../assets/images/bassins/saint-maximin-balneo/saint-maximin-balneo-bandeau.jpg"
+    alt: "Maître-nageur et enfants dans le bassin de balnéothérapie de Saint-Maximin"
   address: "Adresse Zone Bonneval, 345 chemin du chevalier, 83470 Saint-Maximin-la-Sainte-Baume"
   link:
     url: ""
     text: ""
   gallery:
-    - path: "../../assets/images/pools/saint-maximin-balneo/saint-maximin-balneo-1.jpg"
-      alt: "Bassin balnéothérapie à Saint-Maximin"
-    - path: "../../assets/images/pools/saint-maximin-balneo/saint-maximin-balneo-2.jpg"
-      alt: "Bassin balnéothérapie à Saint-Maximin"
-    - path: "../../assets/images/pools/saint-maximin-balneo/saint-maximin-balneo-3.jpg"
-      alt: "Bassin balnéothérapie à Saint-Maximin"
+    - path: "../../assets/images/bassins/saint-maximin-balneo/saint-maximin-balneo-01-accueil.jpg"
+      alt: "Accueil du centre de balnéothérapie de Saint-Maximin"
+    - path: "../../assets/images/bassins/saint-maximin-balneo/saint-maximin-balneo-02-batiment.jpg"
+      alt: "Bâtiment du centre de balnéothérapie de Saint-Maximin"
+    - path: "../../assets/images/bassins/saint-maximin-balneo/saint-maximin-balneo-03-cours-enfants.jpg"
+      alt: "Maître-nageur donnant un cours à deux enfants dans le bassin de balnéothérapie de Saint-Maximin"
 
 ---

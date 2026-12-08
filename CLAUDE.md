@@ -25,7 +25,7 @@ No test suite, no linter configured.
 
 **Two layouts**:
 - `src/layouts/BaseLayout.astro` — standard pages, includes AOS animation init (animations declared via `data-aos` attributes in markup, not in JS)
-- `src/layouts/PoolLayout.astro` — pool detail pages, adds Glide.js carousel CSS and per-pool geo meta tags
+- `src/layouts/PoolLayout.astro` — pool detail pages, adds Glide.js carousel CSS
 
 **Pool pages — dual data source (keep in sync)**:
 Pool pages are generated via `src/pages/bassins/[slug].astro` using `getStaticPaths()` + Astro content collections. Each pool has two manual entries:
@@ -42,6 +42,8 @@ Both must be updated when adding or removing a pool. They are not auto-synced.
 
 **Forms**: React components in `src/components/forms/` using `react-hook-form` + Zod. Submissions go to FormCarry via `src/utils/formcarry.ts`. Endpoints are `PUBLIC_FORMCARRY_*` env vars. Note: `just-validate` is in `package.json` but appears to be a legacy dependency — do not use it for new forms.
 
+**Images** (`src/assets/images/`): French folder and file names, lowercase kebab-case, describing what the photo shows (SEO). `accueil/` hero slideshow, `bandeaux/` page title images (`bandeau-<page>.jpg`), `bassins/<slug>/` everything for one pool, `prestations/` service cards plus one subfolder per service page, `niveaux/` swimmer levels, `qui-sommes-nous/`, `partenaires/` (`logo-<name>.jpg`), `commun/` images used on several pages, `marque/` logo. Each `alt` describes the photo itself, not the page it sits on. Unused images go to `_archive/images/` at the repo root, outside the build.
+
 **Icons**: `astro-icon` configured to use `src/assets/images/icons/` as the icon directory. Reference icons by filename without extension. These are custom SVG icons — do not use Lucide or any other icon library without asking first.
 
 **Path aliases** (defined in `tsconfig.json`):
@@ -52,14 +54,13 @@ Both must be updated when adding or removing a pool. They are not auto-synced.
 
 **Styling**: Custom SCSS in `src/assets/styles/` organized as `base/`, `layouts/`, `pages/`, `utils/`. CSS custom properties (design tokens) are defined in `utils/_variables.scss` — colors, fluid spacing scale, font sizes, border radius. Always use `var(--token-name)`, never hardcoded values.
 
-**SEO**: `astro-seo` handles meta tags in both layouts. Geo meta tags per pool are in a `switch` in `PoolLayout.astro` — update it when adding a new pool.
+**SEO**: `astro-seo` handles meta tags in both layouts. Each pool page also emits a `SportsActivityLocation` JSON-LD block built from the pool address in `src/pages/bassins/[slug].astro`.
 
 ## Adding a pool (bassin)
 
 1. Add `src/content/bassins/<slug>.md` following the existing schema (metaTitle, metaDesc, pool object with name, location, desc, image, address, link, services, gallery)
 2. Add an entry to `src/assets/data/pools.ts` with image import and services list
-3. Add per-pool geo coordinates to the switch in `src/layouts/PoolLayout.astro`
-4. Add pool images to `src/assets/images/pools/<slug>/` and page title image to `src/assets/images/page-title/`
+3. Put every image of the pool in `src/assets/images/bassins/<slug>/`: `<slug>-bandeau.jpg` (page title), `<slug>-vignette.jpg` (card) and gallery photos `<slug>-01-<description>.jpg`
 
 ## Working principles
 
