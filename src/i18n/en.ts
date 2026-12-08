@@ -6,11 +6,11 @@ const en: Dictionary = {
     htmlLang: 'en-GB',
     ogLocale: 'en_GB',
     defaultOgImageAlt:
-      'Swimming lessons for all ages with Maître Baigneur, from baby swimming at 3 months to lessons for children and adults, beginners or confident swimmers.',
+      'Swimming lessons for all ages with Maître-Baigneur, from baby swimming at 3 months to lessons for children and adults, beginners or confident swimmers.',
     defaultOgDescription:
-      'Swimming lessons for all ages with Maître Baigneur: baby swimming from 3 months, children, adult beginners and confident swimmers. State-state-qualified swimming instructors.',
+      'Swimming lessons for all ages with Maître-Baigneur: baby swimming from 3 months, children, adult beginners and confident swimmers. State-state-qualified swimming instructors.',
     poolOgDescription:
-      'Swimming lessons for all ages with Maître Baigneur, from baby swimming at 3 months to lessons for children and adults, beginners or confident swimmers.',
+      'Swimming lessons for all ages with Maître-Baigneur, from baby swimming at 3 months to lessons for children and adults, beginners or confident swimmers.',
   },
   jsonLd: {
     description:
@@ -52,7 +52,7 @@ const en: Dictionary = {
   },
   footer: {
     backToTop: 'Back to top',
-    logoAlt: 'Maître Baigneur logo',
+    logoAlt: 'Maître-Baigneur logo',
     slogan: '"...Learning to swim is all year round..."',
     callLabel: 'Call +33 6 77 00 75 84',
     mailLabel: 'Email contact@maitrebaigneur.com',
@@ -81,7 +81,7 @@ const en: Dictionary = {
     items: [
       {
         name: 'Fun',
-        txt: 'At Maître Baigneur, we believe learning to swim should be fun and enjoyable. Our lessons are built around play, so children discover the pleasure of swimming naturally.',
+        txt: 'At Maître-Baigneur, we believe learning to swim should be fun and enjoyable. Our lessons are built around play, so children discover the pleasure of swimming naturally.',
       },
       {
         name: 'Expertise',
@@ -94,11 +94,11 @@ const en: Dictionary = {
     ],
   },
   qualities: {
-    title: 'Why learn to swim with Maître Baigneur?',
+    title: 'Why learn to swim with Maître-Baigneur?',
     items: [
       {
         name: 'Teamwork',
-        txt: 'Maître Baigneur works hand in hand with its partner pools and with families. Together, we create memorable experiences tailored to each participant.',
+        txt: 'Maître-Baigneur works hand in hand with its partner pools and with families. Together, we create memorable experiences tailored to each participant.',
       },
       {
         name: 'Teaching',
@@ -111,25 +111,25 @@ const en: Dictionary = {
     ],
   },
   booking: {
-    label: 'Start your Maître Baigneur journey by booking a session',
+    label: 'Start your Maître-Baigneur journey by booking a session',
     imgAlt: 'Smiling girl holding a float, next to the instructor',
-    title: 'Ready to start with Maître Baigneur?',
+    title: 'Ready to start with Maître-Baigneur?',
     txt: 'Join us for a rewarding experience: our state-qualified swimming instructors will guide you as you learn to swim, building self-confidence and ease in the water. Whatever your starting point, we are here to help you progress and enjoy the benefits of swimming at any age.',
     cta: 'Book my place now!',
   },
   poolsCta: {
     title: 'Looking for a pool to learn to swim?',
     descHtml:
-      "You are in the right place. We teach at your home as well as in our partner pools. Choose one of our pools and start your <span class='pacifico' lang='fr'>Maître Baigneur</span> journey. We look forward to welcoming you and helping you reach your goals.",
+      "You are in the right place. We teach at your home as well as in our partner pools. Choose one of our pools and start your <span class='pacifico' lang='fr'>Maître-Baigneur</span> journey. We look forward to welcoming you and helping you reach your goals.",
     cta: 'See our pools',
   },
   pools: {
     title: 'Our pools in and around Aix-en-Provence',
-    desc: 'The Maître Baigneur team teaches at your home and in partner pools. Here are the venues we work with to give you quality lessons in a beautiful setting.',
+    desc: 'The Maître-Baigneur team teaches at your home and in partner pools. Here are the venues we work with to give you quality lessons in a beautiful setting.',
     allYear: 'All year',
     summer: 'Summer',
     collaborate: 'Would you like to work',
-    collaborateLine2: 'with Maître Baigneur?',
+    collaborateLine2: 'with Maître-Baigneur?',
   },
   poolsByService: {
     oneTitle: 'Available at this pool',
@@ -148,7 +148,7 @@ const en: Dictionary = {
   faqPage: {
     metaTitle: 'Frequently asked questions',
     description:
-      'Answers to the most common questions about Maître Baigneur and the way we teach swimming in small groups.',
+      'Answers to the most common questions about Maître-Baigneur and the way we teach swimming in small groups.',
     title: 'FAQ',
     heading: 'Questions about lessons, booking and prices',
     introHtml:
@@ -179,7 +179,7 @@ const en: Dictionary = {
         a: 'Baby swimming lessons run from 3 to 36 months. Swimming lessons start from 2½ years old, with the Baigneur en douceur group, our parent-and-child class, where a parent can join their child in the water, and are open to all ages. It is never too late!',
       },
       {
-        q: 'How much do Maître Baigneur lessons cost?',
+        q: 'How much do Maître-Baigneur lessons cost?',
         a: 'See our prices page at https://maitrebaigneur.com/en/prices for all our packs and prices.',
       },
     ],
@@ -187,31 +187,31 @@ const en: Dictionary = {
   servicesPage: {
     metaTitle: 'Our water services',
     description:
-      'Maître Baigneur services in Aix-en-Provence: swimming lessons, baby swimming from 3 months, pool birthday parties and lifeguarding for private events.',
+      'Maître-Baigneur services in Aix-en-Provence: swimming lessons, baby swimming from 3 months, pool birthday parties and lifeguarding for private events.',
     title: 'Our services',
-    sectionLabel: 'Maître Baigneur water services',
+    sectionLabel: 'Maître-Baigneur water services',
     heading: 'Swimming lessons and water services in Aix-en-Provence',
-    p1: 'Maître Baigneur runs swimming and baby swimming lessons in small groups, taught by state-qualified swimming instructors. Baby swimming starts at 3 months and swimming lessons at 2½ years old, with no upper age limit.',
+    p1: 'Maître-Baigneur runs swimming and baby swimming lessons in small groups, taught by state-qualified swimming instructors. Baby swimming starts at 3 months and swimming lessons at 2½ years old, with no upper age limit.',
     p2: 'We teach in several partner pools in and around Aix-en-Provence, and at your home. For private events, we also provide lifeguarding and run pool birthday parties.',
   },
   poolsPage: {
     metaTitle: 'Swimming pools in and around Aix-en-Provence',
     description:
-      'The pools where Maître Baigneur teaches in and around Aix-en-Provence. Swimming lessons and baby swimming for all ages with our state-qualified swimming instructors.',
+      'The pools where Maître-Baigneur teaches in and around Aix-en-Provence. Swimming lessons and baby swimming for all ages with our state-qualified swimming instructors.',
     title: 'Our pools',
-    sectionLabel: 'Maître Baigneur pools',
-    p1: 'Some pools are open in summer only, others all year round. Maître Baigneur also comes to your home if you have your own pool. Whatever the pool, our state-qualified swimming instructors bring their equipment and teach small groups of all ages, from 3 months.',
+    sectionLabel: 'Maître-Baigneur pools',
+    p1: 'Some pools are open in summer only, others all year round. Maître-Baigneur also comes to your home if you have your own pool. Whatever the pool, our state-qualified swimming instructors bring their equipment and teach small groups of all ages, from 3 months.',
     p2Html:
-      'Would you like to host Maître Baigneur at your venue? <a href="/en/contact?option=autres-questions-ou-suggestions">Contact us</a> to discuss working together.',
+      'Would you like to host Maître-Baigneur at your venue? <a href="/en/contact?option=autres-questions-ou-suggestions">Contact us</a> to discuss working together.',
   },
   contactPage: {
     title: 'Contact us',
     description:
-      'Contact Maître Baigneur with any question about our swimming lessons, services and water activities. We are happy to help!',
+      'Contact Maître-Baigneur with any question about our swimming lessons, services and water activities. We are happy to help!',
     imageAlt: 'Boy underwater holding a phone to his ear',
     sectionLabel: 'Contact form',
     heading: 'Book your lessons or ask us a question',
-    p1: 'Would you like to book swimming lessons at home? A pool birthday party? Lifeguarding for a wedding or another event? Or simply tell us about your Maître Baigneur experience?',
+    p1: 'Would you like to book swimming lessons at home? A pool birthday party? Lifeguarding for a wedding or another event? Or simply tell us about your Maître-Baigneur experience?',
     p2: 'You are in the right place: write us a few lines, we read every message!',
   },
   prices: {
@@ -240,7 +240,7 @@ const en: Dictionary = {
   pricesPage: {
     metaTitle: 'Prices and packs: swimming, baby swimming, events',
     description:
-      'Prices for Maître Baigneur swimming lessons, baby swimming, pool birthday parties and event lifeguarding in Aix-en-Provence. Packs for every level.',
+      'Prices for Maître-Baigneur swimming lessons, baby swimming, pool birthday parties and event lifeguarding in Aix-en-Provence. Packs for every level.',
     title: 'Our prices',
     imageAlt: 'Child on an inflatable ring wearing sunglasses and making a rock ’n’ roll hand sign',
     heading: 'Choose your pack',
@@ -273,11 +273,11 @@ const en: Dictionary = {
   },
   swimmingPage: {
     metaTitle: "Swimming lessons in Aix-en-Provence",
-    description: "Fun, well-structured swimming lessons with Maître Baigneur. Beginner or confident swimmer, our small groups help you learn to swim while having fun, from 2½ years old. Book your sessions online!",
+    description: "Fun, well-structured swimming lessons with Maître-Baigneur. Beginner or confident swimmer, our small groups help you learn to swim while having fun, from 2½ years old. Book your sessions online!",
     title: "Swimming lessons",
     imageAlt: "Child swimming through a hoop next to the instructor",
     audience: "Children and adults, all levels, from 2½ years old",
-    levelsHeading: "The 6 Maître Baigneur levels",
+    levelsHeading: "The 6 Maître-Baigneur levels",
     levelsLead: "Every child learns at their own pace, and every step counts!",
     levelsIntro: "From first contact with the water to mastering the different strokes, we support your child at every stage. Explore our 6 levels to find the group that matches what they can do today.",
     fearImageAlt: "Man in a red swim cap and goggles biting his nails, nervous about the water",
@@ -302,7 +302,7 @@ const en: Dictionary = {
   },
   babyPage: {
     metaTitle: "Baby swimming in Aix-en-Provence from 3 months",
-    description: "Baby swimming lessons in Aix-en-Provence from 3 months with Maître Baigneur. Small-group sessions at weekends, led by a state-qualified swimming instructor.",
+    description: "Baby swimming lessons in Aix-en-Provence from 3 months with Maître-Baigneur. Small-group sessions at weekends, led by a state-qualified swimming instructor.",
     title: "Baby swimming",
     imageAlt: "Baby in a rubber ring in the pool, wearing sunglasses",
     galleryAlts: [
@@ -314,7 +314,7 @@ const en: Dictionary = {
     ],
     audience: "Babies aged 3 to 36 months",
     sectionLabel: "About baby swimming",
-    heading: "What is baby swimming with Maître Baigneur?",
+    heading: "What is baby swimming with Maître-Baigneur?",
     intro: "Give your baby a special time to explore and move in warm water, in a playful setting. Our baby swimming lessons are designed to:",
     goals: [
       "Support your child’s well-being and enjoyment",
@@ -342,12 +342,12 @@ const en: Dictionary = {
   },
   birthdayPage: {
     metaTitle: "Pool birthday parties in Aix-en-Provence",
-    description: "Maître Baigneur runs pool birthday parties, with a swimming instructor who keeps children safe and runs the activities. Up to 15 children, first-aid kit and pool games included.",
+    description: "Maître-Baigneur runs pool birthday parties, with a swimming instructor who keeps children safe and runs the activities. Up to 15 children, first-aid kit and pool games included.",
     title: "Pool birthday party",
     imageAlt: "Group of children sitting on a giant inflatable at a pool birthday party",
-    heading: "Maître Baigneur runs your birthday parties",
+    heading: "Maître-Baigneur runs your birthday parties",
     subheading: "What is a pool birthday party?",
-    desc: "A pool can be great fun, but it also carries real risks. With Maître Baigneur, parents can enjoy pool parties without worrying. Children have fun safely while parents relax and enjoy the party. Maître Baigneur helps parents throw safe, unforgettable parties by keeping children safe in the pool.",
+    desc: "A pool can be great fun, but it also carries real risks. With Maître-Baigneur, parents can enjoy pool parties without worrying. Children have fun safely while parents relax and enjoy the party. Maître-Baigneur helps parents throw safe, unforgettable parties by keeping children safe in the pool.",
     detailsHeading: "About our pool birthday parties",
     details: [
       "Up to 15 children",
@@ -361,13 +361,13 @@ const en: Dictionary = {
   },
   eventPage: {
     metaTitle: "Pool lifeguarding for private events in Aix-en-Provence",
-    description: "Maître Baigneur provides pool lifeguarding for your private events in Aix-en-Provence: christenings, weddings, birthdays. State-state-qualified swimming instructors to keep your guests safe.",
+    description: "Maître-Baigneur provides pool lifeguarding for your private events in Aix-en-Provence: christenings, weddings, birthdays. State-state-qualified swimming instructors to keep your guests safe.",
     title: "Events and water safety",
     imageAlt: "Newlyweds jumping fully dressed into an infinity pool",
     serviceName: "Pool event lifeguarding",
-    heading: "Maître Baigneur keeps your events safe",
+    heading: "Maître-Baigneur keeps your events safe",
     subheading: "How does pool lifeguarding work?",
-    desc: "Want your special events to be safe and well supervised? Maître Baigneur is the answer. We cover everything related to swimming and pool parties, whether for christenings, weddings or other events. Our team keeps everyone safe so your guests can fully enjoy the pool. We make sure all safety rules are followed and every swimmer is properly supervised. Call on Maître Baigneur and enjoy your celebrations with peace of mind.",
+    desc: "Want your special events to be safe and well supervised? Maître-Baigneur is the answer. We cover everything related to swimming and pool parties, whether for christenings, weddings or other events. Our team keeps everyone safe so your guests can fully enjoy the pool. We make sure all safety rules are followed and every swimmer is properly supervised. Call on Maître-Baigneur and enjoy your celebrations with peace of mind.",
     detailsHeading: "About event lifeguarding",
     details: [
       "Day or night",
@@ -381,19 +381,19 @@ const en: Dictionary = {
   homePage: {
     metaTitle: "Swimming lessons in Aix-en-Provence — baby swimming, children, adults",
     description: "Learn to swim with fun, modern swimming lessons for all ages in Aix-en-Provence. Discover baby swimming, a playful and safe first contact with the water.",
-    heroLabel: "Maître Baigneur banner: learn to swim in Aix-en-Provence",
+    heroLabel: "Maître-Baigneur banner: learn to swim in Aix-en-Provence",
     faqLabel: "Answers to frequently asked questions",
-    heading: "Welcome to Maître Baigneur: teaching that makes a splash",
-    welcomeHtml: "Welcome to <span class=\"pacifico\" lang=\"fr\">Maître Baigneur</span>,",
+    heading: "Welcome to Maître-Baigneur: teaching that makes a splash",
+    welcomeHtml: "Welcome to <span class=\"pacifico\" lang=\"fr\">Maître-Baigneur</span>,",
     firstVisitHtml: "If this is your <strong>first visit</strong>, we invite you to book <a href=\"{reservationLink}\" target=\"_blank\" rel=\"noopener noreferrer\">a trial session</a>. It is a chance to meet us and see how we teach. This first session helps us check whether the group level suits your child or whether another group would be better, and estimate how many sessions your child will need. Afterwards, you will have everything you need to make the best choice for your child.",
-    arrivalHtml: "A few tips for your arrival: please come <strong>10 minutes before the session starts</strong> so you have time to get your child ready and they can arrive at the poolside relaxed. If possible, let your child take the lesson without you nearby (except for baby swimming). All our instructors are trained in the Maître Baigneur approach and will take great care of them.",
-    forcesLabel: "Why choose Maître Baigneur",
-    forcesHeading: "Why learn to swim with Maître Baigneur?",
-    servicesLabel: "Services offered by Maître Baigneur",
+    arrivalHtml: "A few tips for your arrival: please come <strong>10 minutes before the session starts</strong> so you have time to get your child ready and they can arrive at the poolside relaxed. If possible, let your child take the lesson without you nearby (except for baby swimming). All our instructors are trained in the Maître-Baigneur approach and will take great care of them.",
+    forcesLabel: "Why choose Maître-Baigneur",
+    forcesHeading: "Why learn to swim with Maître-Baigneur?",
+    servicesLabel: "Services offered by Maître-Baigneur",
     servicesHeading: "Our water services",
-    servicesDescHtml: "<span class=\"pacifico\" lang=\"fr\">Maître Baigneur</span> helps children learn to swim safely and playfully from 2½ years old. We also offer baby swimming from 3 months, a first contact with the water. Beyond swimming lessons, we run pool birthday parties for older children and provide lifeguarding for your pool events.",
+    servicesDescHtml: "<span class=\"pacifico\" lang=\"fr\">Maître-Baigneur</span> helps children learn to swim safely and playfully from 2½ years old. We also offer baby swimming from 3 months, a first contact with the water. Beyond swimming lessons, we run pool birthday parties for older children and provide lifeguarding for your pool events.",
     servicesCta: "Join our team of experts today and discover the joy of swimming!",
-    poolsLabel: "Discover the Maître Baigneur pools",
+    poolsLabel: "Discover the Maître-Baigneur pools",
   },
   poolPage: {
     titleHome: "Lessons at your home",

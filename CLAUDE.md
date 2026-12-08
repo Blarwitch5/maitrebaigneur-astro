@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Marketing site for **Maître Baigneur**, a swimming school in the Aix-en-Provence area (France). All content is in French.
+Marketing site for **Maître-Baigneur**, a swimming school in the Aix-en-Provence area (France). All content is in French.
 
 **Business vocabulary**: bassins (pools), cours de natation (swimming lessons), bébé nageur (baby swimmer, from 3 months), aquaversaire (pool birthday party), surveillance / événements (lifeguard services for private events), prestations (services), maître-nageur (qualified swimming instructor).
 

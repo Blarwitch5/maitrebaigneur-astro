@@ -1,6 +1,6 @@
 ---
 metaTitle: "Notre bassin d'apprentissage à Kinémouv'"
-metaDesc: "Bébés nageurs, cours de natation, aquabike et aquafitness chez Kinémouv' à Pertuis avec les maîtres-nageurs de Maître Baigneur. Séances le samedi, le mardi et le jeudi soir."
+metaDesc: "Bébés nageurs, cours de natation, aquabike et aquafitness chez Kinémouv' à Pertuis avec les maîtres-nageurs de Maître-Baigneur. Séances le samedi, le mardi et le jeudi soir."
 
 title: "Kinémouv'"
 pool:

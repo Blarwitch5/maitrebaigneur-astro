@@ -10,7 +10,7 @@ const SESSION_KEY = 'mb-chat-messages';
 const SESSION_COUNTER_KEY = 'mb-chat-count';
 const MAX_QUESTIONS = 5;
 
-const WELCOME_GREETING = "Bonjour ! Moi c'est Natoo, l'assistante de Maître Baigneur. Tarifs, bassins, prestations — plongeons dans le vif du sujet !";
+const WELCOME_GREETING = "Bonjour ! Moi c'est Natoo, l'assistante de Maître-Baigneur. Tarifs, bassins, prestations — plongeons dans le vif du sujet !";
 const WELCOME_FOLLOWUP = "Qu'est-ce qui vous amène ?";
 
 const SUGGESTIONS = [
@@ -218,11 +218,11 @@ export default function ChatWidget() {
       </button>
 
       {open && (
-        <div className="chat-window" role="dialog" aria-label="Natoo, assistante Maître Baigneur">
+        <div className="chat-window" role="dialog" aria-label="Natoo, assistante Maître-Baigneur">
           <div className="chat-header">
             <div className="chat-header__info">
               <span className="chat-header__title">Natoo</span>
-              <span className="chat-header__subtitle">Assistante Maître Baigneur</span>
+              <span className="chat-header__subtitle">Assistante Maître-Baigneur</span>
             </div>
             {messages.length > 0 && (
               <button className="chat-clear-btn" onClick={clearChat} aria-label="Effacer la conversation" title="Nouvelle conversation">

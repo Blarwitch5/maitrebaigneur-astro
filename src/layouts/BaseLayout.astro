@@ -11,7 +11,7 @@ const serviceUrl = (frPath: string) => `https://maitrebaigneur.com${localizePath
 const localBusinessSchema = {
   "@context": "https://schema.org",
   "@type": ["LocalBusiness", "SportsActivityLocation"],
-  "name": "Maître Baigneur",
+  "name": "Maître-Baigneur",
   "description": t.jsonLd.description,
   "url": "https://maitrebaigneur.com",
   ...(locale === "en" ? { "inLanguage": "en-GB" } : {}),
@@ -120,7 +120,7 @@ const {
   openGraphImageAlt,
 } = Astro.props;
 
-const siteTitle: string = "Maître Baigneur";
+const siteTitle: string = "Maître-Baigneur";
 
 import "sanitize.css";
 import "../assets/styles/main.scss";

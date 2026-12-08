@@ -1,6 +1,6 @@
 ---
 metaTitle: "Our teaching pool at Kinémouv'"
-metaDesc: "Baby swimming, swimming lessons, aqua cycling and aqua fitness at Kinémouv' in Pertuis with Maître Baigneur's swimming instructors. Sessions on Saturdays and on Tuesday and Thursday evenings."
+metaDesc: "Baby swimming, swimming lessons, aqua cycling and aqua fitness at Kinémouv' in Pertuis with Maître-Baigneur's swimming instructors. Sessions on Saturdays and on Tuesday and Thursday evenings."
 
 title: "Kinémouv'"
 pool:

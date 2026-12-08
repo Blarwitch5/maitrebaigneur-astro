@@ -65,7 +65,7 @@ export function getChatContext(): string {
   return `
 ## QUI SOMMES-NOUS
 
-Maître Baigneur est une école de natation fondée par Quentin Vander Meulen, dans la région d'Aix-en-Provence.
+Maître-Baigneur est une école de natation fondée par Quentin Vander Meulen, dans la région d'Aix-en-Provence.
 
 Fondateur et directeur : Quentin Vander Meulen
 Parcours : athlète de haut niveau, joueur professionnel de water-polo, maître-nageur diplômé d'État.

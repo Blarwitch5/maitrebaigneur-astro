@@ -1,6 +1,6 @@
 ---
 metaTitle: "Swimming lessons at home in Aix-en-Provence"
-metaDesc: "Swimming lessons at home with Maître Baigneur around Aix-en-Provence. A qualified swimming instructor comes to you with their equipment, for all ages and levels."
+metaDesc: "Swimming lessons at home with Maître-Baigneur around Aix-en-Provence. A qualified swimming instructor comes to you with their equipment, for all ages and levels."
 
 title: "At your home"
 pool:

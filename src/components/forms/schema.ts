@@ -64,7 +64,7 @@ export function messageSchema(min: number) {
 }
 
 export const rgpdSchema = z.boolean().refine((value) => value === true, {
-  message: 'Cochez cette case pour que Maître Baigneur puisse vous recontacter.',
+  message: 'Cochez cette case pour que Maître-Baigneur puisse vous recontacter.',
 });
 
 export const honeypotSchema = z.string();
