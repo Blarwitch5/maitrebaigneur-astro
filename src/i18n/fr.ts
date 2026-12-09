@@ -329,6 +329,7 @@ const fr = {
       "<strong>30 minutes</strong>",
       "De 3 à 36 mois",
       "Le <strong>week-end</strong>, selon le bassin",
+      "<strong>À domicile</strong> aussi, si l’eau de votre piscine est assez chaude pour bébé",
       "Un parent ou les deux accompagnent l’enfant",
     ],
     bringHeading: "À prévoir",

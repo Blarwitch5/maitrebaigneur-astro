@@ -6,7 +6,7 @@ title: "Domicile"
 pool:
   name: "Domicile"
   location: "Aix-en-Provence"
-  desc: "<p>Vous avez une piscine chez vous ? Nos maîtres-nageurs diplômés d'État, formés aux gestes de secours, viennent y donner vos cours de natation. Ils apportent leur matériel, choisi selon l'âge et le niveau de chaque baigneur.</p><p>Le maître-nageur construit chaque séance autour de votre famille : l'enfant qui découvre l'eau, celui qui veut nager plus loin, l'adulte qui reprend confiance.</p>"
+  desc: "<p>Vous avez une piscine chez vous ? Nos maîtres-nageurs diplômés d'État, formés aux gestes de secours, viennent y donner vos cours de natation. Ils apportent leur matériel, choisi selon l'âge et le niveau de chaque baigneur.</p><p>Le maître-nageur construit chaque séance autour de votre famille : l'enfant qui découvre l'eau, celui qui veut nager plus loin, l'adulte qui reprend confiance.</p><p>Le bébé nageur se fait aussi chez vous, dès 3 mois, si l'eau de votre piscine est assez chaude pour bébé.</p>"
   facts:
     - label: "Lieu"
       value: "Votre piscine"

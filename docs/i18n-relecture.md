@@ -318,6 +318,7 @@ Corriger : note la correction dans la colonne EN (ou en dessous) et renvoie-moi 
 | 30 minutes | 30 minutes |
 | De 3 à 36 mois | Ages 3 to 36 months |
 | Le week-end, selon le bassin | At weekends, depending on the pool |
+| À domicile aussi, si l’eau de votre piscine est assez chaude pour bébé | At your home too, if your pool water is warm enough for a baby |
 | Un parent ou les deux accompagnent l’enfant | One or both parents join their child |
 | À prévoir | What to bring |
 | Un maillot de bain pour votre bébé et pour vous | Swimwear for your baby and for you |
@@ -704,6 +705,7 @@ Corriger : note la correction dans la colonne EN (ou en dessous) et renvoie-moi 
 | Ouverture | Available |
 | Vous avez une piscine chez vous ? Nos maîtres-nageurs diplômés d'État, formés aux gestes de secours, viennent y donner vos cours de natation. Ils apportent leur matériel, choisi selon l'âge et le niveau de chaque baigneur. | Do you have a pool at home? Our state-qualified swimming instructors, trained in first aid, come and teach your swimming lessons there. They bring their own equipment, chosen to suit each swimmer's age and level. |
 | Le maître-nageur construit chaque séance autour de votre famille : l'enfant qui découvre l'eau, celui qui veut nager plus loin, l'adulte qui reprend confiance. | The instructor builds every session around your family: the child discovering the water, the one who wants to swim further, the adult regaining confidence. |
+| Le bébé nageur se fait aussi chez vous, dès 3 mois, si l'eau de votre piscine est assez chaude pour bébé. | Baby swimming is also possible at your home, from 3 months, if your pool water is warm enough for a baby. |
 | Aix-en-Provence et alentours | Aix-en-Provence and surrounding area |
 | [aria-label] 4 photos, glissez pour naviguer | [aria-label] 4 photos, swipe to browse |
 | [aria-label] Agrandir : Jouets, frites et cerceau posés au bord d’une piscine privée | [aria-label] Enlarge: Toys, pool noodles and a hoop at the edge of a private pool |

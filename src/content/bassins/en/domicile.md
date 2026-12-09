@@ -6,7 +6,7 @@ title: "At your home"
 pool:
   name: "At your home"
   location: "Aix-en-Provence"
-  desc: "<p>Do you have a pool at home? Our state-qualified swimming instructors, trained in first aid, come and teach your swimming lessons there. They bring their own equipment, chosen to suit each swimmer's age and level.</p><p>The instructor builds every session around your family: the child discovering the water, the one who wants to swim further, the adult regaining confidence.</p>"
+  desc: "<p>Do you have a pool at home? Our state-qualified swimming instructors, trained in first aid, come and teach your swimming lessons there. They bring their own equipment, chosen to suit each swimmer's age and level.</p><p>The instructor builds every session around your family: the child discovering the water, the one who wants to swim further, the adult regaining confidence.</p><p>Baby swimming is also possible at your home, from 3 months, if your pool water is warm enough for a baby.</p>"
   facts:
     - label: "Where"
       value: "Your pool"

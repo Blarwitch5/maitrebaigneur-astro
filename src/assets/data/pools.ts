@@ -289,6 +289,11 @@ const poolsData: PoolData[] = [
         href: '/prestations/cours-de-natation',
       },
       {
+        name: { fr: 'Cours bébé nageur', en: 'Baby swimming' },
+        icon: 'baby',
+        href: '/prestations/cours-bebe-nageur',
+      },
+      {
         name: { fr: 'Événements et sécurité aquatique', en: 'Events and water safety' },
         icon: 'event',
         href: '/prestations/evenement-securite',

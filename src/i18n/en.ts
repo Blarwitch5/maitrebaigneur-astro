@@ -329,6 +329,7 @@ const en: Dictionary = {
       "<strong>30 minutes</strong>",
       "Ages 3 to 36 months",
       "At <strong>weekends</strong>, depending on the pool",
+      "<strong>At your home</strong> too, if your pool water is warm enough for a baby",
       "One or both parents join their child",
     ],
     bringHeading: "What to bring",
