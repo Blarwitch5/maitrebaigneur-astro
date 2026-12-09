@@ -109,8 +109,8 @@ const levelsData: LevelData[] = [
     image: {
       path: miniBaigneurImg,
       alt: {
-        fr: 'Enfant sous l’eau avec lunettes et planche',
-        en: 'Child underwater with goggles and a float',
+        fr: 'Garçon souriant accroché au bord du bassin, lunettes bleues sur le front',
+        en: 'Smiling boy holding on to the pool edge, blue goggles on his forehead',
       },
     },
     quote: {
@@ -151,8 +151,8 @@ const levelsData: LevelData[] = [
     slug: 'petit-baigneur',
     name: 'Petit Baigneur',
     criterion: {
-      fr: 'Reste facilement 5 à 10 secondes sous l’eau',
-      en: 'Easily stays 5 to 10 seconds under water',
+      fr: 'Nage sous l’eau sans matériel',
+      en: 'Swims under water without equipment',
     },
     image: {
       path: petitBaigneurImg,
@@ -189,10 +189,7 @@ const levelsData: LevelData[] = [
   {
     slug: 'moyen-baigneur',
     name: 'Moyen Baigneur',
-    criterion: {
-      fr: 'Nage sans matériel et se sauve seul',
-      en: 'Swims without equipment and can get to safety alone',
-    },
+    criterion: { fr: 'Nage seul, j’apprends la brasse', en: 'Swims alone, learning breaststroke' },
     image: {
       path: moyenBaigneurImg,
       alt: {
@@ -230,7 +227,10 @@ const levelsData: LevelData[] = [
   {
     slug: 'grand-baigneur',
     name: 'Grand Baigneur',
-    criterion: { fr: 'Sait nager et veut le crawl', en: 'Can swim and wants to learn front crawl' },
+    criterion: {
+      fr: 'Nage la brasse, j’apprends le crawl',
+      en: 'Swims breaststroke, learning front crawl',
+    },
     image: {
       path: grandBaigneurImg,
       alt: {
@@ -308,10 +308,7 @@ const levelsData: LevelData[] = [
       en: ['I can swim and I want to improve my technique'],
     },
     objectives: {
-      fr: [
-        'Travailler le geste juste pour plus d’aisance',
-        'Découvrir ou redécouvrir les 4 nages',
-      ],
+      fr: ['Travailler le geste juste pour plus d’aisance', 'Découvrir ou redécouvrir les 4 nages'],
       en: ['Work on the right technique for more ease', 'Discover or rediscover the four strokes'],
     },
   },

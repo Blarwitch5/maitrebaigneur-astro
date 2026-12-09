@@ -189,16 +189,16 @@ Corriger : note la correction dans la colonne EN (ou en dessous) et renvoie-moi 
 | Mon enfant se déplace avec des brassards | My child moves around with armbands |
 | Apprendre à se déplacer seul sur 3 à 4 mètres | Learn to swim 3 to 4 metres unaided |
 | Maîtriser son immersion pendant 5 à 10 secondes | Stay under water with control for 5 to 10 seconds |
-| [alt] Enfant sous l’eau avec lunettes et planche | [alt] Child underwater with goggles and a float |
+| [alt] Garçon souriant accroché au bord du bassin, lunettes bleues sur le front | [alt] Smiling boy holding on to the pool edge, blue goggles on his forehead |
 | « Je nage avec des brassards et je mets la tête sous l’eau tout seul ! » | “I swim with armbands and I put my head under water by myself!” |
-| Reste facilement 5 à 10 secondes sous l’eau | Easily stays 5 to 10 seconds under water |
+| Nage sous l’eau sans matériel | Swims under water without equipment |
 | Étape 3 sur 6 du parcours enfant | Step 3 of 6 in the children’s pathway |
 | Mon enfant sait se déplacer seul sur 3 à 4 mètres | My child can swim 3 to 4 metres unaided |
 | Mon enfant maîtrise son immersion pendant 5 à 10 secondes | My child can stay under water with control for 5 to 10 seconds |
 | Se déplacer sur 8 à 10 mètres sans matériel et sans paniquer | Swim 8 to 10 metres without equipment and without panicking |
 | Découvrir et maîtriser le cycle respiratoire | Discover and master the breathing cycle |
 | « Je saute et je me déplace sur 3 à 4 mètres sans matériel ! » | “I jump in and swim 3 to 4 metres without any equipment!” |
-| Nage sans matériel et se sauve seul | Swims without equipment and can get to safety alone |
+| Nage seul, j’apprends la brasse | Swims alone, learning breaststroke |
 | Étape 4 sur 6 du parcours enfant | Step 4 of 6 in the children’s pathway |
 | Mon enfant sait nager sur 8 à 10 mètres sans matériel et sans paniquer | My child can swim 8 to 10 metres without equipment and without panicking |
 | Mon enfant sait reprendre sa respiration plusieurs fois pendant son déplacement | My child can take several breaths while swimming |
@@ -207,7 +207,7 @@ Corriger : note la correction dans la colonne EN (ou en dessous) et renvoie-moi 
 | Découvrir et apprendre le dos crawlé | Discover and learn backstroke |
 | [alt] Enfant nageant vers le maître-nageur, une frite posée sur la tête | [alt] Child swimming towards the instructor with a pool noodle on their head |
 | « Je nage seul, sans matériel, sur 8 à 10 mètres ! » | “I swim 8 to 10 metres on my own, without equipment!” |
-| Sait nager et veut le crawl | Can swim and wants to learn front crawl |
+| Nage la brasse, j’apprends le crawl | Swims breaststroke, learning front crawl |
 | Étape 5 sur 6 du parcours enfant | Step 5 of 6 in the children’s pathway |
 | Mon enfant sait nager toute la longueur du bassin en brasse | My child can swim a full length of the pool in breaststroke |
 | Mon enfant sait nager toute la longueur du bassin en dos crawlé | My child can swim a full length of the pool in backstroke |
