@@ -5,9 +5,11 @@ import FaqEn from '@components/widgets/faq/FaqEn.astro';
 import { i18n } from '@i18n/index';
 
 const { locale } = i18n(Astro);
+// Clés des questions à afficher (baby, kids, booking, payment, cancel, pools, age, prices).
+const { questions } = Astro.props as { questions?: string[] };
 ---
 
-{locale === 'en' ? <FaqEn /> : <FaqFr />}
+{locale === 'en' ? <FaqEn questions={questions} /> : <FaqFr questions={questions} />}
 
 <style is:global>
   .panel-inner ol + h4 {

@@ -392,6 +392,7 @@ const fr = {
     heroLabel: "Bannière Maître-Baigneur, apprendre à nager à Aix-en-Provence",
     faqLabel: "Réponses aux questions fréquentes",
     heading: "Plongez dans l’univers Maître-Baigneur : la magie de la pédagogie",
+    faqMore: "Toutes les questions",
     welcomeHtml: "Bienvenue chez <span class=\"pacifico\">Maître-Baigneur</span>,",
     firstVisitHtml: "Si c’est votre <strong>première visite</strong>, nous vous invitons à vous inscrire à <a href=\"{reservationLink}\" target=\"_blank\" rel=\"noopener noreferrer\">une séance découverte</a>. Cela vous permettra de faire notre connaissance et de découvrir notre pédagogie. Cette première séance nous aidera à évaluer si le niveau de la classe est adapté à votre enfant ou s’il faut envisager un changement de classe. Nous pourrons également estimer le nombre de séances nécessaires pour votre enfant. Après cette séance découverte, vous aurez toutes les informations nécessaires pour prendre la meilleure décision pour votre enfant.",
     arrivalHtml: "Pour faciliter votre arrivée, voici quelques indications : Présentez-vous <strong>10 minutes avant le début de la séance</strong> afin d’avoir le temps de préparer votre enfant et qu’il puisse être détendu en arrivant au bord du bassin. Si possible, laissez votre enfant suivre son cours à distance (sauf pour les bébés nageurs). Tous nos maîtres-nageurs sont formés à la pédagogie Maître-Baigneur et prendront grand soin de lui.",

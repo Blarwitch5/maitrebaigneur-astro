@@ -12,6 +12,7 @@ import Services from '@components/widgets/Services.astro';
 import BookingCta from '@components/widgets/BookingCta.astro';
 import PoolsCta from '@components/widgets/PoolsCta.astro';
 import Faq from '@components/widgets/Faq.astro';
+import Button from '@components/ui/Button.astro';
 import LogoCarousel from '@components/widgets/LogoCarousel.astro';
 import Waves from '@components/ui/shapes/Waves.astro';
 import Title from '@components/ui/Title.astro';
@@ -20,7 +21,7 @@ import { reservationLink } from '@assets/data/data.json';
 import { heroImages, heroImageOptions } from '@assets/data/hero';
 import { i18n } from '@i18n/index';
 
-const { t } = i18n(Astro);
+const { t, l } = i18n(Astro);
 const copy = t.homePage;
 
 interface Props {
@@ -62,7 +63,11 @@ const heroPreload = await getImage({ src: heroImages[0].path, ...heroImageOption
         <p set:html={copy.firstVisitHtml.replace('{reservationLink}', reservationLink)} />
         <p set:html={copy.arrivalHtml} />
 
-        <Faq />
+        <!-- Accueil : quatre questions utiles avant une première séance, le reste sur /faq. -->
+        <Faq questions={['booking', 'pools', 'age', 'prices']} />
+        <p class='faq__more'>
+          <Button class:list={['btn', 'btn__outline']} href={l('/faq')}>{copy.faqMore}</Button>
+        </p>
       </div>
     </section>
 
@@ -139,5 +144,10 @@ const heroPreload = await getImage({ src: heroImages[0].path, ...heroImageOption
     &__desc {
       margin-block: var(--space-section) var(--space-section);
     }
+  }
+
+  .faq__more {
+    margin-top: var(--space-block);
+    text-align: center;
   }
 </style>

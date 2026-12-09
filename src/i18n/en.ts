@@ -392,6 +392,7 @@ const en: Dictionary = {
     heroLabel: "Maître-Baigneur banner: learn to swim in Aix-en-Provence",
     faqLabel: "Answers to frequently asked questions",
     heading: "Welcome to Maître-Baigneur: teaching that makes a splash",
+    faqMore: "All questions",
     welcomeHtml: "Welcome to <span class=\"pacifico\" lang=\"fr\">Maître-Baigneur</span>,",
     firstVisitHtml: "If this is your <strong>first visit</strong>, we invite you to book <a href=\"{reservationLink}\" target=\"_blank\" rel=\"noopener noreferrer\">a trial session</a>. It is a chance to meet us and see how we teach. This first session helps us check whether the group level suits your child or whether another group would be better, and estimate how many sessions your child will need. Afterwards, you will have everything you need to make the best choice for your child.",
     arrivalHtml: "A few tips for your arrival: please come <strong>10 minutes before the session starts</strong> so you have time to get your child ready and they can arrive at the poolside relaxed. If possible, let your child take the lesson without you nearby (except for baby swimming). All our instructors are trained in the Maître-Baigneur approach and will take great care of them.",
