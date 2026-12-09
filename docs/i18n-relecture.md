@@ -84,73 +84,7 @@ Corriger : note la correction dans la colonne EN (ou en dessous) et renvoie-moi 
 | Pour faciliter votre arrivée, voici quelques indications : Présentez-vous | A few tips for your arrival: please come |
 | 10 minutes avant le début de la séance | 10 minutes before the session starts |
 | afin d’avoir le temps de préparer votre enfant et qu’il puisse être détendu en arrivant au bord du bassin. Si possible, laissez votre enfant suivre son cours à distance (sauf pour les bébés nageurs). Tous nos maîtres-nageurs sont formés à la pédagogie Maître-Baigneur et prendront grand soin de lui. | so you have time to get your child ready and they can arrive at the poolside relaxed. If possible, let your child take the lesson without you nearby (except for baby swimming). All our instructors are trained in the Maître-Baigneur approach and will take great care of them. |
-| Comment ça se passe pour bébé ? | How does a baby swimming session work? |
-| Lorsque vous arrivez | When you come |
-| pour votre cours Maître-Baigneur | for your Maître-Baigneur lesson |
-| , assurez-vous d'être là | , please arrive |
-| La séance dure 30 min et commence à l'heure de votre réservation. | The session lasts 30 minutes and starts at the time you booked. |
-| Couche aquatique obligatoire si votre enfant n'est pas encore propre à 100%. | A swim nappy is required if your child is not fully potty-trained. |
-| Couche classique formellement interdite. | Ordinary nappies are strictly forbidden. |
-| 2 accompagnants dans l'eau maximum avec bébé ; maillot de bain au choix pour les accompagnants. | Up to 2 adults in the water with the baby; adults may wear the swimwear of their choice. |
-| Dirigez-vous directement vers le bassin, nous vous attendons avec impatience. | Head straight to the pool, we look forward to seeing you. |
-| Pour le reste du matériel, on s'occupe de tout, ne ramenez rien. | We provide all the other equipment, so there is nothing else to bring. |
-| Comment ça se passe dès 2 ans et demi ? | How do lessons work from 2½ years old? |
-| Bonnet, lunettes, serviette : Décathlon fournisseur officiel ! | Swim cap, goggles, towel: Decathlon is our official supplier! |
-| Amis parents, on vous adore mais pour le bon déroulement des séances : patientez à l'accueil et revenez 5 minutes avant la fin du cours pour admirer le spectacle ! | Dear parents, we love you, but for lessons to run smoothly please wait at reception and come back 5 minutes before the end to enjoy the show! |
-| Exception pour les Baigneurs en douceur, notre cours parent-enfant : un parent peut accompagner son enfant dans l'eau. | Exception for the Baigneur en douceur group, our parent-and-child class: a parent can join their child in the water. |
-| Pour les tout-petits, confiez-nous vos enfants, nous gèrerons leurs émotions ! | For the little ones, leave your children with us, we will take care of their emotions! |
-| Dirigez-vous directement vers le bassin, nous vous attendons dans l'eau avec impatience ! | Head straight to the pool, we will be waiting for you in the water! |
-| Pour la première séance de votre enfant, nous vous recommandons de porter votre maillot de bain sous vos vêtements, sans le lui mentionner, afin de pouvoir l'accompagner rapidement en cas de besoin. | For your child’s first session, we recommend wearing your swimwear under your clothes, without telling them, so you can join them quickly if needed. |
-| À propos de la réservation en ligne | About online booking |
-| Un élève = un compte = une adresse e-mail | One swimmer = one account = one email address |
-| Chaque baigneur doit avoir sa propre fiche, même pour les jumeaux ou enfants du même niveau. | Each swimmer needs their own profile, even twins or children at the same level. |
-| Une réservation = une place. | One booking = one place. |
-| La séance découverte est payante et nécessite une réservation. | The trial session is paid and must be booked. |
-| Astuce | Tip |
-| Vous avez deux ou trois enfants de niveaux différents ? | Do you have two or three children at different levels? |
-| Bonne nouvelle : | Good news: |
-| Vous pouvez créer une seule fiche pour toute la famille et y acheter vos crédits. Vous pourrez ensuite réserver facilement des séances dans différents niveaux pour chacun de vos enfants. C'est simple, pratique et c'est parti ! | you can create a single profile for the whole family and buy your credits there. You can then book sessions at different levels for each of your children. Simple and practical! |
-| Si vous voulez mettre en relation votre abonnement avec un ami, il suffit de nous le faire savoir par SMS (au | To link your pass with a friend’s, just text us (on |
-| 06 77 00 75 84 | +33 6 77 00 75 84 |
-| ) afin que nous puissions mettre en relation votre abonnement avec celui de votre ami. | ) and we will link the two passes. |
-| Quelles sont les modalités de paiement ? | The booking platform is in French. If you need help, |
-| Le règlement s'effectue avant la réservation directement sur | contact us |
-| notre boutique en ligne |  |
-| Informations utiles : | How do I pay? |
-| Nous acceptons les Chèques-Vacances Connect (e-ANCV). | You pay before booking, directly in |
-| Nous proposons des paiements en plusieurs fois sans frais pour le pack 50 séances (12 mois). | our online shop |
-| En cas d'empêchement ? |  |
-| En cas d'absence, merci d'annuler votre séance au moins 24 heures à l'avance. Au-delà de ce délai, la séance sera automatiquement décomptée de votre forfait. |  |
-| Une annulation dans les délais nous permet de réorganiser les emplois du temps et de proposer le créneau à un autre élève en attente. |  |
-| En cas d'absence pour raison médicale, la séance pourra être rattrapée sur présentation d'un justificatif médical. |  |
-| Nous vous remercions de votre compréhension. |  |
-| Pour toute difficulté avec la réservation en ligne, n'hésitez pas à |  |
-| nous contacter |  |
-| Où puis-je apprendre à nager ? | Good to know: |
-| Vous pouvez apprendre à nager dans un de nos | We accept Chèques-Vacances Connect (e-ANCV). |
-| bassins d'apprentissage | Interest-free instalments are available for the 50-session pack (12 months). |
-| . En voici la liste : | What if I cannot make it? |
-| Été | If you cannot attend, please cancel your session at least 24 hours in advance. After that, the session is automatically deducted from your pack. |
-|  | Cancelling on time lets us reorganise the timetable and offer the slot to another swimmer on the waiting list. |
-|  | If you are absent for medical reasons, the session can be made up on presentation of a doctor’s note. |
-|  | Thank you for your understanding. |
-|  | If you have any trouble with online booking, please |
-|  | contact us |
-|  | . |
-|  | Where can I learn to swim? |
-|  | You can learn to swim in one of our |
-|  | partner pools |
-|  | . Here is the list: |
-|  | Summer |
-| Toute l'année | All year |
-| À partir de quel âge ? | From what age? |
-| Nos cours bébé nageur s'adressent aux enfants de 3 mois à 36 mois. | Our baby swimming lessons are for children aged 3 to 36 months. |
-| Nos leçons de natation commencent à partir de 2 ans et demi, avec le groupe Baigneur en douceur, notre cours parent-enfant, où un parent peut accompagner son enfant dans l'eau. Elles sont ensuite disponibles pour tous les âges. | Swimming lessons start from 2½ years old, with the Baigneur en douceur group, our parent-and-child class, where a parent can join their child in the water. After that, lessons are open to all ages. |
-| Il n'est jamais trop tard ! | It is never too late! |
-| Quels sont les tarifs de Maître-Baigneur ? | How much do Maître-Baigneur lessons cost? |
-| Nous avons créé une | All our prices are on a |
-| page dédiée aux tarifs Maître-Baigneur | dedicated prices page |
-| . Vous y trouverez des prix attractifs pour des cours de natation. | . |
+| *(questions fréquentes : voir la section /faq)* | *(FAQ: see the /faq section)* |
 | [aria-label] Les atouts de Maître-Baigneur | [aria-label] Why choose Maître-Baigneur |
 | Pourquoi apprendre à nager avec Maître-Baigneur ? | Why learn to swim with Maître-Baigneur? |
 | Ludique | Fun |
@@ -469,7 +403,7 @@ Corriger : note la correction dans la colonne EN (ou en dessous) et renvoie-moi 
 
 ## /tarifs → /en/prices
 
-> La structure diffère un peu entre les deux langues : l'alignement est approximatif par endroits.
+> Questions et réponses alignées bloc par bloc ; la liste des bassins (identique dans les deux langues) est omise.
 
 | Français | English |
 | --- | --- |
@@ -496,22 +430,66 @@ Corriger : note la correction dans la colonne EN (ou en dessous) et renvoie-moi 
 
 ## /faq → /en/faq
 
-> La structure diffère un peu entre les deux langues : l'alignement est approximatif par endroits.
+> Questions et réponses alignées bloc par bloc ; la liste des bassins (identique dans les deux langues) est omise.
 
 | Français | English |
 | --- | --- |
 | [title] Foire aux questions \| Maître-Baigneur | [title] Frequently asked questions \| Maître-Baigneur |
-| [description] Découvrez les réponses aux questions les plus fréquentes sur Maître-Baigneur et notre approche pédagogique innovante pour l'apprentissage de la natation en petits groupes. | [description] Answers to the most common questions about Maître-Baigneur and the way we teach swimming in small groups. |
+| [description] Bébé nageur, cours dès 2 ans et demi, réservation, paiement, annulation, bassins et tarifs : les réponses aux questions fréquentes sur les cours Maître-Baigneur. | [description] Baby swimming, lessons from 2½, booking, payment, cancellation, pools and prices: answers to the questions families ask about Maître-Baigneur lessons. |
 | Questions sur les cours, la réservation et les tarifs | Questions about lessons, booking and prices |
-| Nous avons rassemblé ici les questions les plus fréquentes que nous recevons de la part de nos baigneurs pour vous aider à trouver rapidement les informations que vous cherchez. Si vous ne trouvez pas réponse à vos interrogations, veuillez | Here are the questions our swimmers ask us most often, so you can quickly find what you are looking for. If your question is not answered here, please |
-| nous contacter | contact us |
-| à l'aide du formulaire prévu à cet effet. | using the form. |
+| Les questions que nos baigneurs nous posent le plus souvent. Vous ne trouvez pas la vôtre ? | The questions our swimmers ask us most often. Can’t find yours? |
+| Écrivez-nous | Write to us |
+| ou appelez le | or call |
+| 06 77 00 75 84 | +33 6 77 00 75 84 |
 | Rechercher dans la FAQ : | Search the FAQ: |
 | [placeholder] Rechercher une question... | [placeholder] Search for a question... |
 | [aria-label] Effacer la recherche | [aria-label] Clear the search |
 | Effacer | Clear |
 | Désolé, il n'y a pas de résultat pour cette recherche. | No results for this search. |
 
+| **Comment se passe un cours bébé nageur ?** | **How do baby swimming lessons work?** |
+| Arrivez au bassin 10 minutes avant le début de la séance. Les cours bébé nageur ont lieu le week-end, à Kinémouv', Le Carré d'Ô et Saint-Maximin Balnéo. Nous venons aussi chez vous, si l'eau de votre piscine est assez chaude pour bébé. | Arrive at the pool 10 minutes before the session starts. Baby swimming lessons take place at weekends, at Kinémouv', Le Carré d'Ô and Saint-Maximin Balnéo. We also come to your home, if your pool water is warm enough for a baby. |
+| La séance dure 30 minutes et commence à l'heure de votre réservation. | The session lasts 30 minutes and starts at the time you booked. |
+| Un parent ou les deux entrent dans l'eau avec bébé, dans le maillot de bain de leur choix. | One or both parents join the baby in the water, in the swimwear of their choice. |
+| Couche aquatique obligatoire sous le maillot si votre enfant n'est pas encore propre. Couche classique interdite. | A swim nappy under the swimsuit is required if your child is not yet potty-trained. Ordinary nappies are not allowed. |
+| Apportez un maillot pour bébé et pour vous. Bonnet et lunettes sont facultatifs. | Bring swimwear for your baby and for yourself. Swim caps and goggles are optional. |
+| Nous fournissons le matériel pédagogique. | We provide the teaching equipment. |
+| Allez directement au bassin, le maître-nageur vous y attend. | Head straight to the pool, the instructor will meet you there. |
+| **Comment se passe un cours dès 2 ans et demi ?** | **How do lessons work from 2½ years old?** |
+| Arrivez au bassin 10 minutes avant le début de la séance. | Arrive at the pool 10 minutes before the session starts. |
+| Apportez un bonnet, des lunettes et une serviette. | Bring a swim cap, goggles and a towel. |
+| Les parents patientent à l'accueil et reviennent 5 minutes avant la fin du cours pour voir leur enfant nager. | Parents wait at reception and come back 5 minutes before the end of the lesson to watch their child swim. |
+| Exception : dans le groupe Baigneur en douceur, notre cours parent-enfant, un parent accompagne son enfant dans l'eau. | Exception: in the Baigneur en douceur group, our parent-and-child class, a parent joins their child in the water. |
+| Les tout-petits sont parfois émus au début : confiez-les-nous, nous savons les rassurer. | The little ones are sometimes upset at first: leave them with us, we know how to reassure them. |
+| Allez directement au bassin, le maître-nageur vous attend dans l'eau. | Head straight to the pool, the instructor will be waiting for you in the water. |
+| Pour la première séance, portez votre maillot sous vos vêtements, sans le dire à votre enfant : vous pourrez le rejoindre vite s'il a besoin de vous. | For the first session, wear your swimwear under your clothes without telling your child, so you can join them quickly if they need you. |
+| **Comment fonctionne la réservation en ligne ?** | **How does online booking work?** |
+| Un seul compte client suffit pour plusieurs enfants, à condition qu'ils nagent sur des créneaux différents. Achetez vos crédits sur ce compte, puis réservez une place pour chacun. | One customer account is enough for several children, as long as they swim in different slots. Buy your credits on that account, then book a place for each child. |
+| Deux enfants sur le même créneau, par exemple des jumeaux dans le même cours ? Créez un compte par enfant, chacun avec sa propre adresse e-mail. Le logiciel de réservation ne peut pas inscrire la même personne deux fois sur un même créneau. | Two children in the same slot, such as twins in the same class? Create one account per child, each with its own email address. The booking software cannot book the same person twice in one slot. |
+| Une réservation = une place. La séance découverte (20 €) se réserve aussi en ligne. | One booking = one place. You also book the trial session (€20) online. |
+| Pour relier votre abonnement à celui d'un ami, envoyez-nous un SMS au 06 77 00 75 84. | To link your pass with a friend’s, text us on +33 6 77 00 75 84. |
+|  | The booking platform is in French. If you need help, contact us. |
+| **Quelles sont les modalités de paiement ?** | **How do I pay?** |
+| Vous payez avant de réserver, sur notre boutique en ligne. | You pay before booking, in our online shop. |
+| Nous acceptons les Chèques-Vacances Connect (e-ANCV). | We accept Chèques-Vacances Connect (e-ANCV). |
+| Le pack 12 mois de 50 séances se règle en 6 fois sans frais. | You can pay for the 12-month, 50-session pack in 6 interest-free instalments. |
+| **Que faire en cas d'empêchement ?** | **What if I cannot make it?** |
+| Annulez votre séance au moins 24 heures à l'avance. Passé ce délai, nous décomptons la séance de votre forfait. | Cancel your session at least 24 hours in advance. After that, we deduct the session from your pack. |
+| Votre annulation libère le créneau pour un élève en liste d'attente. | Cancelling frees the slot for a swimmer on the waiting list. |
+| Absent pour raison médicale ? Vous rattrapez la séance sur présentation d'un justificatif médical. | Absent for medical reasons? You can make up the session with a doctor’s note. |
+| Un souci avec la réservation en ligne ? Contactez-nous. | Trouble with online booking? Contact us. |
+| **Où puis-je apprendre à nager ?** | **Where can I learn to swim?** |
+| Nous donnons nos cours dans ces bassins d'apprentissage : | We teach in these pools: |
+| Été | Summer |
+| Toute l'année | All year |
+| Vous avez une piscine ? Nous venons aussi chez vous. | Have your own pool? We also come to your home. |
+| **À partir de quel âge ?** | **From what age?** |
+| Les cours bébé nageur accueillent les enfants de 3 à 36 mois. | Baby swimming lessons are for children aged 3 to 36 months. |
+| Les cours de natation commencent à 2 ans et demi avec le groupe Baigneur en douceur, notre cours parent-enfant : un parent accompagne son enfant dans l'eau. Les groupes suivants mènent jusqu'au nageur confirmé. | Swimming lessons start at 2½ with the Baigneur en douceur group, our parent-and-child class: a parent joins their child in the water. The following groups take swimmers up to a confident level. |
+| Adulte et débutant ? Un groupe adulte vous attend. | An adult beginner? We have an adult group for you. |
+| **Quels sont les tarifs de Maître-Baigneur ?** | **How much do Maître-Baigneur lessons cost?** |
+| En bassin, la séance découverte coûte 20 € et la séance à l'unité 25 €. Avec un pack de 5 à 50 séances, la séance revient de 23 € à 13 €. À domicile, comptez 50 € les 30 minutes, pour 1 à 3 baigneurs. | At the pool, the trial session costs €20 and a single session €25. With a pack of 5 to 50 sessions, each session costs from €23 down to €13. At your home, allow €50 for 30 minutes, for 1 to 3 swimmers. |
+| Le détail des formules est sur la page Tarifs. | See the Prices page for every pack. |
 ## /qui-sommes-nous → /en/about-us
 
 | Français | English |

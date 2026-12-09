@@ -14,9 +14,16 @@ import Faq from '@components/widgets/Faq.astro';
 import fallback from '@assets/images/bandeaux/bandeau-pieds-dans-l-eau-piscine.jpg';
 import JsonLd from '@components/head/JsonLd.astro';
 import { i18n } from '@i18n/index';
+import { getPools } from '@assets/data/pools.ts';
 
 const { locale, t } = i18n(Astro);
 const copy = t.faqPage;
+
+// La réponse « Où apprendre à nager ? » liste les bassins, comme sur la page.
+const poolNames = getPools(locale)
+  .filter((pool) => pool.slug !== 'domicile')
+  .map((pool) => pool.name)
+  .join(', ');
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -27,7 +34,7 @@ const faqSchema = {
     "name": item.q,
     "acceptedAnswer": {
       "@type": "Answer",
-      "text": item.a
+      "text": item.a.replace('{pools}', poolNames)
     }
   }))
 };
@@ -54,7 +61,7 @@ const page = {
     <section>
       <div class='container'>
         <Title level='2' animate>{copy.heading}</Title>
-        <p set:html={copy.introHtml} />
+        <p class='faq-intro' set:html={copy.introHtml} />
 
         <!--Search field-->
         <Search />
@@ -66,3 +73,11 @@ const page = {
   </Main>
   <Footer />
 </BaseLayout>
+
+<style>
+  /* Même colonne que la recherche et les questions. */
+  .faq-intro {
+    max-width: 800px;
+    margin-inline: auto;
+  }
+</style>

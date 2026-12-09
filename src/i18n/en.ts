@@ -148,35 +148,39 @@ const en: Dictionary = {
   faqPage: {
     metaTitle: 'Frequently asked questions',
     description:
-      'Answers to the most common questions about Maître-Baigneur and the way we teach swimming in small groups.',
+      'Baby swimming, lessons from 2½, booking, payment, cancellation, pools and prices: answers to the questions families ask about Maître-Baigneur lessons.',
     title: 'FAQ',
     heading: 'Questions about lessons, booking and prices',
     introHtml:
-      'Here are the questions our swimmers ask us most often, so you can quickly find what you are looking for. If your question is not answered here, please <a href="/en/contact">contact us</a> using the form.',
+      'The questions our swimmers ask us most often. Can’t find yours? <a href="/en/contact">Write to us</a> or call <a href="tel:+33677007584">+33&nbsp;6&nbsp;77&nbsp;00&nbsp;75&nbsp;84</a>.',
     schema: [
       {
         q: 'How do baby swimming lessons work?',
-        a: 'Arrive 10 minutes before the session starts. The session lasts 30 minutes. A swim nappy is required if your child is not yet potty-trained; ordinary nappies are not allowed. Up to 2 adults in the water. Equipment is provided, so there is nothing to bring.',
+        a: 'Arrive 10 minutes before the session starts. Lessons take place at weekends and last 30 minutes. We also come to your home if your pool water is warm enough for a baby. One or both parents join the baby in the water. A swim nappy under the swimsuit is required if your child is not yet potty-trained; ordinary nappies are not allowed. Bring swimwear for your baby and for yourself; swim caps and goggles are optional. We provide the teaching equipment.',
       },
       {
         q: 'How do lessons work from 2½ years old?',
-        a: 'Arrive 10 minutes before the session. Bring a swim cap, goggles and a towel. Parents wait at reception and come back 5 minutes before the end, except for the Baigneur en douceur group, where a parent can join their child in the water. For the first session, wear your swimwear under your clothes.',
+        a: 'Arrive 10 minutes before the session with a swim cap, goggles and a towel. Parents wait at reception and come back 5 minutes before the end, except in the Baigneur en douceur group, our parent-and-child class, where a parent joins their child in the water. For the first session, wear your swimwear under your clothes.',
       },
       {
         q: 'How does online booking work?',
-        a: 'One swimmer means one account and one email address. Each swimmer needs their own profile, even twins. One booking equals one place. The trial session is paid and must be booked.',
+        a: 'One customer account is enough for several children, as long as they swim in different slots: buy your credits on that account, then book a place for each child. Two children in the same slot, such as twins in the same class? Create one account per child, each with its own email address, because the booking software cannot book the same person twice in one slot. One booking equals one place. You also book the trial session online.',
       },
       {
         q: 'How do I pay?',
-        a: 'You pay before booking, in our online shop. We accept Chèques-Vacances Connect (e-ANCV). Interest-free instalments are available for the 50-session pack (12 months).',
+        a: 'You pay before booking, in our online shop. We accept Chèques-Vacances Connect (e-ANCV). You can pay for the 12-month, 50-session pack in 6 interest-free instalments.',
       },
       {
         q: 'What if I cannot make it?',
-        a: 'Cancel your session at least 24 hours in advance. After that, the session is automatically deducted from your pack. If you are absent for medical reasons, the session can be made up on presentation of a doctor’s note.',
+        a: 'Cancel your session at least 24 hours in advance. After that, we deduct the session from your pack. Absent for medical reasons? You can make up the session with a doctor’s note.',
       },
       {
-        q: 'From what age can my child join?',
-        a: 'Baby swimming lessons run from 3 to 36 months. Swimming lessons start from 2½ years old, with the Baigneur en douceur group, our parent-and-child class, where a parent can join their child in the water, and are open to all ages. It is never too late!',
+        q: 'Where can I learn to swim?',
+        a: 'In our pools in and around Aix-en-Provence: {pools}. We also come to your home if you have a pool.',
+      },
+      {
+        q: 'From what age?',
+        a: 'Baby swimming lessons are for children aged 3 to 36 months. Swimming lessons start at 2½ with the Baigneur en douceur group, our parent-and-child class, where a parent joins their child in the water. Adult beginners have their own group too.',
       },
       {
         q: 'How much do Maître-Baigneur lessons cost?',

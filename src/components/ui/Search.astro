@@ -118,6 +118,13 @@ const { t } = i18n(Astro);
     const accordionItems = document.querySelectorAll<HTMLLIElement>(".accordion__item")!;
     const noResultsMessage = document.querySelector<HTMLDivElement>("#no-results-message")!;
 
+    // Minuscules sans accents : « reservation » trouve « réservation ».
+    const normalize = (text: string) =>
+      text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+
+    // Entrée ne recharge pas la page : le filtre s'applique déjà à la frappe.
+    searchInput.form?.addEventListener("submit", (event) => event.preventDefault());
+
     const showAll = () => {
       accordionItems.forEach((item) => (item.style.display = "list-item"));
       noResultsMessage.style.display = "none";
@@ -125,16 +132,16 @@ const { t } = i18n(Astro);
     };
 
     searchInput.addEventListener("input", () => {
-      const query = searchInput.value.trim().toLowerCase();
+      const query = normalize(searchInput.value);
       if (query === "") {
         showAll();
         return;
       }
       let foundMatch = false;
       accordionItems.forEach((item) => {
-        const title = item.querySelector(".accordion__title")?.textContent?.trim().toLowerCase();
-        const panel = item.querySelector(".accordion__panel")?.textContent?.trim().toLowerCase();
-        const matches = (title && title.includes(query)) || (panel && panel.includes(query));
+        const title = normalize(item.querySelector(".accordion__title")?.textContent ?? "");
+        const panel = normalize(item.querySelector(".accordion__panel")?.textContent ?? "");
+        const matches = title.includes(query) || panel.includes(query);
         item.style.display = matches ? "list-item" : "none";
         if (matches) foundMatch = true;
       });

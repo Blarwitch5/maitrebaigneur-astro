@@ -2,7 +2,8 @@
 @use "../utils/variables" as *;
 main :not(ul > li):not(.pool-list) > a:not(.btn, .service__link),
 .breadcrumbs__item a,
-.legal li > a {
+.legal li > a,
+.panel-inner li > a {
   position: relative;
   color: currentColor;
   text-decoration: none;

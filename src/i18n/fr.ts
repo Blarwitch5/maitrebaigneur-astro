@@ -148,35 +148,39 @@ const fr = {
   faqPage: {
     metaTitle: 'Foire aux questions',
     description:
-      "Découvrez les réponses aux questions les plus fréquentes sur Maître-Baigneur et notre approche pédagogique innovante pour l'apprentissage de la natation en petits groupes.",
+      "Bébé nageur, cours dès 2 ans et demi, réservation, paiement, annulation, bassins et tarifs : les réponses aux questions fréquentes sur les cours Maître-Baigneur.",
     title: 'FAQ',
     heading: 'Questions sur les cours, la réservation et les tarifs',
     introHtml:
-      "Nous avons rassemblé ici les questions les plus fréquentes que nous recevons de la part de nos baigneurs pour vous aider à trouver rapidement les informations que vous cherchez. Si vous ne trouvez pas réponse à vos interrogations, veuillez <a href=\"/contact\">nous contacter</a> à l'aide du formulaire prévu à cet effet.",
+      "Les questions que nos baigneurs nous posent le plus souvent. Vous ne trouvez pas la vôtre&nbsp;? <a href=\"/contact\">Écrivez-nous</a> ou appelez le <a href=\"tel:+33677007584\">06&nbsp;77&nbsp;00&nbsp;75&nbsp;84</a>.",
     schema: [
       {
-        q: 'Comment ça se passe pour les cours bébé nageur ?',
-        a: "Arrivez 10 minutes avant le début de la séance. La séance dure 30 minutes. Couche aquatique obligatoire si l'enfant n'est pas encore propre, couche classique interdite. Maximum 2 accompagnants dans l'eau. Le matériel est fourni, ne ramenez rien.",
+        q: 'Comment se passe un cours bébé nageur ?',
+        a: "Arrivez 10 minutes avant le début de la séance. Les cours ont lieu le week-end et durent 30 minutes. Nous venons aussi chez vous si l'eau de votre piscine est assez chaude pour bébé. Un parent ou les deux entrent dans l'eau avec bébé. Couche aquatique obligatoire sous le maillot si l'enfant n'est pas encore propre, couche classique interdite. Apportez un maillot pour bébé et pour vous ; bonnet et lunettes sont facultatifs. Nous fournissons le matériel pédagogique.",
       },
       {
-        q: 'Comment ça se passe pour les cours dès 2 ans et demi ?',
-        a: "Arrivez 10 minutes avant la séance. Munissez-vous d'un bonnet, de lunettes et d'une serviette. Les parents patientent à l'accueil et reviennent 5 minutes avant la fin, sauf pour les Baigneurs en douceur, qui peuvent être accompagnés d'un parent dans l'eau. Pour la première séance, pensez à porter votre maillot de bain sous vos vêtements.",
+        q: 'Comment se passe un cours dès 2 ans et demi ?',
+        a: "Arrivez 10 minutes avant la séance avec un bonnet, des lunettes et une serviette. Les parents patientent à l'accueil et reviennent 5 minutes avant la fin, sauf dans le groupe Baigneur en douceur, notre cours parent-enfant, où un parent accompagne son enfant dans l'eau. Pour la première séance, portez votre maillot sous vos vêtements.",
       },
       {
         q: 'Comment fonctionne la réservation en ligne ?',
-        a: 'Un élève correspond à un compte et une adresse e-mail. Chaque baigneur doit avoir sa propre fiche, même pour les jumeaux. Une réservation équivaut à une place. La séance découverte est payante et nécessite une réservation.',
+        a: "Un seul compte client suffit pour plusieurs enfants, à condition qu'ils nagent sur des créneaux différents : achetez vos crédits sur ce compte, puis réservez une place pour chacun. Deux enfants sur le même créneau, par exemple des jumeaux dans le même cours ? Créez un compte par enfant, chacun avec sa propre adresse e-mail, car le logiciel de réservation ne peut pas inscrire la même personne deux fois sur un même créneau. Une réservation équivaut à une place. La séance découverte se réserve aussi en ligne.",
       },
       {
         q: 'Quelles sont les modalités de paiement ?',
-        a: "Le règlement s'effectue avant la réservation sur la boutique en ligne. Nous acceptons les Chèques-Vacances Connect (e-ANCV). Des paiements en plusieurs fois sans frais sont proposés pour le pack 50 séances (12 mois).",
+        a: "Vous payez avant de réserver, sur notre boutique en ligne. Nous acceptons les Chèques-Vacances Connect (e-ANCV). Le pack 12 mois de 50 séances se règle en 6 fois sans frais.",
       },
       {
         q: "Que faire en cas d'empêchement ?",
-        a: "Annulez votre séance au moins 24 heures à l'avance. Au-delà de ce délai, la séance est automatiquement décomptée de votre forfait. En cas d'absence pour raison médicale, la séance pourra être rattrapée sur présentation d'un justificatif médical.",
+        a: "Annulez votre séance au moins 24 heures à l'avance. Passé ce délai, nous décomptons la séance de votre forfait. Absent pour raison médicale ? Vous rattrapez la séance sur présentation d'un justificatif médical.",
       },
       {
-        q: 'À partir de quel âge puis-je inscrire mon enfant ?',
-        a: "Les cours bébé nageur commencent dès 3 mois et jusqu'à 36 mois. Les leçons de natation commencent à partir de 2 ans et demi, avec le groupe Baigneur en douceur, notre cours parent-enfant, où un parent peut accompagner son enfant dans l'eau, et sont disponibles pour tous les âges. Il n'est jamais trop tard !",
+        q: 'Où puis-je apprendre à nager ?',
+        a: "Dans nos bassins d'apprentissage à Aix-en-Provence et alentours : {pools}. Nous venons aussi chez vous si vous avez une piscine.",
+      },
+      {
+        q: 'À partir de quel âge ?',
+        a: "Les cours bébé nageur accueillent les enfants de 3 à 36 mois. Les cours de natation commencent à 2 ans et demi avec le groupe Baigneur en douceur, notre cours parent-enfant, où un parent accompagne son enfant dans l'eau. Les adultes débutants ont aussi leur groupe.",
       },
       {
         q: 'Quels sont les tarifs de Maître-Baigneur ?',
