@@ -2,6 +2,19 @@
 
 Toutes les versions du site Maître-Baigneur.
 
+## [2.1.1] - 2026-12-09
+
+Version corrective : Page qui sommes-nous refaite et sélecteur des tarifs corrigé
+
+- Tarifs : le sélecteur « En bassin / À domicile » passe en grille à deux colonnes égales, les deux boutons ont toujours la même largeur.
+- Page qui sommes-nous refaite : le mot de Quentin en ouverture (photo aux coins arrondis, guillemets discrets, texte inchangé), « Nager en groupe » avec la mosaïque de bébé nageur, quatre bienfaits du groupe sur un bandeau bleu marine avec pictos maison, puis les trois valeurs allégées. Textes FR et EN revus (description, intro, bienfaits, valeurs) et document de relecture mis à jour. Mosaïque partagée dans PhotoMosaic.astro, utilisée aussi par bébé nageur ; picto trio-uni (trois nageurs d'une seule couleur).
+- JSON-LD des bassins : téléphone de Maître-Baigneur sur chaque bassin et sur parentOrganization, le même que sur le reste du site.
+- Page bébé nageur refaite : intro plus courte avec trois points, boutons Réserver et Voir les tarifs, blocs « La séance » et « À prévoir », mini-frise des deux niveaux menant au premier groupe des cours de natation ; textes FR et EN et document de relecture mis à jour. Photo du bloc de réservation affichée en entier sur mobile.
+- JSON-LD des bassins : photos du lieu (bandeau 16:9 et vignette 4:3, en URL absolue via getImage), seulement quand elles sont propres au bassin ; image de l'entreprise sur parentOrganization.
+- JSON-LD : priceRange « €20-€90 » sur le site et les fiches bassins, du prix d'une séance découverte en bassin à celui d'une heure à domicile.
+- Suppression de public/robot.txt : fichier mal nommé que les robots ne lisent pas, robots.txt est servi par src/pages/robots.txt.ts.
+- Adresse du site en www : site d'Astro, canonical, hreflang, sitemap, robots.txt et JSON-LD pointent vers https://www.maitrebaigneur.com, l'adresse réellement servie (le domaine nu redirige en 308). Coquille « State-state-qualified » corrigée dans la description anglaise.
+
 ## [2.1.0] - 2026-12-09
 
 Version mineure : Site bilingue : pages, bassins, formulaires et chatbot en anglais
