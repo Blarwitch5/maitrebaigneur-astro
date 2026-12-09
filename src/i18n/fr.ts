@@ -180,7 +180,7 @@ const fr = {
       },
       {
         q: 'Quels sont les tarifs de Maître-Baigneur ?',
-        a: "Consultez notre page tarifs sur https://maitrebaigneur.com/tarifs pour découvrir l'ensemble de nos formules et prix.",
+        a: "Consultez notre page tarifs sur https://www.maitrebaigneur.com/tarifs pour découvrir l'ensemble de nos formules et prix.",
       },
     ],
   },

@@ -145,4 +145,4 @@ When the request matches an available skill, invoke it with the Skill tool as th
 
 ## Environment variables
 
-All FormCarry endpoints are `PUBLIC_FORMCARRY_*` (accessible client-side by design). The site URL is hardcoded as `https://maitrebaigneur.com` in `astro.config.mjs`.
+All FormCarry endpoints are `PUBLIC_FORMCARRY_*` (accessible client-side by design). The site URL is hardcoded as `https://www.maitrebaigneur.com` in `astro.config.mjs`.

@@ -85,7 +85,7 @@ La régularité des séances est essentielle pour progresser.
 Téléphone : +33 6 77 00 75 84
 Email : contact@maitrebaigneur.com
 Site : maitrebaigneur.com
-Page de contact : https://maitrebaigneur.com/contact
+Page de contact : https://www.maitrebaigneur.com/contact
 
 ## BASSINS (piscines partenaires)
 

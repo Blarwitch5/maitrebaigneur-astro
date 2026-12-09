@@ -5,7 +5,7 @@ import vercel from "@astrojs/vercel";
 import icon from "astro-icon";
 import { alternatePaths } from "./src/i18n/routes.ts";
 
-const SITE = "https://maitrebaigneur.com";
+const SITE = "https://www.maitrebaigneur.com";
 
 // https://astro.build/config
 export default defineConfig({

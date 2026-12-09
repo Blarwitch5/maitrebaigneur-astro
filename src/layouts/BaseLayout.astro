@@ -6,20 +6,20 @@ import { getLocale, useT, localizePath, hreflangLinks } from "@i18n/index";
 
 const locale = getLocale(Astro.currentLocale, Astro.url.pathname);
 const t = useT(locale);
-const serviceUrl = (frPath: string) => `https://maitrebaigneur.com${localizePath(frPath, locale)}`;
+const serviceUrl = (frPath: string) => `https://www.maitrebaigneur.com${localizePath(frPath, locale)}`;
 
 const localBusinessSchema = {
   "@context": "https://schema.org",
   "@type": ["LocalBusiness", "SportsActivityLocation"],
   "name": "Maître-Baigneur",
   "description": t.jsonLd.description,
-  "url": "https://maitrebaigneur.com",
+  "url": "https://www.maitrebaigneur.com",
   ...(locale === "en" ? { "inLanguage": "en-GB" } : {}),
   "logo": {
     "@type": "ImageObject",
-    "url": "https://maitrebaigneur.com/images/logo.svg"
+    "url": "https://www.maitrebaigneur.com/images/logo.svg"
   },
-  "image": "https://maitrebaigneur.com/images/og/og-default.jpg",
+  "image": "https://www.maitrebaigneur.com/images/og/og-default.jpg",
   "telephone": "+33677007584",
   "email": "contact@maitrebaigneur.com",
   "identifier": {

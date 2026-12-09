@@ -4,7 +4,7 @@ const robotsTxt = `
 User-agent: *
 Allow: /
 
-Sitemap: https://maitrebaigneur.com/sitemap-index.xml
+Sitemap: https://www.maitrebaigneur.com/sitemap-index.xml
 `.trim();
 
 export const GET: APIRoute = () => {

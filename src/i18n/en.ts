@@ -8,13 +8,13 @@ const en: Dictionary = {
     defaultOgImageAlt:
       'Swimming lessons for all ages with Maître-Baigneur, from baby swimming at 3 months to lessons for children and adults, beginners or confident swimmers.',
     defaultOgDescription:
-      'Swimming lessons for all ages with Maître-Baigneur: baby swimming from 3 months, children, adult beginners and confident swimmers. State-state-qualified swimming instructors.',
+      'Swimming lessons for all ages with Maître-Baigneur: baby swimming from 3 months, children, adult beginners and confident swimmers. State-qualified swimming instructors.',
     poolOgDescription:
       'Swimming lessons for all ages with Maître-Baigneur, from baby swimming at 3 months to lessons for children and adults, beginners or confident swimmers.',
   },
   jsonLd: {
     description:
-      'Swimming lessons for all ages in and around Aix-en-Provence. Baby swimming from 3 months, children, adult beginners and confident swimmers. State-state-qualified swimming instructors.',
+      'Swimming lessons for all ages in and around Aix-en-Provence. Baby swimming from 3 months, children, adult beginners and confident swimmers. State-qualified swimming instructors.',
     catalogName: 'Services',
     services: {
       swimming: 'Swimming lessons',
@@ -180,7 +180,7 @@ const en: Dictionary = {
       },
       {
         q: 'How much do Maître-Baigneur lessons cost?',
-        a: 'See our prices page at https://maitrebaigneur.com/en/prices for all our packs and prices.',
+        a: 'See our prices page at https://www.maitrebaigneur.com/en/prices for all our packs and prices.',
       },
     ],
   },
@@ -361,7 +361,7 @@ const en: Dictionary = {
   },
   eventPage: {
     metaTitle: "Pool lifeguarding for private events in Aix-en-Provence",
-    description: "Maître-Baigneur provides pool lifeguarding for your private events in Aix-en-Provence: christenings, weddings, birthdays. State-state-qualified swimming instructors to keep your guests safe.",
+    description: "Maître-Baigneur provides pool lifeguarding for your private events in Aix-en-Provence: christenings, weddings, birthdays. State-qualified swimming instructors to keep your guests safe.",
     title: "Events and water safety",
     imageAlt: "Newlyweds jumping fully dressed into an infinity pool",
     serviceName: "Pool event lifeguarding",
