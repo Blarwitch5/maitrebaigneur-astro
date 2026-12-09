@@ -12,7 +12,10 @@
     "build": "rm -rf node_modules/.astro/assets 2>/dev/null; astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "format": "prettier --write \"**/*.{js,jsx,ts,tsx,css,scss,astro,md,json}\" --plugin=prettier-plugin-astro"
+    "format": "prettier --write \"**/*.{js,jsx,ts,tsx,css,scss,astro,md,json}\" --plugin=prettier-plugin-astro",
+    "release:patch": "node scripts/release.mjs patch",
+    "release:minor": "node scripts/release.mjs minor",
+    "release:major": "node scripts/release.mjs major"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.116.0",

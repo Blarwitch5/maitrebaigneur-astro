@@ -19,6 +19,18 @@ pnpm format       # Prettier on all .{js,jsx,ts,tsx,css,scss,astro,md,json}
 
 No test suite, no linter configured.
 
+## Versioning
+
+Semantic versioning in `package.json`, history in `CHANGELOG.md`, git tags `vX.Y.Z`. Released with `scripts/release.mjs` (no dependency):
+
+```bash
+pnpm release:patch "Résumé"   # intermédiaire : correction de texte, de style ou de bug
+pnpm release:minor "Résumé"   # mineure : nouvelle page, nouveau bassin, nouvelle fonctionnalité
+pnpm release:major "Résumé"   # majeure : refonte ou changement cassant (URLs, structure)
+```
+
+The working tree must be clean (commit the work first). The script bumps the version, writes the changelog entry (with the commit subjects since the last tag), commits and tags. It never pushes. After each commit of a modification, propose the matching level to the user and run the release only once they agree.
+
 ## Architecture
 
 **Framework**: Astro v6 with React islands, deployed on Vercel.
