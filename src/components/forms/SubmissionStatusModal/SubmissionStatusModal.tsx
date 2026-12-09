@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 
 import './SubmissionStatusModal.scss';
+import { useFormText } from '../FormText.tsx';
 
 import iconSuccess from '../../../assets/images/icons/fun.svg';
 import iconError from '../../../assets/images/icons/error.svg';
@@ -13,6 +14,7 @@ interface SubmissionStatusModalProps {
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 const SubmissionStatusModal: React.FC<SubmissionStatusModalProps> = ({ isSuccess, onClose }) => {
+  const { t } = useFormText();
   const [isVisible, setIsVisible] = useState(false);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const modalContentRef = useRef<HTMLDivElement>(null);
@@ -84,25 +86,21 @@ const SubmissionStatusModal: React.FC<SubmissionStatusModalProps> = ({ isSuccess
       <div className="submission-status-modal-overlay" aria-hidden="true" />
       <div className="submission-status-modal-content" ref={modalContentRef}>
         <button type="button" onClick={onClose} className="btn-back" ref={closeBtnRef}>
-          Retour
+          {t.modalBack}
         </button>
         {isSuccess ? (
           <>
-            <img src={iconSuccess.src} width="128" height="128" alt="Petit baigneur satisfait" />
-            <h2 id={headingId}>Formulaire envoyé avec succès !</h2>
-            <p>
-              Votre formulaire a bien été soumis. Nous vous remercions et nous nous efforcerons de
-              vous répondre dans les plus brefs délais.
-            </p>
+            <img src={iconSuccess.src} width="128" height="128" alt={t.successAlt} />
+            <h2 id={headingId}>{t.successTitle}</h2>
+            <p>{t.successText}</p>
           </>
         ) : (
           <>
-            <img src={iconError.src} width="128" height="128" alt="Petit baigneur mécontent" />
-            <h2 id={headingId}>Oops ! Quelque chose s'est mal passé…</h2>
+            <img src={iconError.src} width="128" height="128" alt={t.errorAlt} />
+            <h2 id={headingId}>{t.errorTitle}</h2>
             <p>
-              Nous rencontrons des difficultés pour traiter votre formulaire. Veuillez réessayer
-              ultérieurement ou contacter notre{' '}
-              <a href="mailto:contact@maitrebaigneur.com">équipe d'assistance</a>.
+              {t.errorText}{' '}
+              <a href="mailto:contact@maitrebaigneur.com">{t.errorLink}</a>.
             </p>
           </>
         )}

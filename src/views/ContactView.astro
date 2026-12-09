@@ -14,7 +14,7 @@ import Title from '@components/ui/Title.astro';
 import contact from '@assets/images/bandeaux/bandeau-contact.jpg';
 import { i18n } from '@i18n/index';
 
-const { t } = i18n(Astro);
+const { locale, t, l } = i18n(Astro);
 const copy = t.contactPage;
 
 const page = {
@@ -46,7 +46,15 @@ const initialOption = Astro.url.searchParams.get('option') ?? '';
         </Title>
         <p>{copy.p1}</p>
         <p>{copy.p2}</p>
-        <Form client:visible initialOption={initialOption}>
+        <Form
+          client:visible
+          initialOption={initialOption}
+          locale={locale}
+          labels={t.forms}
+          contactPath={l('/contact')}
+          legalHref={l('/mentions-legales')}
+          poolsHref={l('/bassins')}
+        >
           <PoolList slot='stationPools' variant='on-light' exclude={['domicile']} />
         </Form>
       </div>

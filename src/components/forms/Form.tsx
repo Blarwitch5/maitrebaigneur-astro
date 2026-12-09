@@ -9,6 +9,8 @@ import BabySwimmerForm from "./BabySwimmerForm.tsx";
 import SwimminginstationForm from "./SwimmingInStationForm.tsx";
 
 import optionsData from "../../assets/data/formOptions.json";
+import { FormTextProvider, type FormLabels } from "./FormText.tsx";
+import type { Locale } from "@i18n/index";
 
 interface Option {
   option: string;
@@ -25,10 +27,21 @@ const STATION_SLUG = "lecons-de-natation-en-station";
 const Form = ({
   stationPools,
   initialOption = "",
+  locale = "fr",
+  labels,
+  contactPath = "/contact",
+  legalHref = "/mentions-legales",
+  poolsHref = "/bassins",
 }: {
   stationPools?: React.ReactNode;
   initialOption?: string;
+  locale?: Locale;
+  labels: FormLabels;
+  contactPath?: string;
+  legalHref?: string;
+  poolsHref?: string;
 }) => {
+  const t = labels;
   const knownOption = (slug: string) =>
     optionsData.some((item: Option) => item.slug === slug) ? slug : "";
 
@@ -51,7 +64,7 @@ const Form = ({
 
   const updateURL = (slug: string) => {
     if (slug === selectedOption) return;
-    window.history.pushState({ option: slug }, "", `/contact?option=${slug}`);
+    window.history.pushState({ option: slug }, "", `${contactPath}?option=${slug}`);
     setSelectedOption(slug);
     setShouldScroll(true);
   };
@@ -86,15 +99,15 @@ const Form = ({
   };
 
   return (
-    <>
+    <FormTextProvider value={{ locale, t, contactPath, legalHref, poolsHref }}>
       <fieldset className="form__group">
-        <legend>En quoi pouvons-nous vous aider ?</legend>
-        <p className="form__hint">Sélectionnez votre demande.</p>
+        <legend>{t.chooseLegend}</legend>
+        <p className="form__hint">{t.chooseHint}</p>
         <div className="radio__group">
           {optionsData.map((option: Option) => (
             <div className="form__field" key={option.option}>
               <OptionsRadioBtn
-                option={option}
+                option={{ ...option, title: t.options[option.option as keyof FormLabels["options"]] ?? option.title }}
                 isSelected={selectedOption === option.slug}
                 onSelect={() => {
                   updateURL(option.slug);
@@ -123,7 +136,7 @@ const Form = ({
       >
         <SwimminginstationForm pools={stationPools} />
       </div>
-    </>
+    </FormTextProvider>
   );
 };
 

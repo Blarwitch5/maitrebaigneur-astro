@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -7,13 +7,16 @@ import * as z from 'zod';
 import SubmitBtn from './SubmitBtn.tsx';
 import HoneyPot from '@components/forms/HoneyPot/HoneyPot.tsx';
 import SubmissionStatusModal from '@components/forms/SubmissionStatusModal/SubmissionStatusModal.tsx';
-import { aquaversarySchema } from './schema.ts';
+import { makeSchemas, type Schemas } from './schema.ts';
+import { languageField, useFormText } from './FormText.tsx';
 import { FORMCARRY_ENDPOINTS, hasFormEndpoint, submitIfHuman } from '../../utils/formcarry.ts';
 
-type AquaversaryInput = z.input<typeof aquaversarySchema>;
-type AquaversaryOutput = z.output<typeof aquaversarySchema>;
+type AquaversaryInput = z.input<Schemas['aquaversary']>;
+type AquaversaryOutput = z.output<Schemas['aquaversary']>;
 
 const AquaversaryForm = () => {
+  const { locale, t, legalHref } = useFormText();
+  const schema = useMemo(() => makeSchemas(t.errors).aquaversary, [t]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isSubmissionSuccessful, setIsSubmissionSuccessful] = useState(false);
 
@@ -23,7 +26,7 @@ const AquaversaryForm = () => {
     formState: { errors, isSubmitting },
     reset,
   } = useForm<AquaversaryInput, unknown, AquaversaryOutput>({
-    resolver: zodResolver(aquaversarySchema),
+    resolver: zodResolver(schema),
     defaultValues: {
       name: '',
       firstName: '',
@@ -36,7 +39,10 @@ const AquaversaryForm = () => {
   });
 
   const onSubmit = async (data: AquaversaryOutput) => {
-    const status = await submitIfHuman(FORMCARRY_ENDPOINTS.AQUAVERSAIRE, data);
+    const status = await submitIfHuman(FORMCARRY_ENDPOINTS.AQUAVERSAIRE, {
+      ...data,
+      ...languageField(locale),
+    });
     setIsSubmissionSuccessful(status !== 'failed');
     if (status !== 'failed') reset();
     setIsModalOpen(true);
@@ -49,7 +55,7 @@ const AquaversaryForm = () => {
   if (!hasFormEndpoint('AQUAVERSAIRE')) {
     return (
       <div className="error-message">
-        <p>Configuration des endpoints FormCarry manquante. Veuillez contacter l'administrateur.</p>
+        <p>{t.missingEndpoint}</p>
       </div>
     );
   }
@@ -63,11 +69,11 @@ const AquaversaryForm = () => {
         autoComplete="on"
       >
         <fieldset className="form__section" id="aquaversary">
-          <legend id="aquaversary-legend">Contact pour un aquaversaire</legend>
+          <legend id="aquaversary-legend">{t.aquaLegend}</legend>
 
           <div className={`form__field ${errors.name ? 'error' : ''}`}>
             <label htmlFor="name">
-              Nom <span className="required">*</span>
+              {t.name} <span className="required">*</span>
             </label>
             <input
               id="name"
@@ -87,7 +93,7 @@ const AquaversaryForm = () => {
 
           <div className={`form__field ${errors.firstName ? 'error' : ''}`}>
             <label htmlFor="firstName">
-              Prénom <span className="required">*</span>
+              {t.firstName} <span className="required">*</span>
             </label>
             <input
               id="firstName"
@@ -107,7 +113,7 @@ const AquaversaryForm = () => {
 
           <div className={`form__field ${errors.tel ? 'error' : ''}`}>
             <label htmlFor="tel">
-              Numéro de téléphone <span className="required">*</span>
+              {t.tel} <span className="required">*</span>
             </label>
             <input
               id="tel"
@@ -119,7 +125,7 @@ const AquaversaryForm = () => {
               {...register('tel')}
               autoComplete="tel"
             />
-            <small id="tel-hint">Exemple : 06 12 12 12 12 ou +33 6 12 12 12 12</small>
+            <small id="tel-hint">{t.telHint}</small>
             {errors?.tel?.message && (
               <p id="tel-error" className="error-message" role="alert">
                 {errors.tel.message}
@@ -129,7 +135,7 @@ const AquaversaryForm = () => {
 
           <div className={`form__field ${errors.email ? 'error' : ''}`}>
             <label htmlFor="email">
-              Adresse mail <span className="required">*</span>
+              {t.email} <span className="required">*</span>
             </label>
             <input
               id="email"
@@ -150,7 +156,7 @@ const AquaversaryForm = () => {
 
           <div className={`form__field col-100 ${errors.message ? 'error' : ''}`}>
             <label htmlFor="message">
-              Où ? Quand ? Et combien d’enfants (15 maximum) ? <span className="required">*</span>
+              {t.aquaMessage} <span className="required">*</span>
             </label>
             <textarea
               id="message"
@@ -161,9 +167,7 @@ const AquaversaryForm = () => {
               {...register('message')}
               autoComplete="off"
             />
-            <small id="message-hint">
-              Exemple: Je souhaite organiser un aquaversaire à Aix le 01/01/23 pour 10 enfants…
-            </small>
+            <small id="message-hint">{t.aquaHint}</small>
             {errors?.message?.message && (
               <p id="message-error" className="error-message" role="alert">
                 {errors.message.message}
@@ -184,9 +188,8 @@ const AquaversaryForm = () => {
                 {...register('rgpd')}
               />
               <label htmlFor="rgpd" className="rgpd-label">
-                En soumettant ce formulaire, j'accepte que les informations saisies dans ce
-                formulaire soient utilisées pour permettre de me recontacter. Lire les{' '}
-                <a href="/mentions-legales">mentions légales</a>.
+                {t.rgpdText}{' '}
+                <a href={legalHref}>{t.rgpdLink}</a>.
               </label>
             </div>
             {errors?.rgpd?.message && (

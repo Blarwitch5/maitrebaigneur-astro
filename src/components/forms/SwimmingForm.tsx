@@ -1,25 +1,26 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFieldArray, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 
-import levels from '@assets/data/levels.ts';
+import frLevels, { getLevels } from '@assets/data/levels.ts';
 import SubmitBtn from './SubmitBtn.tsx';
 import Notice from '@components/ui/notice/Notice.tsx';
 import HoneyPot from '@components/forms/HoneyPot/HoneyPot.tsx';
 import SubmissionStatusModal from '@components/forms/SubmissionStatusModal/SubmissionStatusModal.tsx';
-import { emptySwimmer, MAX_SWIMMERS, swimmingSchema, todayIsoDate } from './schema.ts';
+import { emptySwimmer, makeSchemas, MAX_SWIMMERS, todayIsoDate, type Schemas } from './schema.ts';
+import { fmt, languageField, useFormText } from './FormText.tsx';
 import { FORMCARRY_ENDPOINTS, hasFormEndpoint, submitIfHuman } from '../../utils/formcarry.ts';
 
-const LEVEL_SLUGS = levels.map((level) => level.slug);
-const schema = swimmingSchema(LEVEL_SLUGS);
+const LEVEL_SLUGS = frLevels.map((level) => level.slug);
 
-type SwimmingInput = z.input<typeof schema>;
-type SwimmingOutput = z.output<typeof schema>;
+type SwimmingSchema = ReturnType<Schemas['swimming']>;
+type SwimmingInput = z.input<SwimmingSchema>;
+type SwimmingOutput = z.output<SwimmingSchema>;
 
-// Le mail FormCarry est lu tel quel : libellé du niveau plutôt que son slug.
+// Le mail FormCarry est lu tel quel, en français : libellé du niveau plutôt que son slug.
 function levelLabel(slug: string) {
-  return levels.find((level) => level.slug === slug)?.name ?? slug;
+  return frLevels.find((level) => level.slug === slug)?.name ?? slug;
 }
 
 // AAAA-MM-JJ (valeur de l'input date) → JJ/MM/AAAA.
@@ -42,6 +43,9 @@ function formatSwimmers(swimmers: { name: string; dob: string; level: string }[]
 }
 
 const SwimmingForm = () => {
+  const { locale, t, legalHref } = useFormText();
+  const schema = useMemo(() => makeSchemas(t.errors).swimming(LEVEL_SLUGS), [t]);
+  const levels = useMemo(() => getLevels(locale), [locale]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isSubmissionSuccessful, setIsSubmissionSuccessful] = useState(false);
 
@@ -88,14 +92,14 @@ const SwimmingForm = () => {
     if (!canAddSwimmer) return;
     // shouldFocus place le curseur dans le champ « Nom » de la nouvelle fiche.
     appendSwimmer(emptySwimmer, { shouldFocus: true, focusName: `swimmers.${swimmerCount}.name` });
-    setSwimmersAnnouncement(`Baigneur ${swimmerCount + 1} ajouté.`);
+    setSwimmersAnnouncement(fmt(t.added, { n: swimmerCount + 1 }));
   };
 
   const handleRemoveSwimmer = (index: number) => {
     removeSwimmer(index);
     const remaining = swimmerCount - 1;
     setSwimmersAnnouncement(
-      `Baigneur ${index + 1} retiré. ${remaining} baigneur${remaining > 1 ? 's' : ''} restant${remaining > 1 ? 's' : ''}.`
+      fmt(remaining > 1 ? t.removedMany : t.removedOne, { n: index + 1, remaining })
     );
     // Le bouton retiré disparaît : le focus ira au bouton d'ajout, rendu après le retrait.
     focusAddAfterRemove.current = true;
@@ -113,7 +117,10 @@ const SwimmingForm = () => {
       numSwimmers: String(data.swimmers.length),
       swimmers: formatSwimmers(data.swimmers),
     };
-    const status = await submitIfHuman(FORMCARRY_ENDPOINTS.SWIMMING, payload);
+    const status = await submitIfHuman(FORMCARRY_ENDPOINTS.SWIMMING, {
+      ...payload,
+      ...languageField(locale),
+    });
     setIsSubmissionSuccessful(status !== 'failed');
     if (status !== 'failed') {
       reset();
@@ -133,7 +140,7 @@ const SwimmingForm = () => {
   if (!hasFormEndpoint('SWIMMING')) {
     return (
       <div className="error-message">
-        <p>Configuration des endpoints FormCarry manquante. Veuillez contacter l'administrateur.</p>
+        <p>{t.missingEndpoint}</p>
       </div>
     );
   }
@@ -147,11 +154,11 @@ const SwimmingForm = () => {
         aria-labelledby="swimming-lessons-legend"
       >
         <fieldset className="form__section" id="swimming-lessons">
-          <legend id="swimming-lessons-legend">Contact pour leçons de natation à domicile</legend>
+          <legend id="swimming-lessons-legend">{t.swimLegend}</legend>
 
           <div className={`form__field col-100 ${errors.name ? 'error' : ''}`}>
             <label htmlFor="name">
-              Nom d'un parent <span className="required">*</span>
+              {t.parentName} <span className="required">*</span>
             </label>
             <input
               type="text"
@@ -171,7 +178,7 @@ const SwimmingForm = () => {
 
           <div className={`form__field col-100 ${errors.firstName ? 'error' : ''}`}>
             <label htmlFor="firstName">
-              Prénom de ou des enfants <span className="required">*</span>
+              {t.children} <span className="required">*</span>
             </label>
             <input
               type="text"
@@ -182,9 +189,7 @@ const SwimmingForm = () => {
               {...register('firstName')}
               autoComplete="given-name"
             />
-            <small id="firstName-hint">
-              Dans le cas de plusieurs enfants, séparer les prénoms par une virgule
-            </small>
+            <small id="firstName-hint">{t.childrenHint}</small>
             {errors?.firstName?.message && (
               <p id="firstName-error" className="error-message" role="alert">
                 {errors.firstName.message}
@@ -194,7 +199,7 @@ const SwimmingForm = () => {
 
           <div className={`form__field ${errors.tel ? 'error' : ''}`}>
             <label htmlFor="tel">
-              Numéro de téléphone <span className="required">*</span>
+              {t.tel} <span className="required">*</span>
             </label>
             <input
               id="tel"
@@ -206,7 +211,7 @@ const SwimmingForm = () => {
               {...register('tel')}
               autoComplete="tel"
             />
-            <small id="tel-hint">Exemple : 06 12 12 12 12 ou +33 6 12 12 12 12</small>
+            <small id="tel-hint">{t.telHint}</small>
             {errors?.tel?.message && (
               <p id="tel-error" className="error-message" role="alert">
                 {errors.tel.message}
@@ -216,7 +221,7 @@ const SwimmingForm = () => {
 
           <div className={`form__field ${errors.email ? 'error' : ''}`}>
             <label htmlFor="email">
-              Adresse mail <span className="required">*</span>
+              {t.email} <span className="required">*</span>
             </label>
             <input
               id="email"
@@ -237,7 +242,7 @@ const SwimmingForm = () => {
 
           <div className={`form__field col-100 ${errors.address ? 'error' : ''}`}>
             <label htmlFor="address">
-              Adresse de la piscine <span className="required">*</span>
+              {t.address} <span className="required">*</span>
             </label>
             <input
               id="address"
@@ -257,7 +262,7 @@ const SwimmingForm = () => {
 
           <div className={`form__field ${errors.zipCode ? 'error' : ''}`}>
             <label htmlFor="zipCode">
-              Code postal <span className="required">*</span>
+              {t.zipCode} <span className="required">*</span>
             </label>
             <input
               id="zipCode"
@@ -272,7 +277,7 @@ const SwimmingForm = () => {
               {...register('zipCode')}
               autoComplete="postal-code"
             />
-            <small id="zipCode-hint">Intervention dans les départements 13, 83 et 84 uniquement</small>
+            <small id="zipCode-hint">{t.zipHint}</small>
             {errors?.zipCode?.message && (
               <p id="zipCode-error" className="error-message" role="alert">
                 {errors.zipCode.message}
@@ -282,7 +287,7 @@ const SwimmingForm = () => {
 
           <div className={`form__field ${errors.city ? 'error' : ''}`}>
             <label htmlFor="city">
-              Ville <span className="required">*</span>
+              {t.city} <span className="required">*</span>
             </label>
             <input
               id="city"
@@ -302,7 +307,7 @@ const SwimmingForm = () => {
 
           <div className={`form__field col-100 ${errors.dispo ? 'error' : ''}`}>
             <label htmlFor="dispo">
-              Quand voudriez-vous réserver un cours ?<span className="required">*</span>
+              {t.dispo}<span className="required">*</span>
             </label>
             <textarea
               id="dispo"
@@ -313,7 +318,7 @@ const SwimmingForm = () => {
               {...register('dispo')}
               autoComplete="off"
             />
-            <small id="dispo-hint">Veuillez nous fournir plusieurs dates et heures</small>
+            <small id="dispo-hint">{t.dispoHint}</small>
             {errors?.dispo?.message && (
               <p id="dispo-error" className="error-message" role="alert">
                 {errors.dispo.message}
@@ -323,22 +328,21 @@ const SwimmingForm = () => {
           <Notice
             className="col-100"
             type="info"
-            message="Nous ne garantissons pas la réservation de vos créneaux mais nous
-          ferons de notre mieux pour vous répondre favorablement."
+            message={t.notice}
           />
           <p id="swimmers-heading" className="swimmers-heading col-100">
-            Baigneurs à inscrire <span>({MAX_SWIMMERS} maximum par demande)</span>
+            {t.swimmersHeading} <span>{fmt(t.swimmersMax, { max: MAX_SWIMMERS })}</span>
           </p>
           <div className="col-100 swimmers" role="group" aria-labelledby="swimmers-heading">
             {swimmerFields.map((field, index) => (
               <fieldset className="fieldgroup" key={field.id}>
-                <legend className="fieldgroup__title">Baigneur {index + 1}</legend>
+                <legend className="fieldgroup__title">{fmt(t.swimmer, { n: index + 1 })}</legend>
                 {swimmerCount > 1 && (
                   <button
                     type="button"
                     className="fieldgroup__remove"
                     onClick={() => handleRemoveSwimmer(index)}
-                    aria-label={`Retirer le baigneur ${index + 1}`}
+                    aria-label={fmt(t.removeLabel, { n: index + 1 })}
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -355,13 +359,13 @@ const SwimmingForm = () => {
                       <path d="M18 6 6 18" />
                       <path d="m6 6 12 12" />
                     </svg>
-                    <span>Retirer</span>
+                    <span>{t.remove}</span>
                   </button>
                 )}
                 <div className="fieldgroup__fields">
                   <div className={`form__field ${errors?.swimmers?.[index]?.name ? 'error' : ''}`}>
                     <label htmlFor={`swimmers.${index}.name`}>
-                      Nom <span className="required">*</span>
+                      {t.swimmerName} <span className="required">*</span>
                     </label>
                     <input
                       type="text"
@@ -382,7 +386,7 @@ const SwimmingForm = () => {
                   </div>
                   <div className={`form__field ${errors?.swimmers?.[index]?.dob ? 'error' : ''}`}>
                     <label htmlFor={`swimmers.${index}.dob`}>
-                      Date de naissance <span className="required">*</span>
+                      {t.dob} <span className="required">*</span>
                     </label>
                     <input
                       type="date"
@@ -404,7 +408,7 @@ const SwimmingForm = () => {
                   </div>
                   <div className={`form__field ${errors?.swimmers?.[index]?.level ? 'error' : ''}`}>
                     <label htmlFor={`swimmers.${index}.level`}>
-                      Niveau <span className="required">*</span>
+                      {t.level} <span className="required">*</span>
                     </label>
                     <select
                       id={`swimmers.${index}.level`}
@@ -417,7 +421,7 @@ const SwimmingForm = () => {
                       }
                       {...register(`swimmers.${index}.level` as const)}
                     >
-                      <option value="">-- Sélectionner un niveau --</option>
+                      <option value="">{t.selectLevel}</option>
                       {levels.map((level) => (
                         <option key={level.slug} value={level.slug}>
                           {level.alias ? `${level.name} (${level.alias})` : level.name}
@@ -453,7 +457,7 @@ const SwimmingForm = () => {
                               <path d="M12 16v-4" />
                               <path d="M12 8h.01" />
                             </svg>
-                            <span>Aide au choix du niveau</span>
+                            <span>{t.levelHelp}</span>
                             <svg
                               className="level-detail__chevron"
                               xmlns="http://www.w3.org/2000/svg"
@@ -471,12 +475,16 @@ const SwimmingForm = () => {
                             </svg>
                           </summary>
                           {'quote' in info && info.quote ? (
-                            <p>«&nbsp;{info.quote}&nbsp;»</p>
+                            <p>
+                              {t.quoteOpen}
+                              {info.quote}
+                              {t.quoteClose}
+                            </p>
                           ) : (
                             info.desc && <p dangerouslySetInnerHTML={{ __html: info.desc }} />
                           )}
                           {'note' in info && info.note && <p>{info.note.text}</p>}
-                          <span className="level-detail__label">Ce niveau correspond si :</span>
+                          <span className="level-detail__label">{t.levelMatches}</span>
                           <ul className="level-detail__hints">
                             {info.prerequisites.map((hint) => (
                               <li key={hint}>
@@ -527,12 +535,10 @@ const SwimmingForm = () => {
                   <path d="M12 5v14" />
                   <path d="M5 12h14" />
                 </svg>
-                Ajouter un baigneur
+                {t.addSwimmer}
               </button>
             ) : (
-              <p className="swimmers__limit">
-                Vous avez atteint le maximum de {MAX_SWIMMERS} baigneurs par demande.
-              </p>
+              <p className="swimmers__limit">{fmt(t.limit, { max: MAX_SWIMMERS })}</p>
             )}
             <p className="visually-hidden" aria-live="polite">
               {swimmersAnnouncement}
@@ -551,9 +557,8 @@ const SwimmingForm = () => {
                 {...register('rgpd')}
               />
               <label htmlFor="rgpd" className="rgpd-label">
-                En soumettant ce formulaire, j'accepte que les informations saisies dans ce
-                formulaire soient utilisées pour permettre de me recontacter. Lire les{' '}
-                <a href="/mentions-legales">mentions légales</a>.
+                {t.rgpdText}{' '}
+                <a href={legalHref}>{t.rgpdLink}</a>.
               </label>
             </div>
             {errors?.rgpd?.message && (

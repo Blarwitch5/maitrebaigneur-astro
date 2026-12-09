@@ -1,18 +1,21 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 
 import SubmitBtn from './SubmitBtn.tsx';
 import HoneyPot from '@components/forms/HoneyPot/HoneyPot.tsx';
 import SubmissionStatusModal from '@components/forms/SubmissionStatusModal/SubmissionStatusModal.tsx';
-import { contactSchema } from './schema.ts';
+import { makeSchemas, type Schemas } from './schema.ts';
+import { languageField, useFormText } from './FormText.tsx';
 import { FORMCARRY_ENDPOINTS, hasFormEndpoint, submitIfHuman } from '../../utils/formcarry.ts';
 
-type ContactInput = z.input<typeof contactSchema>;
-type ContactOutput = z.output<typeof contactSchema>;
+type ContactInput = z.input<Schemas['contact']>;
+type ContactOutput = z.output<Schemas['contact']>;
 
 const ContactForm = () => {
+  const { locale, t, legalHref } = useFormText();
+  const schema = useMemo(() => makeSchemas(t.errors).contact, [t]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isSubmissionSuccessful, setIsSubmissionSuccessful] = useState(false);
 
@@ -22,7 +25,7 @@ const ContactForm = () => {
     formState: { errors, isSubmitting },
     reset,
   } = useForm<ContactInput, unknown, ContactOutput>({
-    resolver: zodResolver(contactSchema),
+    resolver: zodResolver(schema),
     defaultValues: {
       name: '',
       firstName: '',
@@ -35,7 +38,10 @@ const ContactForm = () => {
   });
 
   const onSubmit = async (data: ContactOutput) => {
-    const status = await submitIfHuman(FORMCARRY_ENDPOINTS.CONTACT, data);
+    const status = await submitIfHuman(FORMCARRY_ENDPOINTS.CONTACT, {
+      ...data,
+      ...languageField(locale),
+    });
     setIsSubmissionSuccessful(status !== 'failed');
     if (status !== 'failed') reset();
     setIsModalOpen(true);
@@ -48,7 +54,7 @@ const ContactForm = () => {
   if (!hasFormEndpoint('CONTACT')) {
     return (
       <div className="error-message">
-        <p>Configuration des endpoints FormCarry manquante. Veuillez contacter l'administrateur.</p>
+        <p>{t.missingEndpoint}</p>
       </div>
     );
   }
@@ -62,11 +68,11 @@ const ContactForm = () => {
         autoComplete="on"
       >
         <fieldset id="questions" className="form__section">
-          <legend id="questions-legend">Autres questions et suggestions</legend>
+          <legend id="questions-legend">{t.contactLegend}</legend>
 
           <div className={`form__field ${errors.name ? 'error' : ''}`}>
             <label htmlFor="name">
-              Nom <span className="required">*</span>
+              {t.name} <span className="required">*</span>
             </label>
             <input
               id="name"
@@ -86,7 +92,7 @@ const ContactForm = () => {
 
           <div className={`form__field ${errors.firstName ? 'error' : ''}`}>
             <label htmlFor="firstName">
-              Prénom <span className="required">*</span>
+              {t.firstName} <span className="required">*</span>
             </label>
             <input
               id="firstName"
@@ -106,7 +112,7 @@ const ContactForm = () => {
 
           <div className={`form__field ${errors.tel ? 'error' : ''}`}>
             <label htmlFor="tel">
-              Numéro de téléphone <span className="required">*</span>
+              {t.tel} <span className="required">*</span>
             </label>
             <input
               id="tel"
@@ -118,7 +124,7 @@ const ContactForm = () => {
               {...register('tel')}
               autoComplete="tel"
             />
-            <small id="tel-hint">Exemple : 06 12 12 12 12 ou +33 6 12 12 12 12</small>
+            <small id="tel-hint">{t.telHint}</small>
             {errors?.tel?.message && (
               <p id="tel-error" className="error-message" role="alert">
                 {errors.tel.message}
@@ -128,7 +134,7 @@ const ContactForm = () => {
 
           <div className={`form__field ${errors.email ? 'error' : ''}`}>
             <label htmlFor="email">
-              Adresse mail <span className="required">*</span>
+              {t.email} <span className="required">*</span>
             </label>
             <input
               id="email"
@@ -149,7 +155,7 @@ const ContactForm = () => {
 
           <div className={`form__field col-100 ${errors.message ? 'error' : ''}`}>
             <label htmlFor="message">
-              Message <span className="required">*</span>
+              {t.message} <span className="required">*</span>
             </label>
             <textarea
               id="message"
@@ -180,9 +186,8 @@ const ContactForm = () => {
                 {...register('rgpd')}
               />
               <label htmlFor="rgpd" className="rgpd-label">
-                En soumettant ce formulaire, j'accepte que les informations saisies dans ce
-                formulaire soient utilisées pour permettre de me recontacter. Lire les{' '}
-                <a href="/mentions-legales">mentions légales</a>.
+                {t.rgpdText}{' '}
+                <a href={legalHref}>{t.rgpdLink}</a>.
               </label>
             </div>
             {errors?.rgpd?.message && (
