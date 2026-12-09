@@ -1,21 +1,24 @@
 ---
 import Button from '@components/ui/Button.astro';
-import site from '@assets/data/prices.json';
 import { Icon } from 'astro-icon/components';
 import Title from '@components/ui/Title.astro';
 import LocationToggle from './LocationToggle.astro';
 import PoolPackages from './PoolPackages.astro';
 import { formatPrice } from '@utils/formatPrice';
 import { reservationLink } from '@assets/data/data.json';
+import { i18n } from '@i18n/index';
+import { getPrices } from '@assets/data/prices.ts';
 
-const babySwimming = site.prices.babySwimming;
+const { locale, t } = i18n(Astro);
+const babySwimming = getPrices(locale).babySwimming;
+const price = (value: number) => formatPrice(value, locale);
 const babySwimmingHome = babySwimming.home;
 ---
 
 <LocationToggle
   options={[
-    { label: 'En bassin', panelId: 'price-package-pool-baby' },
-    { label: 'À domicile', panelId: 'price-package-home-baby' },
+    { label: t.prices.inPool, panelId: 'price-package-pool-baby' },
+    { label: t.prices.atHome, panelId: 'price-package-home-baby' },
   ]}
 />
 
@@ -29,23 +32,23 @@ const babySwimmingHome = babySwimming.home;
   <div id='price-package-home-baby' hidden>
     <div class='packages'>
       <div class='package'>
-        <Title level='4' class='package__title'>Séance à l'unité</Title>
+        <Title level='4' class='package__title'>{t.prices.single}</Title>
         <p class='package__info'>
-          <Icon name='warning' aria-hidden='true' /> Attention l'eau de la piscine doit être à 30°C minimum
+          <Icon name='warning' aria-hidden='true' /> {t.prices.babyWaterWarning}
         </p>
         <ul class='package__list'>
           {
             babySwimmingHome.formula.map(
               (item: { name: string; price: number; extraDesc?: string }) => (
                 <li class='package__item'>
-                  {item.name} <span class='package__price'>{formatPrice(item.price)}</span>
+                  {item.name} <span class='package__price'>{price(item.price)}</span>
                   {item.extraDesc && <span class='package__extra-desc'>{item.extraDesc}</span>}
                 </li>
               )
             )
           }
         </ul>
-        <Button href={reservationLink} class='btn btn__regular'>Réserver</Button>
+        <Button href={reservationLink} class='btn btn__regular'>{t.prices.book}</Button>
       </div>
     </div>
   </div>

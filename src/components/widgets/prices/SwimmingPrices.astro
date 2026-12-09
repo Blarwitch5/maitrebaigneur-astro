@@ -1,13 +1,16 @@
 ---
 import Button from '@components/ui/Button.astro';
-import site from '@assets/data/prices.json';
 import Title from '@components/ui/Title.astro';
 import LocationToggle from './LocationToggle.astro';
 import PoolPackages from './PoolPackages.astro';
 import { formatPrice } from '@utils/formatPrice';
 import { reservationLink } from '@assets/data/data.json';
+import { i18n } from '@i18n/index';
+import { getPrices } from '@assets/data/prices.ts';
 
-const { prices } = site;
+const { locale, t } = i18n(Astro);
+const prices = getPrices(locale);
+const price = (value: number) => formatPrice(value, locale);
 const swimmingPrices = prices.swimmingLessons;
 const diploma = prices.diploma;
 
@@ -35,8 +38,8 @@ const homeRows = homeFormula30.map((item30, index) => {
 
 <LocationToggle
   options={[
-    { label: 'En bassin', panelId: 'price-package-pool' },
-    { label: 'À domicile', panelId: 'price-package-home' },
+    { label: t.prices.inPool, panelId: 'price-package-pool' },
+    { label: t.prices.atHome, panelId: 'price-package-home' },
   ]}
 />
 
@@ -50,16 +53,16 @@ const homeRows = homeFormula30.map((item30, index) => {
   <div id='price-package-home' hidden>
     <div class='packages'>
       <div class='package package--wide'>
-        <Title level='4' class='package__title'>Séance à l'unité</Title>
+        <Title level='4' class='package__title'>{t.prices.single}</Title>
         {
           hasHomeComparison ? (
             <div class='package__table-wrapper'>
               <table class='package__table'>
-                <caption class='sr-only'>Tarifs des cours à domicile selon le nombre de baigneurs et la durée</caption>
+                <caption class='sr-only'>{t.prices.homeTableCaption}</caption>
                 <thead>
                   <tr>
                     <th scope='col'>
-                      <span class='sr-only'>Nombre de baigneurs</span>
+                      <span class='sr-only'>{t.prices.swimmersCount}</span>
                     </th>
                     <th scope='col'>30 min</th>
                     <th scope='col'>1 h</th>
@@ -70,19 +73,19 @@ const homeRows = homeFormula30.map((item30, index) => {
                     <tr>
                       <th scope='row'>{row.name}</th>
                       <td>
-                        <span class='package__price'>{formatPrice(row.price30)}</span>
+                        <span class='package__price'>{price(row.price30)}</span>
                         {row.extra30 && <span class='package__extra-desc'>{row.extra30}</span>}
                       </td>
                       <td>
                         {typeof row.price1h === 'number' ? (
                           <>
-                            <span class='package__price'>{formatPrice(row.price1h)}</span>
+                            <span class='package__price'>{price(row.price1h)}</span>
                             {row.extra1h && <span class='package__extra-desc'>{row.extra1h}</span>}
                           </>
                         ) : (
                           <>
                             <span aria-hidden='true'>–</span>
-                            <span class='sr-only'>Non proposé</span>
+                            <span class='sr-only'>{t.prices.notOffered}</span>
                           </>
                         )}
                       </td>
@@ -95,32 +98,26 @@ const homeRows = homeFormula30.map((item30, index) => {
             <ul class='package__list'>
               {homeRows.map((row) => (
                 <li class='package__item'>
-                  {row.name} <span class='package__price'>{formatPrice(row.price30)}</span>
+                  {row.name} <span class='package__price'>{price(row.price30)}</span>
                   {row.extra30 && <span class='package__extra-desc'>{row.extra30}</span>}
                 </li>
               ))}
             </ul>
           )
         }
-        <Button href={reservationLink} class='btn btn__regular'>Réserver</Button>
+        <Button href={reservationLink} class='btn btn__regular'>{t.prices.book}</Button>
       </div>
     </div>
   </div>
 </div>
 
 <div class='diploma'>
-  <p class='diploma__name diploma__name--fifty'>Diplôme 50m</p>
-  <p class='diploma__name diploma__name--ease'>Test d'aisance aquatique</p>
-  <p class='diploma__desc diploma__desc--fifty'>
-    Nager 50 mètres sans s'arrêter, avec une technique correcte. Demandé pour certaines écoles,
-    l'armée et le concours de professeur des écoles.
-  </p>
-  <p class='diploma__desc diploma__desc--ease'>
-    Savoir réagir après une chute dans l'eau. Demandé pour la voile, le surf et les stages
-    nautiques encadrés, comme l'UCPA.
-  </p>
+  <p class='diploma__name diploma__name--fifty'>{t.prices.diploma50}</p>
+  <p class='diploma__name diploma__name--ease'>{t.prices.diplomaEase}</p>
+  <p class='diploma__desc diploma__desc--fifty'>{t.prices.diploma50Desc}</p>
+  <p class='diploma__desc diploma__desc--ease'>{t.prices.diplomaEaseDesc}</p>
   <p class='diploma__price'>
-    <span class='package__price'>{formatPrice(diploma.price)}</span>
+    <span class='package__price'>{price(diploma.price)}</span>
   </p>
 </div>
 

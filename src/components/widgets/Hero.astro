@@ -7,6 +7,9 @@ import Waves from '@components/ui/shapes/Waves.astro';
 
 import { reservationLink } from '@assets/data/data.json';
 import { heroImages, heroImageOptions } from '@assets/data/hero';
+import { i18n } from '@i18n/index';
+
+const { locale, t, l } = i18n(Astro);
 
 interface Props {
   ariaLabel: string;
@@ -22,7 +25,7 @@ const nextSlides = await Promise.all(
       src: optimized.src,
       srcset: optimized.srcSet.attribute,
       sizes: '100vw',
-      alt: hero.alt,
+      alt: hero.alt[locale],
     };
   })
 );
@@ -33,7 +36,7 @@ const nextSlides = await Promise.all(
     <div class='hero__img-item active'>
       <Image
         src={heroImages[0].path}
-        alt={heroImages[0].alt}
+        alt={heroImages[0].alt[locale]}
         {...heroImageOptions}
         priority
       />
@@ -44,16 +47,16 @@ const nextSlides = await Promise.all(
   </div>
   <div class='hero__content'>
     <Title level='1' class='hero__title' data-aos='fade-down'>
-      Apprendre à nager<br /><span>c'est toute l'année !</span>
+      {t.hero.title}<br /><span>{t.hero.titleLine2}</span>
     </Title>
     <div class='hero__cta'>
       <Button
         class='btn btn__outline--inverted'
         data-aos='fade-right'
-        href='/contact'
-        aria-label='Contactez-nous'
+        href={l('/contact')}
+        aria-label={t.hero.contact}
       >
-        Contactez-nous
+        {t.hero.contact}
       </Button>
       <Button
         data-aos='fade-left'
@@ -62,11 +65,11 @@ const nextSlides = await Promise.all(
         class='hero-button btn btn__outline'
         newTab
       >
-        Je réserve mon cours
+        {t.hero.book}
       </Button>
     </div>
   </div>
-  <button type="button" class="hero__pause" aria-pressed="false" aria-label="Pause du diaporama">
+  <button type="button" class="hero__pause" aria-pressed="false" aria-label={t.hero.pause} data-label-pause={t.hero.pause} data-label-play={t.hero.play}>
     <svg class="hero__pause-icon hero__pause-icon--pause" viewBox="0 0 24 24" aria-hidden="true">
       <rect x="6" y="5" width="4" height="14" rx="1"></rect>
       <rect x="14" y="5" width="4" height="14" rx="1"></rect>
@@ -404,7 +407,7 @@ const nextSlides = await Promise.all(
       pause.setAttribute('aria-pressed', paused ? 'false' : 'true');
       pause.setAttribute(
         'aria-label',
-        paused ? 'Pause du diaporama' : 'Lecture du diaporama'
+        (paused ? pause.dataset.labelPause : pause.dataset.labelPlay) ?? ''
       );
       if (paused) {
         show((index + 1) % slides.length);

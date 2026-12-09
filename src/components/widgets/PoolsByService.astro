@@ -1,16 +1,19 @@
 ---
 import { Image } from 'astro:assets';
 import Title from '@components/ui/Title.astro';
-import poolsData from '@assets/data/pools.ts';
+import { getPools } from '@assets/data/pools.ts';
+import { i18n } from '@i18n/index';
 
 interface Props {
   serviceHref: string;
 }
 
 const { serviceHref } = Astro.props;
+const { locale, t, l } = i18n(Astro);
+const poolsData = getPools(locale);
 
 const matchingPools = poolsData.filter((pool) =>
-  pool.services.some((s) => s.href === serviceHref)
+  pool.services.some((s) => s.href === l(serviceHref))
 );
 ---
 
@@ -19,7 +22,7 @@ const matchingPools = poolsData.filter((pool) =>
     <section class="pools-by-service">
       <div class="container">
         <Title animate level="2" class="pools-by-service__title">
-          Disponible dans {matchingPools.length === 1 ? 'ce bassin' : `${matchingPools.length} bassins`}
+          {matchingPools.length === 1 ? t.poolsByService.oneTitle : t.poolsByService.manyTitle.replace('{n}', String(matchingPools.length))}
         </Title>
         <ul class="pools-by-service__list">
           {matchingPools.map((pool) => (

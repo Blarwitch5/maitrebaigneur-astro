@@ -1,12 +1,18 @@
+---
+import { i18n } from "@i18n/index";
+
+const { t } = i18n(Astro);
+---
+
 <button
   id="closeBtn"
   class="close-btn"
-  aria-label="Fermer le menu"
+  aria-label={t.ui.closeMenu}
 >
   <span class="close-btn__container">
     <span class="leftright"></span>
     <span class="rightleft"></span>
-    <span class="close">fermer</span>
+    <span class="close">{t.ui.close}</span>
   </span>
 </button>
 

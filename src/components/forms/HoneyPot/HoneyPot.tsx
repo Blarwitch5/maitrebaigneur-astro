@@ -1,9 +1,11 @@
 import type { UseFormRegister } from 'react-hook-form';
+import { useFormText } from '../FormText.tsx';
 
 const HoneyPot = ({ register }: { register: UseFormRegister<any> }) => {
+  const { t } = useFormText();
   return (
     <div className="visually-hidden" aria-hidden="true">
-      <label htmlFor="honeypot">Ne pas remplir ce champ</label>
+      <label htmlFor="honeypot">{t.honeypot}</label>
       <input
         type="text"
         id="honeypot"

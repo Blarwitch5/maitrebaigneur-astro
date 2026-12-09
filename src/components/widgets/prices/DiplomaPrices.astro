@@ -1,9 +1,12 @@
 ---
-import site from "@assets/data/prices.json";
+import { i18n } from "@i18n/index";
+import { getPrices } from "@assets/data/prices.ts";
 import Title from "@components/ui/Title.astro";
 import { formatPrice } from "@utils/formatPrice";
 
-const { prices } = site;
+const { locale } = i18n(Astro);
+const prices = getPrices(locale);
+const price = (value: number) => formatPrice(value, locale);
 const diploma = prices.diploma;
 ---
 
@@ -15,7 +18,7 @@ const diploma = prices.diploma;
       <ul class="package__list">
         <li class="package__item">
           {diploma.distance}
-          <span class="package__price">{formatPrice(diploma.price)}</span>
+          <span class="package__price">{price(diploma.price)}</span>
         </li>
       </ul>
     </div>

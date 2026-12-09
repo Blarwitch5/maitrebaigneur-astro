@@ -2,7 +2,14 @@
 import { Picture } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import Button from '@components/ui/Button.astro';
-import levels from '@assets/data/levels.ts';
+import { getLevels } from '@assets/data/levels.ts';
+import { reservationLink } from '@assets/data/data.json';
+import { i18n } from '@i18n/index';
+
+const { locale, t } = i18n(Astro);
+const levels = getLevels(locale);
+// Les noms des groupes restent en français (noms de marque) : balisés comme tels en anglais.
+const nameLang = locale === 'en' ? 'fr' : undefined;
 
 // Le parcours enfant est une progression : du petit bain au grand bain.
 // L'adulte n'en fait pas partie : il a sa propre carte, sous la frise.
@@ -10,7 +17,7 @@ const ADULT_SLUG = 'adulte';
 const kids = levels.filter((level) => level.slug !== ADULT_SLUG);
 const adult = levels.find((level) => level.slug === ADULT_SLUG);
 const ordered = adult ? [...kids, adult] : kids;
-const BOOKING_URL = 'https://maitrebaigneur.liberfit.fr/customportal/login';
+const BOOKING_URL = reservationLink;
 
 // Lignes de la colonne « frise » sur bureau : les deux repères, chaque groupe enfant, la carte adulte.
 const timelineRows = ordered.length + 2;
@@ -21,7 +28,7 @@ const timelineRows = ordered.length + 2;
     <span class="lv__fill"></span>
   </span>
 
-  <p class="lv__marker lv__marker--top" aria-hidden="true">Petit bain</p>
+  <p class="lv__marker lv__marker--top" aria-hidden="true">{t.levels.shallowEnd}</p>
 
   {
     ordered.map((level, index) => {
@@ -48,14 +55,14 @@ const timelineRows = ordered.length + 2;
                   <span class="lv__badge" aria-hidden="true">
                     <Icon name="swimmer" />
                   </span>
-                  <span class="lv__toggle-name">Vous êtes adulte ?</span>
+                  <span class="lv__toggle-name">{t.levels.adultQuestion}</span>
                   <span class="sr-only"> </span>
-                  <span class="lv__toggle-crit">Cours adulte, à tout âge</span>
+                  <span class="lv__toggle-crit">{t.levels.adultCrit}</span>
                 </>
               ) : (
                 <>
                   <span class="lv__node" aria-hidden="true" />
-                  <span class="lv__toggle-name">{level.name}</span>
+                  <span class="lv__toggle-name" lang={nameLang}>{level.name}</span>
                   <span class="sr-only">, </span>
                   <span class="lv__toggle-crit">{level.criterion}</span>
                 </>
@@ -68,11 +75,11 @@ const timelineRows = ordered.length + 2;
             <div class="lv__head">
               <p class="lv__step">
                 {isAdult
-                  ? 'Cours adulte'
-                  : `Étape ${index + 1} sur ${kids.length} du parcours enfant`}
+                  ? t.levels.adultStep
+                  : t.levels.step.replace('{n}', String(index + 1)).replace('{total}', String(kids.length))}
               </p>
               {/* Le nom est déjà annoncé par le bouton : ici, c'est un rappel visuel sur bureau. */}
-              <p class="lv__name" aria-hidden="true">
+              <p class="lv__name" aria-hidden="true" lang={isAdult ? undefined : nameLang}>
                 {level.name}
               </p>
               {level.age && <p class="lv__age">{level.age}</p>}
@@ -94,7 +101,7 @@ const timelineRows = ordered.length + 2;
                     <span class="lv__goal-icon" aria-hidden="true">
                       <Icon name="check" />
                     </span>
-                    Prérequis
+                    {t.levels.prerequisites}
                   </h4>
                   <ul class="lv__goal-list" aria-labelledby={`${level.slug}-pre`}>
                     {level.prerequisites.map((item) => (
@@ -109,7 +116,7 @@ const timelineRows = ordered.length + 2;
                     <span class="lv__goal-icon" aria-hidden="true">
                       <Icon name="flags" />
                     </span>
-                    Objectifs
+                    {t.levels.objectives}
                   </h4>
                   <ul class="lv__goal-list" aria-labelledby={`${level.slug}-obj`}>
                     {level.objectives.map((item) => (
@@ -133,7 +140,11 @@ const timelineRows = ordered.length + 2;
 
               <div class="lv__overlay">
                 {level.quote ? (
+                  locale === 'en' ? (
+                  <p class="lv__desc lv__desc--quote">“{level.quote}”</p>
+                ) : (
                   <p class="lv__desc lv__desc--quote">«&nbsp;{level.quote}&nbsp;»</p>
+                )
                 ) : (
                   <p class="lv__desc">{level.desc}</p>
                 )}
@@ -145,19 +156,19 @@ const timelineRows = ordered.length + 2;
                 class:list={['btn', 'btn__regular']}
                 href={BOOKING_URL}
                 newTab
-                aria-label="Réserver une séance (ouvre un nouvel onglet)"
+                aria-label={t.levels.bookLabel}
               >
-                Réserver une séance
+                {t.levels.book}
               </Button>
               <Button class:list={['btn', 'btn__outline']} href="#tarifs">
-                Voir les tarifs
+                {t.levels.seePrices}
               </Button>
             </div>
           </div>
         </div>
         {index === kids.length - 1 && (
           <p class="lv__marker lv__marker--bottom" aria-hidden="true">
-            Grand bain
+            {t.levels.deepEnd}
           </p>
         )}
         </>

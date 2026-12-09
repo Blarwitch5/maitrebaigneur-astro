@@ -1,13 +1,20 @@
-const euro = new Intl.NumberFormat('fr-FR', {
+const options: Intl.NumberFormatOptions = {
   style: 'currency',
   currency: 'EUR',
   minimumFractionDigits: 0,
   maximumFractionDigits: 2,
-});
+};
+const euro = {
+  fr: new Intl.NumberFormat('fr-FR', options),
+  en: new Intl.NumberFormat('en-GB', options),
+};
 
-/** Formate un montant en euros selon l'usage français : « 20 € », « 16,70 € » (espace insécable). */
-export function formatPrice(value: number): string {
-  return euro.format(value);
+/**
+ * Formate un montant en euros selon la langue :
+ * français « 20 € », « 16,70 € » (espace insécable), anglais « €20 », « €16.70 ».
+ */
+export function formatPrice(value: number, locale: 'fr' | 'en' = 'fr'): string {
+  return euro[locale].format(value);
 }
 
 /** Pourcentage d'économie arrondi d'un prix par rapport à un prix de référence. */

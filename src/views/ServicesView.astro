@@ -1,0 +1,47 @@
+---
+// Page « Nos prestations », partagée entre /prestations et /en/services.
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Main from '@components/Main.astro';
+import Header from '@components/Header.astro';
+import Footer from '@components/Footer.astro';
+import PageTitle from '@components/header/PageTitle.astro';
+import SkipToContent from '@components/ui/SkipToContent.astro';
+
+import Services from '@components/widgets/Services.astro';
+import Title from '@components/ui/Title.astro';
+
+import fallback from '@assets/images/bandeaux/bandeau-pieds-dans-l-eau-piscine.jpg';
+import { i18n } from '@i18n/index';
+
+const { t } = i18n(Astro);
+const copy = t.servicesPage;
+
+const page = {
+  metaTitle: copy.metaTitle,
+  description: copy.description,
+  title: copy.title,
+
+  image: {
+    path: fallback,
+    alt: t.pageImages.feetInWater,
+  },
+};
+---
+
+<BaseLayout title={page.metaTitle} description={page.description}>
+  <SkipToContent />
+  <Header />
+  <PageTitle pageTitle={page.title} pageImagePath={page.image.path} pageImageAlt={page.image.alt} />
+
+  <Main>
+    <section class='services' aria-label={copy.sectionLabel}>
+      <div class='container'>
+        <Title level='2' animate>{copy.heading}</Title>
+        <p>{copy.p1}</p>
+        <p>{copy.p2}</p>
+        <Services />
+      </div>
+    </section>
+  </Main>
+  <Footer />
+</BaseLayout>

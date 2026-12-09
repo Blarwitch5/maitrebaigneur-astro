@@ -1,15 +1,18 @@
 ---
 import { Image } from 'astro:assets';
 
-import poolsData from '@assets/data/pools.ts';
+import { getPools } from '@assets/data/pools.ts';
+import { i18n } from '@i18n/index';
 
 interface Props {
   variant?: 'on-primary' | 'on-light';
+  /** Slugs des bassins à ne pas afficher (ex. 'domicile'). */
   exclude?: string[];
 }
 
 const { variant = 'on-primary', exclude = [] } = Astro.props;
-const pools = poolsData.filter((pool) => !exclude.includes(pool.name));
+const { locale } = i18n(Astro);
+const pools = getPools(locale).filter((pool) => !exclude.includes(pool.slug));
 ---
 
 <div class:list={['pool-list', variant]}>

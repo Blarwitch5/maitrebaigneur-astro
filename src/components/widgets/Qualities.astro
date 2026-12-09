@@ -1,29 +1,16 @@
 ---
 import { Icon } from "astro-icon/components";
 import Title from "@components/ui/Title.astro";
+import { i18n } from "@i18n/index";
 
-const qualities = [
-  {
-    name: "Collaboration",
-    txt: "Maître-Baigneur est une société, offrant une variété d'activités aquatiques pour tous. Ensemble, nous nous engageons à créer des expériences mémorables et adaptées à chaque participant.",
-    icon: "collaboration",
-  },
-  {
-    name: "Pédagogie",
-    txt: "Nos maîtres-nageurs partagent des valeurs pédagogiques communes, garantissant cohérence et harmonisation dans l'enseignement. Nous visons l'excellence pour satisfaire les besoins de chacun de nos clients.",
-    icon: "pedagogy",
-  },
-  {
-    name: "Sécurité",
-    txt: "Chaque maître-nageur est diplômé d'État et régulièrement formé aux premiers secours, assurant ainsi sécurité et compétence lors de nos activités aquatiques.",
-    icon: "safety",
-  },
-];
+const { t } = i18n(Astro);
+const icons = ["collaboration", "pedagogy", "safety"];
+const qualities = t.qualities.items.map((item, index) => ({ ...item, icon: icons[index] }));
 ---
 
 <div class="container">
   <Title level="2" class="qualities__title" data-aos="zoom-in">
-    Pourquoi apprendre à nager avec Maître-Baigneur ?
+    {t.qualities.title}
   </Title>
   <ul class="qualities__list">
     {

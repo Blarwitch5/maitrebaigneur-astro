@@ -1,22 +1,22 @@
 import data from '../../assets/data/data.json';
-const  reservationLink  = data.reservationLink;
+import { useFormText } from './FormText.tsx';
+
+const reservationLink = data.reservationLink;
 
 const BabySwimmerForm = () => {
+  const { t } = useFormText();
   return (
     <fieldset className="form__section no-inputs" id="baby">
-      <legend>Cours bébé nageur</legend>
+      <legend>{t.babyLegend}</legend>
 
-      <p>
-        Pour vous inscrire aux cours de bébé nageur, utilisez notre nouveau
-        système de réservation en ligne.
-      </p>
+      <p>{t.babyText}</p>
       <a
         className="btn btn__regular"
         target="_blank"
         href={reservationLink}
         rel="noopener noreferrer"
       >
-        Je réserve maintenant
+        {t.bookNow}
       </a>
     </fieldset>
   );

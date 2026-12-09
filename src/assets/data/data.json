@@ -3,19 +3,28 @@
     "primary": [
       {
         "href": "/prestations/cours-de-natation",
-        "name": "Cours de natation",
+        "name": {
+          "fr": "Cours de natation",
+          "en": "Swimming lessons"
+        },
         "classes": "with-icon icon-swimmer",
         "responsive": "hidden-md"
       },
       {
         "href": "/prestations/cours-bebe-nageur",
-        "name": "Cours bébé nageur",
+        "name": {
+          "fr": "Cours bébé nageur",
+          "en": "Baby swimming"
+        },
         "classes": "with-icon icon-baby",
         "responsive": " hidden-md"
       },
       {
         "href": "/tarifs",
-        "name": "Tarifs",
+        "name": {
+          "fr": "Tarifs",
+          "en": "Prices"
+        },
         "classes": "btn btn__outline",
         "responsive": "hidden-md"
       }
@@ -23,91 +32,197 @@
     "secondary": [
       {
         "href": "/prestations/cours-de-natation",
-        "name": "Cours de natation",
+        "name": {
+          "fr": "Cours de natation",
+          "en": "Swimming lessons"
+        },
         "icon": "swimmer"
       },
       {
         "href": "/prestations/cours-bebe-nageur",
-        "name": "Cours bébé nageur",
+        "name": {
+          "fr": "Cours bébé nageur",
+          "en": "Baby swimming"
+        },
         "icon": "baby"
       },
       {
         "href": "/prestations/aquaversaire",
-        "name": "Aquaversaire",
+        "name": {
+          "fr": "Aquaversaire",
+          "en": "Pool birthday party"
+        },
         "icon": "aquaversaire"
       },
       {
         "href": "/prestations/evenement-securite",
-        "name": "Événements & Sécurité",
+        "name": {
+          "fr": "Événements et sécurité aquatique",
+          "en": "Events and water safety"
+        },
         "icon": "event"
       },
       {
         "href": "/bassins",
-        "name": "Nos bassins d'apprentissage",
+        "name": {
+          "fr": "Nos bassins d'apprentissage",
+          "en": "Our pools"
+        },
         "children": [
           {
             "href": "/bassins/kabanon",
-            "name": "Kabanon des écuries de l'aube"
+            "name": {
+              "fr": "Kabanon des Écuries de l'Aube",
+              "en": "Kabanon des Écuries de l'Aube"
+            }
           },
-          { "href": "/bassins/aquabecool", "name": "Aquabecool" },
+          {
+            "href": "/bassins/aquabecool",
+            "name": {
+              "fr": "Aquabecool",
+              "en": "Aquabecool"
+            }
+          },
           {
             "href": "/bassins/les-terrasses-du-sun",
-            "name": "Les Terrasses du Sun"
+            "name": {
+              "fr": "Les Terrasses du Sun",
+              "en": "Les Terrasses du Sun"
+            }
           },
           {
             "href": "/bassins/le-carre-d-o",
-            "name": "Le Carré d'Ô"
+            "name": {
+              "fr": "Le Carré d'Ô",
+              "en": "Le Carré d'Ô"
+            }
           },
-          { "href": "/bassins/kinemouv", "name": "Kinémouv'" },
-          { "href": "/bassins/le-grain-de-beaute", "name": "Le Grain de Beauté" },
-          { "href": "/bassins/saint-maximin-ete", "name": "Saint-Maximin été" },
+          {
+            "href": "/bassins/kinemouv",
+            "name": {
+              "fr": "Kinémouv'",
+              "en": "Kinémouv'"
+            }
+          },
+          {
+            "href": "/bassins/le-grain-de-beaute",
+            "name": {
+              "fr": "Le Grain de Beauté",
+              "en": "Le Grain de Beauté"
+            }
+          },
+          {
+            "href": "/bassins/saint-maximin-ete",
+            "name": {
+              "fr": "Saint-Maximin été",
+              "en": "Saint-Maximin (summer)"
+            }
+          },
           {
             "href": "/bassins/saint-maximin-balneo",
-            "name": "Saint-Maximin Balnéo"
+            "name": {
+              "fr": "Saint-Maximin Balnéo",
+              "en": "Saint-Maximin Balnéo"
+            }
           },
-          { "href": "/bassins/country-club-aixois", "name": "Country Club Aixois" },
-
-          { "href": "/bassins/domicile", "name": "Domicile" },
-          { "href": "/bassins", "name": "Tous les bassins" }
+          {
+            "href": "/bassins/country-club-aixois",
+            "name": {
+              "fr": "Country Club Aixois",
+              "en": "Country Club Aixois"
+            }
+          },
+          {
+            "href": "/bassins/domicile",
+            "name": {
+              "fr": "Domicile",
+              "en": "At your home"
+            }
+          },
+          {
+            "href": "/bassins",
+            "name": {
+              "fr": "Tous les bassins",
+              "en": "All pools"
+            }
+          }
         ],
         "icon": "pool"
       },
       {
         "href": "/qui-sommes-nous",
-        "name": "Qui sommes-nous ?",
+        "name": {
+          "fr": "Qui sommes-nous ?",
+          "en": "About us"
+        },
         "icon": "about"
       },
-      { "href": "/tarifs", "name": "Tarifs", "icon": "credit-card" },
-      { "href": "/faq", "name": "FAQ", "icon": "faq" },
-      { "href": "/contact", "name": "Nous contacter", "icon": "contact" },
+      {
+        "href": "/tarifs",
+        "name": {
+          "fr": "Tarifs",
+          "en": "Prices"
+        },
+        "icon": "credit-card"
+      },
+      {
+        "href": "/faq",
+        "name": {
+          "fr": "FAQ",
+          "en": "FAQ"
+        },
+        "icon": "faq"
+      },
+      {
+        "href": "/contact",
+        "name": {
+          "fr": "Nous contacter",
+          "en": "Contact us"
+        },
+        "icon": "contact"
+      },
       {
         "href": "https://maitrebaigneur.liberfit.fr/customportal/login",
-        "name": "Réservation",
+        "name": {
+          "fr": "Réservation",
+          "en": "Book online"
+        },
         "inNewTab": true,
         "icon": "calendar"
       }
     ],
-
     "footerMenu": [
       {
         "href": "https://maitrebaigneur.liberfit.fr/customportal/login",
-        "name": "Réserver un cours",
+        "name": {
+          "fr": "Réserver un cours",
+          "en": "Book a lesson"
+        },
         "inNewTab": true,
         "classes": "btn"
       },
       {
         "href": "/tarifs",
-        "name": "Tarifs",
+        "name": {
+          "fr": "Tarifs",
+          "en": "Prices"
+        },
         "classes": "btn"
       },
       {
         "href": "/contact",
-        "name": "Contactez-nous",
+        "name": {
+          "fr": "Contactez-nous",
+          "en": "Contact us"
+        },
         "classes": "btn"
       },
       {
         "href": "/faq",
-        "name": "FAQ",
+        "name": {
+          "fr": "FAQ",
+          "en": "FAQ"
+        },
         "classes": "btn"
       }
     ]

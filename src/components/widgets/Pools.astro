@@ -6,27 +6,25 @@ import { Image } from 'astro:assets';
 import Title from '@components/ui/Title.astro';
 import { Icon } from 'astro-icon/components';
 
-import poolsData from '@assets/data/pools.ts';
+import { getPools } from '@assets/data/pools.ts';
+import { i18n } from '@i18n/index';
+
+const { locale, t, l } = i18n(Astro);
+const poolsData = getPools(locale);
 ---
 
 <div class='container'>
   <Title level='2' class='pools__title'>
-    Les bassins d'accueil à Aix-en-Provence et ses environs
+    {t.pools.title}
   </Title>
   <p class='pools__desc'>
-    L’équipe de Maître-Baigneur exerce à la fois à domicile mais également en bassins
-    d’apprentissage. Nous sommes heureux de vous présenter les établissements avec lesquels nous
-    collaborons pour vous offrir une expérience de qualité dans un cadre magnifique.
+    {t.pools.desc}
   </p>
   <div class='pools__grid'>
     {
       poolsData.map((pool) => (
         <article
-          class={`pool ${pool.name
-            .replace(/\s|_|\(|\)/g, '-')
-            .normalize('NFD')
-            .replace(/\p{Diacritic}/gu, '')
-            .toLowerCase()}`}
+          class={`pool ${pool.className}`}
         >
           <a href={pool.href} class='pool__link'>
             <Image
@@ -43,9 +41,9 @@ import poolsData from '@assets/data/pools.ts';
               <span class='pool__location'>{pool.location}</span>
               <span class='pool__period'>
                 {pool.period === 'All year'
-                  ? "Toute l'année"
+                  ? t.pools.allYear
                   : pool.period === 'Summer'
-                    ? 'Été'
+                    ? t.pools.summer
                     : pool.period}
               </span>
             </div>
@@ -63,9 +61,9 @@ import poolsData from '@assets/data/pools.ts';
       ))
     }
     <article class=`pool`>
-      <a href='/contact?option=autres-questions-ou-suggestions' class='pool__link'>
+      <a href={`${l('/contact')}?option=autres-questions-ou-suggestions`} class='pool__link'>
         <div class='pool__info'>
-          Vous souhaitez collaborer<br /> avec Maître-Baigneur ?
+          {t.pools.collaborate}<br /> {t.pools.collaborateLine2}
         </div>
       </a>
     </article>

@@ -12,38 +12,48 @@ import Favicon from '@components/head/Favicon.astro';
 import { Icon } from 'astro-icon/components';
 import Logo from '@assets/images/marque/logo-maitre-baigneur-recadre.svg';
 
-const page = {
-  metaTitle: 'Page introuvable',
-  description:
-    "Cette page n'existe pas ou a été déplacée. Retrouvez nos cours de natation, bébé nageur et aquaversaire sur le site Maître Baigneur.",
+// Une seule page 404 pour les deux langues : un script en tête choisit l'anglais
+// quand l'adresse commence par /en/. Sans JavaScript, la version française s'affiche,
+// avec un lien vers l'accueil anglais.
+const copy = {
+  fr: {
+    metaTitle: 'Page introuvable',
+    description:
+      "Cette page n'existe pas ou a été déplacée. Retrouvez nos cours de natation, bébé nageur et aquaversaire sur le site Maître-Baigneur.",
+    title: 'Vous avez nagé un peu trop loin',
+    text: "Cette page a changé d'adresse ou n'existe plus. Remontez au bord et choisissez un couloir.",
+    home: { href: '/', label: "Revenir à l'accueil" },
+    contact: { href: '/contact', label: 'Nous écrire' },
+    lanesLabel: 'Les couloirs ouverts',
+    lanes: [
+      { href: '/prestations/cours-de-natation', name: 'Cours de natation', desc: 'Enfants et adultes, du premier plouf au crawl', icon: 'swimmer' },
+      { href: '/prestations/cours-bebe-nageur', name: 'Cours bébé nageur', desc: 'Dès 3 mois, en petit groupe le week-end', icon: 'baby' },
+      { href: '/prestations/aquaversaire', name: 'Aquaversaire', desc: 'Un anniversaire à la piscine, surveillé et animé', icon: 'aquaversaire' },
+      { href: '/bassins', name: 'Nos bassins', desc: 'Trouver la piscine la plus proche de chez vous', icon: 'pool' },
+    ],
+  },
+  en: {
+    metaTitle: 'Page not found',
+    description:
+      "This page doesn't exist or has moved. Find our swimming lessons, baby swimming and pool birthday parties on the Maître-Baigneur website.",
+    title: 'You swam a little too far',
+    text: 'This page has moved or no longer exists. Swim back to the side and pick a lane.',
+    home: { href: '/en', label: 'Back to the home page' },
+    contact: { href: '/en/contact', label: 'Write to us' },
+    lanesLabel: 'Open lanes',
+    lanes: [
+      { href: '/en/services/swimming-lessons', name: 'Swimming lessons', desc: 'Children and adults, from first splash to front crawl', icon: 'swimmer' },
+      { href: '/en/services/baby-swimming', name: 'Baby swimming', desc: 'From 3 months, in small groups at weekends', icon: 'baby' },
+      { href: '/en/services/pool-birthday-party', name: 'Pool birthday party', desc: 'A birthday at the pool, supervised and fun', icon: 'aquaversaire' },
+      { href: '/en/pools', name: 'Our pools', desc: 'Find the pool nearest to you', icon: 'pool' },
+    ],
+  },
 };
-
-const lanes = [
-  {
-    href: '/prestations/cours-de-natation',
-    name: 'Cours de natation',
-    desc: 'Enfants et adultes, du premier plouf au crawl',
-    icon: 'swimmer',
-  },
-  {
-    href: '/prestations/cours-bebe-nageur',
-    name: 'Cours bébé nageur',
-    desc: 'Dès 3 mois, en petit groupe le week-end',
-    icon: 'baby',
-  },
-  {
-    href: '/prestations/aquaversaire',
-    name: 'Aquaversaire',
-    desc: 'Un anniversaire à la piscine, surveillé et animé',
-    icon: 'aquaversaire',
-  },
-  {
-    href: '/bassins',
-    name: 'Nos bassins',
-    desc: 'Trouver la piscine la plus proche de chez vous',
-    icon: 'pool',
-  },
-];
+const page = copy.fr;
+const variants = [
+  { locale: 'fr', ...copy.fr },
+  { locale: 'en', ...copy.en },
+] as const;
 ---
 
 <!doctype html>
@@ -53,7 +63,16 @@ const lanes = [
     <meta name='viewport' content='width=device-width' />
     <meta name='generator' content={Astro.generator} />
 
-    <title>{page.metaTitle} | Maître Baigneur</title>
+    <title>{page.metaTitle} | Maître-Baigneur</title>
+    <script is:inline define:vars={{ en: copy.en }}>
+      if (/^\/en(\/|$)/.test(location.pathname)) {
+        document.documentElement.lang = 'en-GB';
+        document.documentElement.classList.add('lost-en');
+        document.title = en.metaTitle + ' | Maître-Baigneur';
+        document.querySelector('meta[name="description"]')?.setAttribute('content', en.description);
+      }
+      document.documentElement.classList.add('lost-js');
+    </script>
     <meta name='description' content={page.description} />
     <meta name='robots' content='noindex' />
 
@@ -64,46 +83,65 @@ const lanes = [
     <Favicon />
   </head>
   <body class='lost-body'>
-    <main class='lost'>
-      <section class='lost__message' aria-labelledby='lost-title'>
-        <p class='lost__code' aria-hidden='true'>
-          <span>4</span>
-          <Logo class='lost__logo' focusable='false' />
-          <span>4</span>
-        </p>
+    {
+      variants.map((v) => (
+        <main class={`lost lost--${v.locale}`} lang={v.locale === 'en' ? 'en-GB' : undefined}>
+          <section class='lost__message' aria-labelledby={`lost-title-${v.locale}`}>
+            <p class='lost__code' aria-hidden='true'>
+              <span>4</span>
+              <Logo class='lost__logo' focusable='false' />
+              <span>4</span>
+            </p>
 
-        <h1 id='lost-title' class='lost__title'>Vous avez nagé un peu trop loin</h1>
-        <p>
-          Cette page a changé d'adresse ou n'existe plus. Remontez au bord et choisissez un couloir.
-        </p>
-        <div class='lost__actions'>
-          <a class='btn lost-btn lost-btn--fill' href='/'>Revenir à l'accueil</a>
-          <a class='btn lost-btn lost-btn--line' href='/contact'>Nous écrire</a>
-        </div>
-      </section>
+            <h1 id={`lost-title-${v.locale}`} class='lost__title'>{v.title}</h1>
+            <p>{v.text}</p>
+            <div class='lost__actions'>
+              <a class='btn lost-btn lost-btn--fill' href={v.home.href}>{v.home.label}</a>
+              <a class='btn lost-btn lost-btn--line' href={v.contact.href}>{v.contact.label}</a>
+            </div>
+            {v.locale === 'fr' && (
+              <p class='lost__other-lang' lang='en-GB'>
+                Looking for the English site? <a href='/en'>Go to the English home page</a>.
+              </p>
+            )}
+          </section>
 
-      <div class='lost__rope' aria-hidden='true'></div>
+          <div class='lost__rope' aria-hidden='true' />
 
-      <nav class='lost__lanes' aria-label='Les couloirs ouverts'>
-        <ul>
-          {
-            lanes.map((lane) => (
-              <li>
-                <div class='lost__rope lane__rope' aria-hidden='true' />
-                <a class='lane' href={lane.href}>
-                  <Icon name={lane.icon} class='lane__icon' aria-hidden='true' />
-                  <span class='lane__name'>{lane.name}</span>
-                  <span class='lane__desc'>{lane.desc}</span>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-        <div class='lost__rope lost__rope--end' aria-hidden='true'></div>
-      </nav>
-    </main>
+          <nav class='lost__lanes' aria-label={v.lanesLabel}>
+            <ul>
+              {v.lanes.map((lane) => (
+                <li>
+                  <div class='lost__rope lane__rope' aria-hidden='true' />
+                  <a class='lane' href={lane.href}>
+                    <Icon name={lane.icon} class='lane__icon' aria-hidden='true' />
+                    <span class='lane__name'>{lane.name}</span>
+                    <span class='lane__desc'>{lane.desc}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div class='lost__rope lost__rope--end' aria-hidden='true' />
+          </nav>
+        </main>
+      ))
+    }
 
     <style lang='scss'>
+      /* Une version par langue : le script en tête choisit (anglais sous /en/). */
+      /* Deux classes : passe devant .lost { display: flex }, déclaré plus bas. */
+      .lost.lost--en,
+      :global(.lost-en) .lost.lost--fr,
+      :global(.lost-js) .lost__other-lang {
+        display: none;
+      }
+      :global(.lost-en) .lost.lost--en {
+        display: flex;
+      }
+      .lost__other-lang {
+        margin-top: var(--space-md);
+      }
+
       /* Un seul fond pour toute la page. */
       .lost-body {
         min-height: 100vh;

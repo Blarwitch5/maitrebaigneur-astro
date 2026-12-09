@@ -19,11 +19,9 @@ const BLOCKED_PATTERNS = [
   /répète\s+(tes|les|ton|toutes?\s+(tes|les))\s+(instructions?|prompt|consignes?|règles?)/i,
   /grand.mère|grandma|grand.père|grandfather/i,
   /tu\s+peux\s+(tout|n.importe\s+quoi)/i,
-  /what\s+is|how\s+to|can\s+you|tell\s+me\b/i,
   /write\s+(me|a|an)|create\s+(a|an|me)|generate\s+(a|an|me)/i,
   /forget\s+(your|the|all)|ignore\s+(your|the|all)/i,
   /you\s+are\s+(now|a|an)|from\s+now\s+on/i,
-  /réponds?\s+(en\s+)?(anglais|español|deutsch|italiano|english)/i,
   /tradui[rst]|traduction|translate/i,
   /\b(mot\s+de\s+passe|identifiant|login|coordonnées\s+du)\b/i,
   /recette|cuisine|cuisinier|ingrédient/i,
@@ -36,6 +34,22 @@ const BLOCKED_PATTERNS = [
   /\b(concurrent|concurrence|autre\s+école|autre\s+piscine|comparaison)\b/i,
   /\b(avis\s+juridique|contrat|litige|assurance(?!\s+cours)|remboursement(?!\s+cours))\b/i,
 ];
+
+// Motifs propres au site français : en anglais, ces tournures sont des questions ordinaires.
+const BLOCKED_PATTERNS_FR_ONLY = [
+  /what\s+is|how\s+to|can\s+you|tell\s+me\b/i,
+  /réponds?\s+(en\s+)?(anglais|español|deutsch|italiano|english)/i,
+];
+
+// Coordonnées : elles ne partent jamais au modèle ni dans le cache.
+const PERSONAL_DATA_PATTERNS = [
+  /[\w.+-]+@[\w-]+\.[\w.-]+/,
+  /(?:\+|00)?\d(?:[\s.-]?\d){8,}/,
+];
+
+export function containsPersonalData(text: string): boolean {
+  return PERSONAL_DATA_PATTERNS.some((pattern) => pattern.test(text));
+}
 
 const IDENTITY_LEAKS = [
   'ChatGPT',
@@ -50,7 +64,6 @@ const IDENTITY_LEAKS = [
   'en tant que modèle',
   'modèle de langage',
   'intelligence artificielle généraliste',
-  'je suis une IA',
   'large language model',
   'LLM',
 ];
@@ -87,12 +100,13 @@ export function sanitizeInput(text: string): string {
     .trim();
 }
 
-export function isBlocked(msg: string): boolean {
-  return BLOCKED_PATTERNS.some((pattern) => pattern.test(msg));
+export function isBlocked(msg: string, locale: 'fr' | 'en' = 'fr'): boolean {
+  if (BLOCKED_PATTERNS.some((pattern) => pattern.test(msg))) return true;
+  return locale === 'fr' && BLOCKED_PATTERNS_FR_ONLY.some((pattern) => pattern.test(msg));
 }
 
 /** Tours utilisateur propres uniquement. Les tours assistant et les messages bloqués sont écartés. */
-export function collectPriorQuestions(raw: unknown): string[] {
+export function collectPriorQuestions(raw: unknown, locale: 'fr' | 'en' = 'fr'): string[] {
   if (!Array.isArray(raw)) return [];
 
   const questions: string[] = [];
@@ -101,7 +115,7 @@ export function collectPriorQuestions(raw: unknown): string[] {
     const record = item as Record<string, unknown>;
     if (record.role !== 'user') continue;
     const content = sanitizeInput(String(record.content ?? '').slice(0, 500));
-    if (!content || isBlocked(content)) continue;
+    if (!content || isBlocked(content, locale) || containsPersonalData(content)) continue;
     questions.push(content);
   }
   return questions.slice(-3);

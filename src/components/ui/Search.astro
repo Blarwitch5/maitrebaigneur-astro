@@ -1,14 +1,20 @@
+---
+import { i18n } from "@i18n/index";
+
+const { t } = i18n(Astro);
+---
+
 <form class="search" role="search">
-  <label for="search-field" class="sr-only">Rechercher dans la FAQ :</label>
+  <label for="search-field" class="sr-only">{t.search.label}</label>
   <input
     type="search"
     id="search-field"
     name="search"
-    placeholder="Rechercher une question..."
+    placeholder={t.search.placeholder}
     autocomplete="off"
   />
-  <button type="button" id="clear-button" aria-label="Effacer la recherche">
-    <span class="sr-only">Effacer</span>
+  <button type="button" id="clear-button" aria-label={t.search.clear}>
+    <span class="sr-only">{t.search.clearShort}</span>
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
       <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18 18 6M6 6l12 12"/>
     </svg>
@@ -16,7 +22,7 @@
 </form>
 
 <div id="no-results-message" aria-live="polite" aria-atomic="true" style="display:none">
-  Désolé, il n'y a pas de résultat pour cette recherche.
+  {t.search.noResults}
 </div>
 
 <style lang="scss">

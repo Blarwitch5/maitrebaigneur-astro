@@ -1,18 +1,21 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 
 import SubmitBtn from './SubmitBtn.tsx';
 import HoneyPot from '@components/forms/HoneyPot/HoneyPot.tsx';
 import SubmissionStatusModal from '@components/forms/SubmissionStatusModal/SubmissionStatusModal.tsx';
-import { surveillanceSchema } from './schema.ts';
+import { makeSchemas, type Schemas } from './schema.ts';
+import { languageField, useFormText } from './FormText.tsx';
 import { FORMCARRY_ENDPOINTS, hasFormEndpoint, submitIfHuman } from '../../utils/formcarry.ts';
 
-type SurveillanceInput = z.input<typeof surveillanceSchema>;
-type SurveillanceOutput = z.output<typeof surveillanceSchema>;
+type SurveillanceInput = z.input<Schemas['surveillance']>;
+type SurveillanceOutput = z.output<Schemas['surveillance']>;
 
 const SurveillanceForm = () => {
+  const { locale, t, legalHref } = useFormText();
+  const schema = useMemo(() => makeSchemas(t.errors).surveillance, [t]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isSubmissionSuccessful, setIsSubmissionSuccessful] = useState(false);
 
@@ -22,7 +25,7 @@ const SurveillanceForm = () => {
     formState: { errors, isSubmitting },
     reset,
   } = useForm<SurveillanceInput, unknown, SurveillanceOutput>({
-    resolver: zodResolver(surveillanceSchema),
+    resolver: zodResolver(schema),
     defaultValues: {
       name: '',
       firstName: '',
@@ -35,7 +38,10 @@ const SurveillanceForm = () => {
   });
 
   const onSubmit = async (data: SurveillanceOutput) => {
-    const status = await submitIfHuman(FORMCARRY_ENDPOINTS.EVENT, data);
+    const status = await submitIfHuman(FORMCARRY_ENDPOINTS.EVENT, {
+      ...data,
+      ...languageField(locale),
+    });
     setIsSubmissionSuccessful(status !== 'failed');
     if (status !== 'failed') reset();
     setIsModalOpen(true);
@@ -48,7 +54,7 @@ const SurveillanceForm = () => {
   if (!hasFormEndpoint('EVENT')) {
     return (
       <div className="error-message">
-        <p>Configuration des endpoints FormCarry manquante. Veuillez contacter l'administrateur.</p>
+        <p>{t.missingEndpoint}</p>
       </div>
     );
   }
@@ -62,11 +68,11 @@ const SurveillanceForm = () => {
         autoComplete="on"
       >
         <fieldset className="form__section" id="events">
-          <legend id="surveillance-legend">Contact pour de la surveillance</legend>
+          <legend id="surveillance-legend">{t.eventLegend}</legend>
 
           <div className={`form__field ${errors.name ? 'error' : ''}`}>
             <label htmlFor="name">
-              Nom <span className="required">*</span>
+              {t.name} <span className="required">*</span>
             </label>
             <input
               id="name"
@@ -86,7 +92,7 @@ const SurveillanceForm = () => {
 
           <div className={`form__field ${errors.firstName ? 'error' : ''}`}>
             <label htmlFor="firstName">
-              Prénom <span className="required">*</span>
+              {t.firstName} <span className="required">*</span>
             </label>
             <input
               id="firstName"
@@ -106,7 +112,7 @@ const SurveillanceForm = () => {
 
           <div className={`form__field ${errors.tel ? 'error' : ''}`}>
             <label htmlFor="tel">
-              Numéro de téléphone <span className="required">*</span>
+              {t.tel} <span className="required">*</span>
             </label>
             <input
               id="tel"
@@ -118,7 +124,7 @@ const SurveillanceForm = () => {
               {...register('tel')}
               autoComplete="tel"
             />
-            <small id="tel-hint">Exemple : 06 12 12 12 12 ou +33 6 12 12 12 12</small>
+            <small id="tel-hint">{t.telHint}</small>
             {errors?.tel?.message && (
               <p id="tel-error" className="error-message" role="alert">
                 {errors.tel.message}
@@ -128,7 +134,7 @@ const SurveillanceForm = () => {
 
           <div className={`form__field ${errors.email ? 'error' : ''}`}>
             <label htmlFor="email">
-              Adresse mail <span className="required">*</span>
+              {t.email} <span className="required">*</span>
             </label>
             <input
               id="email"
@@ -149,8 +155,7 @@ const SurveillanceForm = () => {
 
           <div className={`form__field col-100 ${errors.info ? 'error' : ''}`}>
             <label htmlFor="info">
-              Où ? Quand ? Et combien de personnes ? Quel type d'événement ?{' '}
-              <span className="required">*</span>
+              {t.eventMessage} <span className="required">*</span>
             </label>
             <textarea
               id="info"
@@ -161,9 +166,7 @@ const SurveillanceForm = () => {
               {...register('info')}
               autoComplete="off"
             />
-            <small id="info-hint">
-              Exemple: Je souhaite organiser un aquaversaire à Aix le 01/01/23 pour 10 enfants…
-            </small>
+            <small id="info-hint">{t.eventHint}</small>
             {errors?.info?.message && (
               <p id="info-error" className="error-message" role="alert">
                 {errors.info.message}
@@ -184,9 +187,8 @@ const SurveillanceForm = () => {
                 {...register('rgpd')}
               />
               <label htmlFor="rgpd" className="rgpd-label">
-                En soumettant ce formulaire, j'accepte que les informations saisies dans ce
-                formulaire soient utilisées pour permettre de me recontacter. Lire les{' '}
-                <a href="/mentions-legales">mentions légales</a>.
+                {t.rgpdText}{' '}
+                <a href={legalHref}>{t.rgpdLink}</a>.
               </label>
             </div>
             {errors?.rgpd?.message && (

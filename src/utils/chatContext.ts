@@ -1,6 +1,9 @@
-import pricesData from '@assets/data/prices.json';
+import { getPrices } from '@assets/data/prices.ts';
+
+const pricesData = { prices: getPrices('fr') };
 import pools from '@assets/data/pools.ts';
 import levels from '@assets/data/levels.ts';
+import siteData from '@assets/data/data.json';
 
 function stripHtml(str: string): string {
   return str.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
@@ -55,21 +58,21 @@ export function getChatContext(): string {
     .join('\n');
 
   const babyPools = pools
-    .filter(b => b.services.some(s => s.name === 'Cours Bébé nageur'))
+    .filter(b => b.services.some(s => s.href === '/prestations/cours-bebe-nageur'))
     .map(b => b.name)
     .join(', ');
 
   return `
 ## QUI SOMMES-NOUS
 
-Maître Baigneur est une école de natation fondée par Quentin Vander Meulen, dans la région d'Aix-en-Provence.
+Maître-Baigneur est une école de natation fondée par Quentin Vander Meulen, dans la région d'Aix-en-Provence.
 
 Fondateur et directeur : Quentin Vander Meulen
 Parcours : athlète de haut niveau, joueur professionnel de water-polo, maître-nageur diplômé d'État.
 Sa vision : "Allier mes différentes expériences et transmettre mon savoir au travers d'une pédagogie ludique, pour que chaque baigneur puisse avoir le plaisir de nager en toute sécurité."
 
 Tous les cours sont encadrés par des maîtres-nageurs diplômés d'État.
-Note Google : 4,9/5 sur 174 avis.
+Note Google : ${String(siteData.googleRating).replace('.', ',')}/5 sur ${siteData.googleReviewCount} avis.
 
 ## PHILOSOPHIE & PÉDAGOGIE
 
@@ -91,9 +94,9 @@ ${poolsText}
 ## PRESTATIONS
 
 - Cours de natation (enfants et adultes, en bassin ou à domicile)
-- Cours Bébé nageur (dès 3 mois, bassins : ${babyPools} — ou à domicile)
+- Cours bébé nageur (dès 3 mois, bassins : ${babyPools} — ou à domicile)
 - Aquaversaire (anniversaire à la piscine)
-- Événements & Sécurité / Surveillance (maître-nageur pour événements privés)
+- Événements et sécurité aquatique (surveillance de piscine par un maître-nageur diplômé d'État pour les événements privés)
 
 ## TARIFS COURS DE NATATION
 
@@ -123,11 +126,11 @@ ${babyHome}
 ## TARIFS AQUAVERSAIRE
 
 ${p.aquaversaire.desc}
-Prix : ${p.aquaversaire.price}€ pour 2h — ${p.aquaversaire.extra.price}€ ${p.aquaversaire.extra.desc}
+Prix : ${p.aquaversaire.price}€ pour ${p.aquaversaire.surveillanceTime} h — ${p.aquaversaire.extra.price}€ ${p.aquaversaire.extra.desc}
 
-## TARIFS ÉVÉNEMENTS & SÉCURITÉ
+## TARIFS ÉVÉNEMENTS ET SÉCURITÉ AQUATIQUE
 
-${p.events.name} : sur devis (${p.events.condition})
+${p.events.name} : sur devis uniquement, aucun tarif horaire n'est affiché.
 
 ## DIPLÔME / TEST D'AISANCE AQUATIQUE
 

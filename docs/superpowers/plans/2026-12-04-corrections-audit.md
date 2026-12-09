@@ -1,4 +1,4 @@
-# Plan de corrections — audit Maître Baigneur
+# Plan de corrections — audit Maître-Baigneur
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 

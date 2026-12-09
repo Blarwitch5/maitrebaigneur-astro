@@ -1,7 +1,10 @@
 ---
+import { getLocale } from "@i18n/index";
+
+const locale = getLocale(Astro.currentLocale, Astro.url.pathname);
 ---
 
-<a class="nav-brand-link" href="/">Maître-Baigneur</a>
+<a class="nav-brand-link" href={locale === "en" ? "/en" : "/"} lang={locale === "en" ? "fr" : undefined}>Maître-Baigneur</a>
 
 <style lang="scss" is:global>
 	.nav-brand-link {

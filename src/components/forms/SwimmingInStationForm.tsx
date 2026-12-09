@@ -2,18 +2,20 @@ import type { ReactNode } from "react";
 
 import data from '../../assets/data/data.json';
 import "./Form.scss";
+import { useFormText } from "./FormText.tsx";
 
 const reservationLink = data.reservationLink;
 
 const SwimmingInStationForm = ({ pools }: { pools?: ReactNode }) => {
+  const { t, poolsHref } = useFormText();
   return (
     <fieldset className="form__section no-inputs" id="swimming-station">
-      <legend>Cours de natation en bassin d'apprentissage</legend>
+      <legend>{t.stationLegend}</legend>
 
       <p>
-        Pour vous inscrire aux cours de natation dans un de{" "}
-        <a href="/bassins">nos bassins d'apprentissage</a>, utilisez notre
-        nouveau système de réservation en ligne.
+        {t.stationBefore}{" "}
+        <a href={poolsHref}>{t.stationLink}</a>
+        {t.stationAfter}
       </p>
       <a
         className="btn btn__regular"
@@ -21,11 +23,11 @@ const SwimmingInStationForm = ({ pools }: { pools?: ReactNode }) => {
         href={reservationLink}
         rel="noopener noreferrer"
       >
-        Je réserve maintenant
+        {t.bookNow}
       </a>
       {pools ? (
         <div className="pools">
-          <h3>Nos bassins d'apprentissage</h3>
+          <h3>{t.stationPools}</h3>
           {pools}
         </div>
       ) : null}

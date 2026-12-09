@@ -1,0 +1,21 @@
+---
+import PoolView from '@views/PoolView.astro';
+import { type CollectionEntry, getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('bassins', (entry) => entry.id.startsWith('en/'));
+  return entries.map((entry) => {
+    const slug = entry.id.replace('en/', '');
+    return { params: { slug }, props: { poolData: entry, slug } };
+  });
+}
+
+interface Props {
+  poolData: CollectionEntry<'bassins'>;
+  slug: string;
+}
+
+const { poolData, slug } = Astro.props;
+---
+
+<PoolView poolData={poolData} slug={slug} />

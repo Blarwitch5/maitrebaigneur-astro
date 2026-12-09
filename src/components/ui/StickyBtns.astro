@@ -1,6 +1,9 @@
 ---
 import { Icon } from 'astro-icon/components';
 import { reservationLink } from '@assets/data/data.json';
+import { i18n } from '@i18n/index';
+
+const { t } = i18n(Astro);
 ---
 
 <a
@@ -9,12 +12,12 @@ import { reservationLink } from '@assets/data/data.json';
   href={reservationLink}
   target='_blank'
   rel='noopener noreferrer'
-  title='Réserver un cours'
-  aria-label='Réserver un cours'
+  title={t.ui.bookLesson}
+  aria-label={t.ui.bookLesson}
 >
   <Icon name='calendar' />
-  <span class='visually-hidden'>Réserver un cours</span>
-  <span class='booking-fab__label' aria-hidden='true'>Réserver</span>
+  <span class='visually-hidden'>{t.ui.bookLesson}</span>
+  <span class='booking-fab__label' aria-hidden='true'>{t.ui.bookShort}</span>
 </a>
 
 <script>

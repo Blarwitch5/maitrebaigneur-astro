@@ -2,400 +2,607 @@
 import Copyright from '@components/footer/Copyright.astro';
 import Socials from '@components/Socials.astro';
 import Button from '@components/ui/Button.astro';
-import PoolList from '@components/widgets/PoolList.astro';
 import { Icon } from 'astro-icon/components';
 import Waves from '@components/ui/shapes/Waves.astro';
-import GoToTop from '@components/ui/GoToTop.astro';
 import StickyBtns from '@components/ui/StickyBtns.astro';
+import LangSwitch from '@components/header/LangSwitch.astro';
 
 import site from '@assets/data/data.json';
 import { Image } from 'astro:assets';
 import logo from '@assets/images/marque/logo-maitre-baigneur.svg';
 
-import services from '@assets/data/services.ts';
+import { getServices } from '@assets/data/services.ts';
+import { getPools } from '@assets/data/pools.ts';
+import { i18n, pick } from '@i18n/index';
+
+const { locale, t, l } = i18n(Astro);
+const services = getServices(locale);
+const pools = getPools(locale);
 const { siteLinks, googleRating, googleReviewCount } = site;
 const footerMenu = siteLinks.footerMenu;
 
 const serviceLabel = (href: string, name: string) =>
-  href === '/prestations/evenement-securite' ? 'Événements et sécurité' : name;
+  href === l('/prestations/evenement-securite') ? t.footer.eventsService : name;
 
-const GOOGLE_REVIEW_URL = 'https://www.google.com/search?q=maitre+baigneur#lrd=0x12c98f133b663547:0xd4550e7a8de92771,3,,,,';
 const FACEBOOK_REVIEW_URL = 'https://www.facebook.com/MaitreBaigneur/reviews';
+const GOOGLE_REVIEW_URL = 'https://www.google.com/search?q=maitre+baigneur#lrd=0x12c98f133b663547:0xd4550e7a8de92771,3,,,,';
 ---
 
+<!--
+  Deux bandes : le bassin (fond bleu, vagues en haut et en bas) puis le rivage (fond clair).
+  Le logo-bouée flotte à cheval sur les vagues entre les deux.
+  Entrée reprise de northeasttomato.com : le pied de page monte de 20 % et passe de transparent à opaque
+  pendant qu'il entre dans l'écran (CSS seul, voir « Entrée au scroll »).
+  StickyBtns reste hors de .footer__inner : un parent transformé casserait son position: fixed.
+-->
 <footer class='footer'>
-  <Waves atTopOfSection />
-  <div class='container'>
-    <div class='footer__sections'>
-      <div class='footer__col brand'>
-        <Image class='logo' width={300} height={250} src={logo} alt='Logo Maître-Baigneur' layout='none' />
-
-        <p class='slogan'>"...Nager, c'est toute l'année..."</p>
-        <address>
-          <ul class='info'>
+  <div class='footer__inner'>
+    <div class='footer__pool'>
+      <Waves atTopOfSection />
+      <div class='container'>
+        <div class='footer__intro'>
+          <p class='slogan'>{t.footer.slogan}</p>
+          <address>
+            <ul class='info'>
+              <li>
+                <a href='tel:+33677007584' aria-label={t.footer.callLabel}>
+                  <Icon name='call' aria-hidden='true' />
+                  +33 6 77 00 75 84
+                </a>
+              </li>
+              <li>
+                <a href='mailto:contact@maitrebaigneur.com' aria-label={t.footer.mailLabel}>
+                  <Icon name='mail' aria-hidden='true' />
+                  contact@maitrebaigneur.com
+                </a>
+              </li>
+              <li>
+                <a href={l('/bassins')}>
+                  <Icon name='location' aria-hidden='true' />
+                  {t.footer.area}
+                </a>
+              </li>
+            </ul>
+          </address>
+          <Socials iconVersion='light' />
+          <ul class='ratings' aria-label={t.footer.reviewsLabel}>
             <li>
-              <Button class='btn' href='tel:+33677007584' aria-label='Appeler le +33 6 77 00 75 84'>
-                <span class='icon' aria-hidden='true'>
-                  <Icon name='call' />
-                </span>
-                +33 6 77 00 75 84
-              </Button>
+              <a class='rating' href={GOOGLE_REVIEW_URL} target='_blank' rel='noopener noreferrer'>
+                <Icon name='google' class='rating__logo' aria-hidden='true' />
+                Google
+                <Icon name='star' class='rating__star' aria-hidden='true' />
+                <strong>{googleRating}</strong>
+                <span class='rating__muted'>({googleReviewCount} {t.footer.reviewsCount})</span>
+              </a>
             </li>
             <li>
-              <Button
-                class='btn'
-                href='mailto:contact@maitrebaigneur.com'
-                aria-label='Écrire à contact@maitrebaigneur.com'
-              >
-                <span class='icon' aria-hidden='true'><Icon name='mail' /></span>
-                contact@maitrebaigneur.com
-              </Button>
-            </li>
-            <li>
-              <a class='info__place' href='/bassins'>
-                <span class='icon' aria-hidden='true'><Icon name='location' /></span>
-                Aix-en-Provence et ses alentours
+              <a class='rating' href={FACEBOOK_REVIEW_URL} target='_blank' rel='noopener noreferrer'>
+                <Icon name='facebook-review' class='rating__logo' aria-hidden='true' />
+                Facebook
+                <span class='rating__muted'>{t.footer.leaveReview}</span>
               </a>
             </li>
           </ul>
-        </address>
-        <Socials iconVersion='light' />
+        </div>
+
+        <div class='footer__grid'>
+          <nav class='footer__col' aria-label={t.footer.usefulLinksLabel}>
+            <p class='footer__title'>{t.footer.usefulLinksTitle}</p>
+            <ul class='footer__list'>
+              {
+                footerMenu.map((item) => (
+                  <li>
+                    <Button class={item.classes} href={l(item.href)} newTab={item.inNewTab}>
+                      {pick(item.name, locale)}
+                    </Button>
+                  </li>
+                ))
+              }
+            </ul>
+          </nav>
+
+          <nav class='footer__col' aria-label={t.footer.servicesLabel}>
+            <p class='footer__title'>{t.footer.servicesTitle}</p>
+            <ul class='footer__list'>
+              {
+                services.map((service) => (
+                  <li>
+                    <a href={service.href}>{serviceLabel(service.href, service.name)}</a>
+                  </li>
+                ))
+              }
+            </ul>
+          </nav>
+
+          <nav class='footer__col pools' aria-label={t.footer.poolsLabel}>
+            <p class='footer__title'>{t.footer.poolsTitle}</p>
+            <ul class='footer__list'>
+              {
+                pools.map((pool) => (
+                  <li>
+                    <a href={pool.href}>{pool.name}</a>
+                  </li>
+                ))
+              }
+            </ul>
+          </nav>
+
+          <a class='footer__top' href='#top'>
+            <span>{t.footer.backToTop}</span>
+            <span class='footer__top-ring' aria-hidden='true'><Icon name='arrow_down' /></span>
+          </a>
+        </div>
       </div>
-
-      <nav class='footer__col useful-links' aria-label='Infos pratiques'>
-        <p class='footer__title'>Infos pratiques</p>
-        <ul class='footer__links'>
-          {
-            footerMenu.map((item) => (
-              <li>
-                <Button class={item.classes} href={item.href} newTab={item.inNewTab}>
-                  {item.name}
-                </Button>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
-
-      <nav class='footer__col services' aria-label='Prestations'>
-        <p class='footer__title'>Nos prestations</p>
-        <ul class='footer__links'>
-          {
-            services.map((service) => (
-              <li>
-                <Button class='btn' href={service.href}>
-                  {serviceLabel(service.href, service.name)}
-                </Button>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
-
-      <nav class='footer__col reviews' aria-label='Avis'>
-        <p class='footer__title'>Avis</p>
-        <ul>
-          <li>
-            <a href={GOOGLE_REVIEW_URL} target='_blank' rel='noopener noreferrer' class='review-link'>
-              <span class='review-icon'><Icon name='google' /></span>
-              <span class='review-body'>
-                <span class='review-platform'>Google</span>
-                <span class='review-rating'>
-                  <Icon name='star' />
-                  <strong>{googleRating}</strong>
-                  <span class='review-count'>({googleReviewCount} avis)</span>
-                </span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href={FACEBOOK_REVIEW_URL} target='_blank' rel='noopener noreferrer' class='review-link'>
-              <span class='review-icon'><Icon name='facebook-review' /></span>
-              <span class='review-body'>
-                <span class='review-platform'>Facebook</span>
-                <span class='review-subtitle'>Laissez votre avis</span>
-              </span>
-            </a>
-          </li>
-        </ul>
-      </nav>
-      <nav class='footer__col pools' aria-label='Bassins'>
-        <p class='footer__title'>Nos bassins</p>
-        <PoolList />
-      </nav>
+      <Waves fill='var(--color-bg-light)' />
     </div>
-    <Copyright />
+
+    <div class='footer__shore'>
+      <a class='footer__buoy' href={l('/')}>
+        <Image class='logo' src={logo} alt={t.footer.logoAlt} width={300} height={250} layout='none' />
+      </a>
+      <div class='container footer__legal'>
+        <Copyright />
+        <div class='footer__legal-links'>
+          <a href={l('/mentions-legales')}>{t.footer.legalNotice}</a>
+          <LangSwitch />
+        </div>
+      </div>
+    </div>
   </div>
   <StickyBtns />
-  <!-- <GoToTop /> -->
 </footer>
 
 <style lang='scss'>
   .footer {
     --footer-star: #f0c14a;
+    --footer-waves: 3rem;
+    /* Largeur du logo-bouée ; sa hauteur suit le ratio de l'image (300 × 250). */
+    --buoy-w: clamp(14rem, 10rem + 12vw, 22rem);
+    --buoy-h: calc(var(--buoy-w) * 250 / 300);
 
+    position: relative;
+    /* Le pied de page sert de repère au scroll ; seul .footer__inner bouge.
+       clip : le contenu décalé vers le bas ne doit pas allonger la page. */
+    view-timeline: --footer block;
+    overflow: clip;
+
+    @media (max-width: 768px) {
+      --footer-waves: 2rem;
+    }
+  }
+
+  /* ---------- Bassin : fond bleu ---------- */
+
+  .footer__pool {
+    position: relative;
     background-color: var(--color-primary);
     color: var(--color-white);
-    position: relative;
-    padding-bottom: var(--space-lg);
+    padding-block: calc(var(--footer-waves) + var(--space-lg))
+      calc(var(--buoy-h) / 2 + var(--space-md));
 
-    &__title {
-      color: var(--color-white);
-      font-size: var(--fs-xs);
-      font-weight: 700;
-      line-height: 1.2;
-      margin: 0 0 var(--space-xs);
-      text-align: left;
-    }
-
-    &__sections {
-      display: grid;
-      grid-template-columns: 1fr;
-      row-gap: var(--space-lg);
-      align-items: start;
-    }
-
-    &__col {
-      min-width: 0;
-
-      &.brand,
-      &.pools {
-        grid-column: 1 / -1;
-      }
-
-      &.brand {
-        position: relative;
-        z-index: 2;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: var(--space-sm);
-        margin-top: calc(var(--space-logo-overlap) * -1);
-        text-align: center;
-      }
-
-      &.services,
-      &.useful-links,
-      &.reviews,
-      &.pools {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-      }
-    }
-
-    &__links {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: var(--space-5xs);
-
-      a {
-        padding: var(--space-3xs) 0;
-        min-height: 2.75rem;
-        text-decoration: none;
-        border-radius: 2px;
-
-        &:hover {
-          text-decoration: underline;
-          text-underline-offset: 0.18em;
-        }
-
-        &:focus-visible {
-          outline: 2px solid var(--color-white);
-          outline-offset: 3px;
-        }
-      }
-    }
-
-    .reviews ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-2xs);
-
-      li {
-        margin: 0;
-        border-radius: var(--small-border-radius);
-        transition: background-color 0.15s ease;
-
-        &:hover {
-          background-color: var(--color-white-a25);
-        }
-      }
-    }
-
-    .review-link {
-      display: flex;
-      align-items: center;
-      gap: var(--space-xs);
-      min-height: 3.25rem;
-      margin-inline: calc(var(--space-2xs) * -1);
-      padding: var(--space-3xs) var(--space-2xs);
-      color: var(--color-white);
+    a {
+      color: inherit;
       text-decoration: none;
-      border-radius: inherit;
 
       &:hover {
-        text-decoration: none;
+        text-decoration: underline;
+        text-underline-offset: 0.18em;
       }
 
       &:focus-visible {
         outline: 2px solid var(--color-white);
         outline-offset: 3px;
+        border-radius: 2px;
       }
     }
+  }
 
-    .review-icon {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      width: 1.75rem;
-      height: 1.75rem;
+  /* Bloc infos : slogan, coordonnées et réseaux, centrés comme avant. */
+  .footer__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-xl);
+    text-align: center;
 
-      svg {
-        width: 1.75rem;
-        height: 1.75rem;
-      }
-    }
-
-    .review-body {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-5xs);
-      min-width: 0;
-    }
-
-    .review-platform {
-      font-weight: 700;
-      font-size: var(--fs-base);
-      line-height: 1.2;
-    }
-
-    .review-rating {
-      display: flex;
-      align-items: center;
-      gap: var(--space-4xs);
-      font-size: 0.875rem;
-      line-height: 1.2;
-
-      svg {
-        width: 0.9rem;
-        height: 0.9rem;
-        color: var(--footer-star);
-      }
-    }
-
-    .review-count,
-    .review-subtitle {
-      font-size: 0.875rem;
-      color: var(--color-white-a75);
-    }
-
-    .logo {
-      width: 300px;
-      max-width: 100%;
-      height: 250px;
-      background-color: transparent;
-      margin-inline: auto;
-    }
-
-    .slogan {
+    :global(.socials) {
       margin: 0;
-      max-width: 18em;
-      font-family: var(--ff-pacifico);
-      font-size: var(--fs-md);
-      font-weight: 400;
+    }
+  }
+
+  .slogan {
+    margin: 0;
+    max-width: 22em;
+    font-family: var(--ff-pacifico);
+    font-size: var(--fs-md);
+    font-weight: 400;
+    line-height: 1.25;
+  }
+
+  .info {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3xs);
+
+    @media (min-width: 768px) {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-xs) var(--space-lg);
+    }
+
+    li {
+      margin: 0;
+    }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2xs);
+      min-height: 2.75rem;
+    }
+
+    svg {
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+    }
+  }
+
+  .footer__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-lg) var(--space-md);
+    align-items: start;
+
+    @media (min-width: 992px) {
+      position: relative;
+      grid-template-columns: 1fr 1.2fr 2fr;
+      column-gap: var(--space-lg);
+    }
+  }
+
+  .footer__col {
+    min-width: 0;
+
+    &.pools {
+      grid-column: 1 / -1;
+
+      @media (min-width: 992px) {
+        grid-column: auto;
+      }
+    }
+  }
+
+  .footer__title {
+    margin: 0 0 var(--space-2xs);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  address {
+    font-style: normal;
+  }
+
+  .footer__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    li {
+      margin: 0;
+    }
+
+    /* :global pour atteindre aussi les liens rendus par Button. */
+    :global(a) {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2xs);
+      padding: 0;
+      /* Cible de 2rem : au-dessus du minimum WCAG 2.2 AA (24 px), plus dense que l'ancienne liste. */
+      min-height: 2rem;
       line-height: 1.25;
     }
 
-    address {
-      font-style: normal;
+    svg {
+      width: 1.25rem;
+      height: 1.25rem;
+      flex-shrink: 0;
+    }
+  }
+
+  /* Bassins sur deux colonnes : la liste la plus longue reste courte en hauteur. */
+  .pools .footer__list {
+    columns: 2;
+    column-gap: var(--space-md);
+
+    li {
+      break-inside: avoid;
+    }
+  }
+
+  /* Avis Google et Facebook : une ligne sous les réseaux, à la place de l'ancienne colonne Avis. */
+  .ratings {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 var(--space-lg);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      margin: 0;
+    }
+  }
+
+  .rating {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-4xs);
+    min-height: 2.75rem;
+
+    .rating__logo {
+      width: 1.25rem;
+      height: 1.25rem;
+      margin-right: var(--space-4xs);
     }
 
-    .info {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: var(--space-xs);
+    .rating__star {
+      width: 0.9rem;
+      height: 0.9rem;
+      margin-left: var(--space-3xs);
+      color: var(--footer-star);
+    }
 
-      @media (min-width: 768px) {
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: var(--space-xs) var(--space-md);
+    .rating__muted {
+      margin-left: var(--space-4xs);
+      color: var(--color-white-a75);
+      font-size: 0.875rem;
+    }
+  }
+
+  /* Retour en haut : à droite dans le bassin, centré sur mobile au-dessus du logo. */
+  .footer__top {
+    grid-column: 1 / -1;
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-weight: 700;
+
+    &:hover {
+      text-decoration: none;
+
+      .footer__top-ring {
+        background-color: var(--color-white);
+        color: var(--color-primary);
+        transform: translateY(-0.2rem);
       }
+    }
 
-      > li {
-        display: flex;
-        align-items: center;
-        margin: 0;
-        gap: var(--space-2xs);
+    @media (max-width: 767px) {
+      justify-self: center;
+    }
 
-        .btn {
-          display: flex;
-          align-items: center;
-          gap: var(--space-2xs);
-          min-height: 2.75rem;
-          padding: var(--space-4xs) 0;
-        }
+    /* Desktop : sous la grille, à droite, sans ajouter de ligne. */
+    @media (min-width: 992px) {
+      position: absolute;
+      top: 100%;
+      right: var(--space-gutter);
+      margin-top: var(--space-sm);
+    }
+  }
 
-        .icon {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          width: 1.5rem;
-          height: 1.5rem;
-          flex-shrink: 0;
+  .footer__top-ring {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 2px var(--color-white);
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 
-          svg {
-            width: 1.5rem;
-            height: 1.5rem;
-          }
-        }
-      }
+    svg {
+      width: 1.5rem;
+      height: 1.5rem;
+      transform: rotate(180deg);
+    }
+  }
 
-      .info__place {
-        display: flex;
-        align-items: center;
-        gap: var(--space-2xs);
-        min-height: 2.75rem;
-        color: inherit;
-        text-decoration: none;
+  /* ---------- Rivage : fond clair ---------- */
 
-        &:hover {
-          text-decoration: underline;
-          text-underline-offset: 0.18em;
-        }
-      }
+  .footer__shore {
+    position: relative;
+    view-timeline: --shore block;
+    background-color: var(--color-bg-light);
+    color: var(--color-primary);
+    padding-block: calc(var(--buoy-h) / 2 + var(--space-sm)) var(--space-md);
+    font-size: 0.875rem;
+    line-height: 1.4;
 
-      a:focus-visible {
-        outline: 2px solid var(--color-white);
+    a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 0.18em;
+
+      &:focus-visible {
+        outline: 2px solid var(--color-primary);
         outline-offset: 3px;
         border-radius: 2px;
       }
     }
+  }
 
-    @media (min-width: 768px) {
-      &__sections {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        column-gap: var(--space-lg);
+  /* Le logo flotte sur la ligne d'eau : son centre sur le milieu des vagues. */
+  .footer__buoy {
+    position: absolute;
+    z-index: 2;
+    top: calc(var(--footer-waves) / -2);
+    left: 50%;
+    width: var(--buoy-w);
+    translate: -50% -50%;
+    border-radius: 50%;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: none;
+      /* Contour blanc : détache le cerclage foncé du logo du fond bleu. */
+      --outline: 3px;
+      filter: drop-shadow(var(--outline) 0 0 var(--color-white))
+        drop-shadow(calc(var(--outline) * -1) 0 0 var(--color-white))
+        drop-shadow(0 var(--outline) 0 var(--color-white))
+        drop-shadow(0 calc(var(--outline) * -1) 0 var(--color-white));
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 4px;
+    }
+  }
+
+  .footer__legal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xs);
+    text-align: center;
+
+    /* Mobile : deux lignes courtes et centrées, hors de la zone des boutons fixes en bas à droite. */
+    :global(.copyright) {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+
+  .footer__legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs) var(--space-md);
+
+    > * {
+      min-height: 2.75rem;
+      display: inline-flex;
+      align-items: center;
+    }
+  }
+
+  /* Desktop : copyright à gauche, liens à droite, la bouée entre les deux. */
+  @media (min-width: 768px) {
+    .footer__shore {
+      padding-top: var(--space-sm);
+    }
+
+    .footer__legal {
+      display: grid;
+      grid-template-columns: 1fr calc(var(--buoy-w) + var(--space-lg)) 1fr;
+      align-items: center;
+      min-height: calc(var(--buoy-h) / 2 - var(--footer-waves) / 2);
+      text-align: left;
+
+      :global(.copyright) {
+        grid-column: 1;
+        align-items: flex-start;
       }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .reviews li {
-        transition: none;
+    .footer__legal-links {
+      grid-column: 3;
+      justify-content: flex-end;
+    }
+  }
+
+  /* ---------- Entrée au scroll ---------- */
+  /* Valeurs relevées sur northeasttomato.com (GSAP ScrollTrigger) : y 20 % → 0, opacité 0 → 1,
+     ease power2.out, du haut du pied de page à 90 % de l'écran jusqu'au bas de la page.
+     Ici en CSS seul. Navigateurs sans animation-timeline : pas d'animation, tout reste visible. */
+  @keyframes footer-enter {
+    from {
+      opacity: 0;
+      translate: 0 20%;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @keyframes legal-enter {
+    from {
+      opacity: 0;
+      translate: 0 2rem;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .footer__inner {
+        /* power2.out de GSAP = easeOutCubic. */
+        animation: footer-enter cubic-bezier(0.33, 1, 0.68, 1) both;
+        animation-timeline: --footer;
+        animation-range: entry 10vh entry 100%;
+      }
+
+      /* Copyright et mentions : la même entrée par le bas, rejouée sur la bande claire seule.
+         2rem = le décalage de 20 % appliqué au pied de page de la référence (environ 160 px de haut). */
+      .footer__legal {
+        animation: legal-enter cubic-bezier(0.33, 1, 0.68, 1) both;
+        animation-timeline: --shore;
+        animation-range: entry 0% entry 100%;
       }
     }
   }
+
+  /* Boutons flottants (Réserver, chat fermé) : masqués tant que la bande claire est à l'écran.
+     Le pied de page offre déjà réservation, contact et retour en haut ; sur mobile ils couvraient les mentions.
+     La classe est posée sur <html> par le script plus bas. visibility les retire aussi du parcours clavier. */
+  :global(html.is-footer-end .booking-fab),
+  :global(html.is-footer-end .chat-toggle:not(.chat-toggle--open)) {
+    opacity: 0;
+    transform: translateY(0.5rem);
+    pointer-events: none;
+    visibility: hidden;
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s 0.3s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .footer__top-ring {
+      transition: none;
+    }
+  }
 </style>
+
+<script>
+  // Pose html.is-footer-end tant que la bande claire du pied de page est visible.
+  let footerEndObserver: IntersectionObserver | undefined;
+
+  const footerEndSetup = () => {
+    footerEndObserver?.disconnect();
+    const shore = document.querySelector('.footer__shore');
+    const root = document.documentElement;
+    if (!shore) {
+      root.classList.remove('is-footer-end');
+      return;
+    }
+    footerEndObserver = new IntersectionObserver(([entry]) => {
+      root.classList.toggle('is-footer-end', entry.isIntersecting);
+    });
+    footerEndObserver.observe(shore);
+  };
+
+  document.addEventListener('astro:page-load', footerEndSetup);
+</script>

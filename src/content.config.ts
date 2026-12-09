@@ -13,6 +13,8 @@ const poolsCollection = defineCollection({
     pool: z.object({
       name: z.string(),
       location: z.string(),
+      /** Titre de la page, écrit pour se lire en phrase. À défaut : « Nos cours à » + location. */
+      heading: z.string().optional(),
       desc: z.string(),
       facts: z
         .array(z.object({ label: z.string(), value: z.string() }))

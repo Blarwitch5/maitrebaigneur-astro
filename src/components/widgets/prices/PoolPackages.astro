@@ -7,6 +7,7 @@ import Button from '@components/ui/Button.astro';
 import Title from '@components/ui/Title.astro';
 import { formatPrice, savingsPercent } from '@utils/formatPrice';
 import { reservationLink } from '@assets/data/data.json';
+import { i18n } from '@i18n/index';
 
 type SingleItem = { name: string; price: number; extraDesc?: string };
 type FormulaItem = {
@@ -27,26 +28,28 @@ interface Props {
 }
 
 const { pool } = Astro.props;
+const { locale, t } = i18n(Astro);
+const price = (value: number) => formatPrice(value, locale);
 ---
 
 <div class='package'>
-  <Title level='4' class='package__title'>Séance à l'unité</Title>
+  <Title level='4' class='package__title'>{t.prices.single}</Title>
   <ul class='package__list'>
     {
       pool.single.map((item) => (
         <li class='package__item'>
-          {item.name} <span class='package__price'>{formatPrice(item.price)}</span>
+          {item.name} <span class='package__price'>{price(item.price)}</span>
           {item.extraDesc && <span class='package__extra-desc'>{item.extraDesc}</span>}
         </li>
       ))
     }
   </ul>
-  <Button href={reservationLink} class='btn btn__regular' newTab>Réserver</Button>
+  <Button href={reservationLink} class='btn btn__regular' newTab>{t.prices.book}</Button>
 </div>
 
 <div class='package'>
-  <Title level='4' class='package__title'>Nos formules</Title>
-  <Title level='5' class='package__subtitle'>Seul ou à partager</Title>
+  <Title level='4' class='package__title'>{t.prices.formulas}</Title>
+  <Title level='5' class='package__subtitle'>{t.prices.formulasSub}</Title>
   <ul class='package__list'>
     {
       pool.formula.map((item) => {
@@ -58,17 +61,17 @@ const { pool } = Astro.props;
               {item.badge && <span class='package__badge'>{item.badge}</span>}
             </span>
             <span class='package__total'>
-              <span class='package__price'>{formatPrice(item.totalPrice ?? item.price)}</span>
+              <span class='package__price'>{price(item.totalPrice ?? item.price)}</span>
               {(item.totalPrice || savings > 0) && (
                 <span class='package__unit'>
                   {item.totalPrice && (
-                    <span class='package__per-session'>{formatPrice(item.price)}/séance</span>
+                    <span class='package__per-session'>{price(item.price)}{t.prices.perSession}</span>
                   )}
                   {savings > 0 && (
                     <span class='package__savings'>
                       <span aria-hidden='true'>−{savings} %</span>
                       <span class='sr-only'>
-                        soit {savings} % d'économie par rapport à la séance à {formatPrice(pool.referencePrice)}
+                        {t.prices.savingsSr.replace('{pct}', String(savings)).replace('{ref}', price(pool.referencePrice))}
                       </span>
                     </span>
                   )}
@@ -82,5 +85,5 @@ const { pool } = Astro.props;
       })
     }
   </ul>
-  <Button href={reservationLink} class='btn btn__regular' newTab>Réserver</Button>
+  <Button href={reservationLink} class='btn btn__regular' newTab>{t.prices.book}</Button>
 </div>

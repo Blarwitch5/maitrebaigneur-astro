@@ -74,7 +74,6 @@ L'échelle fluide commence vers 0.56rem et saute 1rem, 1.5rem, 2rem, 3rem et 4re
 | --- | --- | --- |
 | `--space-heading-before` | `--space-block` | espace au-dessus d'un titre qui suit un autre bloc |
 | `--space-heading-after` | `--space-block` | espace sous le titre, avant le texte qui lui appartient |
-| `--space-logo-overlap` | 100px | le logo du footer et le padding de la dernière section, la même valeur |
 
 Un titre en tête de page n'a pas de marge haute. La marge haute n'apparaît que lorsqu'un titre suit un paragraphe, une liste ou un autre titre — une image, le hero ou une carte ne la déclenchent pas. Hero, bandeau et titres de carte remettent leur marge à 0 : la règle globale a une spécificité nulle.
 

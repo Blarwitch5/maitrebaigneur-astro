@@ -13,7 +13,10 @@ interface Props {
   label?: string;
 }
 
-const { options, label = 'Lieu des séances' } = Astro.props;
+import { i18n } from '@i18n/index';
+
+const { t } = i18n(Astro);
+const { options, label = t.prices.locationLabel } = Astro.props;
 ---
 
 <div class='location-toggle' role='group' aria-label={label} data-location-toggle data-active='0'>

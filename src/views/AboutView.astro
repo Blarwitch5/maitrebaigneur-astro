@@ -1,0 +1,383 @@
+---
+// Page « Qui sommes-nous », partagée entre /qui-sommes-nous et /en/about-us.
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Header from '@components/Header.astro';
+import Footer from '@components/Footer.astro';
+import PageTitle from '@components/header/PageTitle.astro';
+import Main from '@components/Main.astro';
+import Qualities from '@components/widgets/Qualities.astro';
+import Waves from '@components/ui/shapes/Waves.astro';
+import { Icon } from 'astro-icon/components';
+import { Picture } from 'astro:assets';
+import SkipToContent from '@components/ui/SkipToContent.astro';
+import Title from '@components/ui/Title.astro';
+import BookingCta from '@components/widgets/BookingCta.astro';
+import JsonLd from '@components/head/JsonLd.astro';
+import { i18n } from '@i18n/index';
+
+import quisommesnous from '@assets/images/bandeaux/bandeau-qui-sommes-nous.jpg';
+import joinUs1 from '@assets/images/commun/fillette-planche-maitre-nageur.jpg';
+
+import nagerEnGroupe from '@assets/images/qui-sommes-nous/cours-petit-groupe-01-consignes.jpg';
+import nagerEnGroupe2 from '@assets/images/qui-sommes-nous/cours-petit-groupe-02-accompagnement.jpg';
+import nagerEnGroupe3 from '@assets/images/qui-sommes-nous/cours-petit-groupe-03-nage-sur-le-dos.jpg';
+import nagerEnGroupe4 from '@assets/images/qui-sommes-nous/cours-petit-groupe-04-bord-du-bassin.jpg';
+import nagerEnGroupe5 from '@assets/images/qui-sommes-nous/cours-petit-groupe-05-aide-maitre-nageur.jpg';
+import quentin from '@assets/images/qui-sommes-nous/quentin-vander-meulen-fondateur.jpg';
+
+const { locale, l } = i18n(Astro);
+
+const copy = {
+  fr: {
+    metaTitle: "L'équipe Maître-Baigneur",
+    description:
+      "Découvrez Maître-Baigneur et notre approche pédagogique innovante pour l'apprentissage de la natation en petits groupes. Apprenez les avantages de notre méthode en termes de sécurité, de développement des compétences sociales et physiques",
+    title: 'Qui sommes-nous ?',
+    imageAlt: 'Maître-nageur apprenant à nager à un enfant dans une piscine extérieure',
+    galleryAlts: [
+      'Maître-nageur donnant les consignes à deux enfants lors d’un cours en petit groupe',
+      'Deux enfants nageant sur le dos avec des frites près du maître-nageur',
+      'Maître-nageur accompagnant un enfant pendant qu’une fillette nage avec une frite',
+      'Maître-nageur expliquant l’exercice à trois enfants debout au bord de la piscine',
+      'Maître-nageur aidant un enfant à nager, un autre attend avec sa frite',
+      'Fillette souriante avec une planche, accompagnée du maître-nageur',
+    ],
+    jobTitle: 'Fondateur et directeur',
+    personDesc:
+      "Athlète de haut niveau, joueur professionnel de water-polo et maître-nageur, Quentin Vander Meulen a fondé Maître-Baigneur pour transmettre sa passion de la natation au travers d'une pédagogie ludique.",
+    qualitiesLabel: 'Maître-Baigneur en trois mots',
+    pedagogyLabel: 'La philosophie Maître-Baigneur',
+    pedagogyTitle: ' La philosophie Maître-Baigneur ',
+    groupTitle: 'Nager en groupe',
+    groupIntro:
+      'Notre pédagogie en petits groupes combine plaisir et progression : chaque séance renforce les acquis tout en développant des qualités qui dépassent la seule natation.',
+    groupList: [
+      "Esprit d'équipe, solidarité et confiance en soi.",
+      'Sécurité renforcée et bons réflexes aquatiques.',
+      'Développement de la coordination et des compétences sociales.',
+      'Amélioration des capacités cognitives et de la condition physique.',
+    ],
+    groupOutro:
+      "La régularité est clé : une progression stable s'obtient en maintenant le rythme des séances sans interruptions prolongées.",
+    quoteLabel: 'Le mot du patron, Quentin Vander Meulen',
+    quoteTitle: 'Le mot du patron',
+    quoteImgAlt: 'Quentin Vander Meulen - Fondateur et directeur de Maître-Baigneur',
+    quote:
+      'Je me souviens du plaisir que j’avais enfant à passer des heures à m’amuser dans l’eau. Aujourd’hui, près de 30 ans après, j’en ai fait mon métier : athlète de haut niveau, joueur professionnel de water-polo et maître-nageur. Au fil des années, j’ai ressenti le besoin d’inventer ma pédagogie, en créant ma propre école, Maître-Baigneur. Un souhait profond, celui d’allier mes différentes expériences et de transmettre mon savoir au travers d’une pédagogie ludique, pour que chaque baigneur puisse avoir le plaisir de nager en toute sécurité.',
+    cite: 'Fondateur et directeur de Maître-Baigneur',
+  },
+  en: {
+    metaTitle: 'The Maître-Baigneur team',
+    description:
+      "Meet Maître-Baigneur and our approach to teaching swimming in small groups, and find out what our method brings in terms of safety and of social and physical skills.",
+    title: 'About us',
+    imageAlt: 'Swimming instructor teaching a child to swim in an outdoor pool',
+    galleryAlts: [
+      'Swimming instructor giving instructions to two children during a small-group lesson',
+      'Two children swimming on their backs with pool noodles near the instructor',
+      'Swimming instructor helping a child while a little girl swims with a pool noodle',
+      'Swimming instructor explaining an exercise to three children standing at the poolside',
+      'Swimming instructor helping a child swim while another waits with a pool noodle',
+      'Smiling little girl with a kickboard, alongside the swimming instructor',
+    ],
+    jobTitle: 'Founder and director',
+    personDesc:
+      'A high-level athlete, professional water polo player and swimming instructor, Quentin Vander Meulen founded Maître-Baigneur to share his love of swimming through a playful way of teaching.',
+    qualitiesLabel: 'Maître-Baigneur in three words',
+    pedagogyLabel: 'The Maître-Baigneur philosophy',
+    pedagogyTitle: ' The Maître-Baigneur philosophy ',
+    groupTitle: 'Swimming in a group',
+    groupIntro:
+      'Our small-group teaching combines fun and progress: each session builds on what has been learnt while developing qualities that go beyond swimming alone.',
+    groupList: [
+      'Team spirit, solidarity and self-confidence.',
+      'Greater safety and good reflexes in the water.',
+      'Better coordination and social skills.',
+      'Improved cognitive abilities and physical fitness.',
+    ],
+    groupOutro:
+      'Regularity is key: steady progress comes from keeping up the rhythm of sessions without long breaks.',
+    quoteLabel: 'A word from the boss, Quentin Vander Meulen',
+    quoteTitle: 'A word from the boss',
+    quoteImgAlt: 'Quentin Vander Meulen - Founder and director of Maître-Baigneur',
+    quote:
+      'I remember how much I loved spending hours playing in the water as a child. Today, nearly 30 years later, it has become my job: high-level athlete, professional water polo player and swimming instructor. Over the years, I felt the need to invent my own way of teaching by creating my own school, Maître-Baigneur. It comes from a deep wish to bring my different experiences together and pass on what I know through playful teaching, so that every swimmer can enjoy swimming in complete safety.',
+    cite: 'Founder and director of Maître-Baigneur',
+  },
+}[locale];
+
+interface GalleryImage {
+  path: ImageMetadata;
+  alt: string;
+}
+const galleryPaths = [nagerEnGroupe, nagerEnGroupe3, nagerEnGroupe2, nagerEnGroupe4, nagerEnGroupe5, joinUs1];
+const page = {
+  metaTitle: copy.metaTitle,
+  description: copy.description,
+  title: copy.title,
+  image: { path: quisommesnous, alt: copy.imageAlt },
+  gallery: galleryPaths.map((path, i): GalleryImage => ({ path, alt: copy.galleryAlts[i] })),
+};
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Quentin Vander Meulen",
+  "jobTitle": copy.jobTitle,
+  "description": copy.personDesc,
+  "url": `https://maitrebaigneur.com${l('/qui-sommes-nous')}`,
+  "worksFor": {
+    "@type": "LocalBusiness",
+    "name": "Maître-Baigneur",
+    "url": "https://maitrebaigneur.com"
+  }
+};
+---
+
+<BaseLayout title={page.metaTitle} description={page.description}>
+  <JsonLd schema={personSchema} />
+  <SkipToContent />
+  <Header />
+  <PageTitle pageTitle={page.title} pageImagePath={page.image.path} pageImageAlt={page.image.alt} />
+  <Main>
+    <section class='qualities' aria-label={copy.qualitiesLabel}>
+      <Qualities />
+    </section>
+    <section class='pedagogy bg-light' aria-label={copy.pedagogyLabel}>
+      <div class='container'>
+        <Waves atTopOfSection={true} />
+        <div class='pedagogy__wrapper'>
+          <Title animate level='2' class='pedagogy__title'>{copy.pedagogyTitle}</Title>
+
+          <div class='pedagogy__images'>
+            {
+              page.gallery.map((image) => {
+                return (
+                  <Picture
+                    src={image.path}
+                    alt={image.alt}
+                    width={400}
+                    height={300}
+                    formats={['avif', 'webp']}
+                    sizes="(max-width: 768px) 80vw, 33vw"
+                  />
+                );
+              })
+            }
+          </div>
+          <div class='pedagogy__content'>
+            <Title animate level='3'>{copy.groupTitle}</Title>
+            <p>{copy.groupIntro}</p>
+            <ul>
+              {copy.groupList.map((item) => <li>{item}</li>)}
+            </ul>
+            <p>{copy.groupOutro}</p>
+          </div>
+        </div>
+        <Waves />
+      </div>
+    </section>
+    <section class='quote' aria-label={copy.quoteLabel}>
+      <div class='container'>
+        <Title animate level='2' class='quote__title'>{copy.quoteTitle}</Title>
+        <div class='quote__content'>
+          <div class='quote__img'>
+            <Picture
+              src={quentin}
+              alt={copy.quoteImgAlt}
+              width={500}
+              height={500}
+              formats={['avif', 'webp']}
+              sizes="(max-width: 768px) 80vw, 40vw"
+            />
+          </div>
+          <blockquote>
+            <p>
+              <Icon name='quote' aria-hidden='true' />
+              {copy.quote}
+              <Icon name='quote' aria-hidden='true' />
+            </p>
+            <footer>
+              <cite>
+                <span>Quentin Vander Meulen</span>
+                {copy.cite}
+              </cite>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+    <BookingCta variant="light" />
+  </Main>
+  <Footer />
+</BaseLayout>
+
+<style lang='scss'>
+  .pedagogy {
+    &__wrapper {
+      display: grid;
+      grid-template-columns: 45% 1fr;
+      gap: var(--space-md);
+      align-items: center;
+
+      @media screen and (max-width: 768px) {
+        grid-template-columns: 1fr;
+        grid-auto-flow: row;
+      }
+    }
+    &__title {
+      grid-column: 1 / span 2;
+      text-align: center;
+
+      @media screen and (max-width: 768px) {
+        grid-column: 1 / span 1;
+      }
+    }
+    &__content {
+      h3 {
+        font-family: var(--ff-pacifico);
+      }
+      ul {
+        list-style: none;
+        background-color: var(--color-white);
+        padding: var(--space-md);
+        border-radius: var(--regular-border-radius);
+        & > li {
+          &::before {
+            content: '✓';
+            margin-right: var(--space-sm);
+          }
+        }
+      }
+    }
+    &__images {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(5, 75px);
+      grid-gap: var(--space-sm);
+
+      picture {
+        overflow: hidden;
+        border-radius: var(--regular-border-radius);
+        box-shadow:
+          0 10px 15px -3px hsla(var(--link-color-primary-hsl), 0.1),
+          0 4px 6px -4px hsla(var(--link-color-primary-hsl), 0.1);
+
+        img {
+          object-fit: cover;
+          width: 100%;
+          height: 100%;
+        }
+        &:nth-child(1) {
+          grid-column: 1 / 3;
+          grid-row: 1 / 4;
+        }
+        &:nth-child(2) {
+          grid-column: 3 / 4;
+          grid-row: 1 / 2;
+        }
+        &:nth-child(3) {
+          grid-column: 3 / 5;
+          grid-row: 2 / 4;
+        }
+        &:nth-child(4) {
+          grid-column: 1/ 2;
+          grid-row: 4 / 5;
+        }
+        &:nth-child(5) {
+          grid-column: 2 / 4;
+          grid-row: 4 / 6;
+        }
+        &:nth-child(6) {
+          grid-column: 4 / 5;
+          grid-row: 4 / 5;
+        }
+      }
+    }
+  }
+  .pedagogy {
+    &__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    &__content {
+      padding: var(--space-block);
+
+      @media screen and (min-width: 992px) {
+        padding: 0;
+      }
+    }
+  }
+  .quote {
+    &__title {
+      text-align: center;
+      margin-bottom: var(--space-heading-after);
+    }
+    &__content {
+      display: flex;
+      gap: var(--space-lg);
+      align-items: center;
+
+      @media screen and (max-width: 992px) {
+        flex-direction: column;
+      }
+
+      & > * {
+        flex: 1;
+      }
+      blockquote {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-base);
+        p {
+          text-align: justify;
+          position: relative;
+          z-index: 1;
+
+          svg {
+            width: 50%;
+            height: 50%;
+            position: absolute;
+            color: var(--color-bg-light-alt);
+            z-index: -1;
+
+            &:first-of-type {
+              transform: rotate(180deg);
+              top: -25%;
+              left: -25%;
+            }
+            &:last-of-type {
+              bottom: -25%;
+              right: -25%;
+            }
+          }
+        }
+        cite {
+          span {
+            display: block;
+            font-family: var(--ff-pacifico);
+            font-weight: bold;
+            font-size: var(--fs-sm);
+          }
+        }
+      }
+    }
+    &__img {
+      max-width: 100%;
+      max-height: 100%;
+
+      img {
+        max-width: 100%;
+        height: auto;
+        max-height: 400px;
+        object-fit: cover;
+        border-radius: var(--regular-border-radius);
+        // 	-webkit-mask-image: url("/images/blob.svg");
+        // 	-webkit-mask-size: contain;
+        // 	-webkit-mask-position: center;
+        // 	-webkit-mask-repeat: no-repeat;
+      }
+    }
+  }
+</style>
