@@ -2,6 +2,12 @@
 
 Toutes les versions du site Maître-Baigneur.
 
+## [2.3.0] - 2026-12-09
+
+Version mineure : Page Tarifs refondue : grille commune natation et bébé nageur par lieu, jauge du prix par séance dans les formules
+
+- Tarifs : page refondue. Plus d'onglets : une grille « En bassin » et une grille « À domicile » communes à la natation et au bébé nageur, chacune sous « Mêmes tarifs pour », liens vers les sections en haut de page. Le build s'arrête si les prix des deux prestations divergent dans prices.json. Carte des formules : jauge du prix par séance comparé à la séance à l'unité (aussi sur les pages Cours de natation et Bébé nageur). Règles bébé nageur à côté des formules sur ordinateur, bloc diplôme extrait dans son composant avec le prix à droite, tableau à domicile pleine largeur, mentions « Soit … par baigneur » raccourcies. Textes FR et EN, document de relecture mis à jour.
+
 ## [2.2.0] - 2026-12-09
 
 Version mineure : FAQ revue et alignée sur le site, FAQ courte sur l'accueil, bébé nageur à domicile, niveaux revus et nouvelle photo de Quentin
