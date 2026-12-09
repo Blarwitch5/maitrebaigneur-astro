@@ -226,6 +226,7 @@ const fr = {
     formulas: 'Nos formules',
     formulasSub: 'Seul ou à partager',
     book: 'Réserver',
+    gaugeLegend: 'Prix par séance, comparé à la séance à {ref}',
     perSession: '/séance',
     savingsSr: "soit {pct} % d'économie par rapport à la séance à {ref}",
     homeTableCaption: 'Tarifs des cours à domicile selon le nombre de baigneurs et la durée',
@@ -247,27 +248,32 @@ const fr = {
       "Consultez les tarifs des cours de natation, bébé nageur, aquaversaire et surveillance d'événements de Maître-Baigneur à Aix-en-Provence. Formules adaptées à tous les niveaux.",
     title: 'Nos tarifs',
     imageAlt: "Enfant sur bouée gonflable avec des lunettes de soleil faisant le signe Rock N' Roll de la main",
-    heading: 'Choisissez votre formule',
     intro:
-      "Que vous soyez à la recherche de leçons de natation en bassin ou à domicile, de cours bébé nageur, ou d'une animation aquatique pour un événement, nous avons ce qu'il vous faut.",
-    tabSwimming: 'Cours de natation',
-    tabBaby: 'Bébé nageur',
-    from: 'dès',
-    swimmingHeading: 'Tarifs des cours de natation',
-    swimmingDescHtml:
-      "Cours pour tous les niveaux, du débutant au nageur avancé, en bassin d'apprentissage ou à domicile. Individuels ou en petit groupe, avec un maître-nageur diplômé d'État. Séances de <strong>30 minutes</strong> en bassin, de 30 minutes ou 1 heure à domicile, à partir de <span class=\"highlight-price\">20 €</span>.",
-    babyHeading: 'Tarifs des cours bébé nageur',
-    babyDescHtml:
-      "Cours dédiés aux enfants de 3 mois à 3 ans pour les initier à l'eau en douceur. Séances de <strong>30 minutes</strong>, à partir de <span class=\"highlight-price\">20 €</span>.",
+      "Les cours de natation et les cours bébé nageur ont les mêmes tarifs. Le prix dépend du lieu, en bassin ou chez vous, et de la formule : à l'unité ou en pack.",
+    navLabel: 'Sur cette page',
+    poolDescHtml:
+      "Séances de <strong>30 minutes</strong> dans nos bassins d'apprentissage, avec un maître-nageur diplômé d'État.",
+    appliesTo: 'Mêmes tarifs pour',
+    forSwimming: 'Cours de natation',
+    forSwimmingAge: 'dès 2 ans et demi',
+    forBaby: 'Bébé nageur',
+    forBabyAge: 'de 3 mois à 3 ans',
+    swimmingOnly: 'Cours de natation uniquement',
+    babyRulesTitle: 'Bébé nageur : bon à savoir',
     babyRulesHtml: [
       'Les cours sont exclusivement réservés aux bébés.',
       'Pour ceux qui ne sont <strong>pas encore totalement propres</strong>, une <strong>couche aquatique est obligatoire</strong>, portée sous le maillot de bain.',
       'Les parents peuvent accompagner leur enfant seul ou à deux, avec le maillot de bain de leur choix.',
       "Le port du bonnet et des lunettes n'est pas obligatoire.",
     ],
+    homeDesc:
+      'Le maître-nageur vient dans votre piscine. Vous payez la séance, que vous soyez un, deux ou trois baigneurs.',
+    homeShortFor: 'Natation ou bébé nageur',
+    homeLongFor: 'Natation',
+    homeBabyNote: "Bébé nageur à domicile : l'eau de la piscine doit être à 30 °C minimum.",
     eventsHeading: 'Événements aquatiques',
     eventsIntro:
-      "Sécurité et animation pour vos événements privés en piscine à Aix-en-Provence — maître-nageur diplômé d'État, matériel de premiers secours inclus.",
+      "Sécurité et animation pour vos événements privés en piscine à Aix-en-Provence, avec un maître-nageur diplômé d'État et le matériel de premiers secours.",
     lifeguardTitle: 'Événements et sécurité aquatique',
     lifeguardDesc:
       "Maître-nageur diplômé d'État pour sécuriser vos événements privés en piscine, de jour comme de nuit. Matériel de premiers secours inclus.",

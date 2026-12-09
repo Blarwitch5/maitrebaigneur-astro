@@ -1,5 +1,6 @@
 ---
 // Page des tarifs, partagée entre /tarifs et /en/prices.
+// Natation et bébé nageur ont la même grille : la page les présente ensemble, par lieu (bassin, domicile).
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Main from '@components/Main.astro';
 
@@ -9,13 +10,14 @@ import PageTitle from '@components/header/PageTitle.astro';
 import SkipToContent from '@components/ui/SkipToContent.astro';
 import { Icon } from 'astro-icon/components';
 
-import SwimmingPrices from '@components/widgets/prices/SwimmingPrices.astro';
-import BabySwimmingPrices from '@components/widgets/prices/BabySwimmingPrices.astro';
+import PoolPackages from '@components/widgets/prices/PoolPackages.astro';
+import DiplomaPrices from '@components/widgets/prices/DiplomaPrices.astro';
 import Title from '@components/ui/Title.astro';
 import Button from '@components/ui/Button.astro';
 
 import tarifs from '@assets/images/bandeaux/bandeau-tarifs.jpg';
 import { getPrices } from '@assets/data/prices.ts';
+import { reservationLink } from '@assets/data/data.json';
 import { formatPrice } from '@utils/formatPrice';
 import { i18n } from '@i18n/index';
 
@@ -23,6 +25,59 @@ const { locale, t, l } = i18n(Astro);
 const copy = t.pricesPage;
 const prices = getPrices(locale);
 const price = (value: number) => formatPrice(value, locale);
+
+const swimming = prices.swimmingLessons;
+const baby = prices.babySwimming;
+
+type HomeItem = { name: string; price: number; extraDesc?: string };
+const homeShort = (swimming.home.formula['30min'] ?? []) as HomeItem[];
+const homeLong = (swimming.home.formula['1h'] ?? []) as HomeItem[];
+const babyHome = baby.home.formula as HomeItem[];
+
+// La page n'affiche qu'une grille pour les deux prestations : le build s'arrête si leurs prix divergent
+// dans prices.json, plutôt que d'afficher un tarif faux.
+const sameList = (a: { price: number; totalPrice?: number }[], b: { price: number; totalPrice?: number }[]) =>
+  a.length === b.length && a.every((item, i) => item.price === b[i].price && item.totalPrice === b[i].totalPrice);
+const swimmingSinglePrices = swimming.pool.single.map((item) => item.price);
+if (
+  swimming.pool.referencePrice !== baby.pool.referencePrice ||
+  !sameList(swimming.pool.formula, baby.pool.formula) ||
+  !baby.pool.single.every((item) => swimmingSinglePrices.includes(item.price)) ||
+  !sameList(homeShort, babyHome)
+) {
+  throw new Error(
+    "PricesView : les tarifs natation et bébé nageur ne sont plus identiques dans prices.json. La page Tarifs les présente dans une seule grille : à revoir."
+  );
+}
+
+// Séances proposées seulement en natation (leçon privée) : signalées sur la carte commune.
+const babySinglePrices = baby.pool.single.map((item) => item.price);
+const pool = {
+  ...swimming.pool,
+  single: swimming.pool.single.map((item) =>
+    babySinglePrices.includes(item.price) ? item : { ...item, extraDesc: copy.swimmingOnly }
+  ),
+};
+
+const homeRows = homeShort.map((item, index) => ({
+  name: item.name,
+  short: item.price,
+  shortExtra: item.extraDesc,
+  long: homeLong[index]?.price,
+  longExtra: homeLong[index]?.extraDesc,
+}));
+
+const sections = [
+  { id: 'bassin', label: t.prices.inPool },
+  { id: 'domicile', label: t.prices.atHome },
+  { id: 'evenements', label: copy.eventsHeading },
+];
+
+// Rappel, sous chaque titre de lieu, que la grille vaut pour les deux prestations.
+const audiences = [
+  { icon: 'fun', label: copy.forSwimming, age: copy.forSwimmingAge },
+  { icon: 'baby', label: copy.forBaby, age: copy.forBabyAge },
+];
 
 const page = {
   metaTitle: copy.metaTitle,
@@ -44,86 +99,118 @@ const page = {
     <section>
       <div class='container'>
         <div class='pricing'>
-          <div>
-            <Title level='2' animate>{copy.heading}</Title>
-            <p>{copy.intro}</p>
-          </div>
-
-          <!-- Onglets principaux : les deux prestations récurrentes -->
-          <div class='pricing__nav tab'>
-            <div class='tab__title'></div>
-            <div class='tab__buttons' role='tablist'>
-              <button
-                id='tab-natation'
-                class='tab__button active'
-                role='tab'
-                aria-selected='true'
-                aria-controls='swimming-station__section'
-                data-option='lecons-de-natation'
-                tabindex='0'
-              >
-                <Icon name='fun' />
-                <span>{copy.tabSwimming}</span>
-                <span class='tab__price'>{copy.from} {price(prices.swimmingLessons.pool.single[0].price)}</span>
-              </button>
-              <button
-                id='tab-bebe'
-                class='tab__button'
-                role='tab'
-                aria-selected='false'
-                aria-controls='baby-swimming__section'
-                data-option='bebe-nageur'
-                tabindex='-1'
-              >
-                <Icon name='baby' />
-                <span>{copy.tabBaby}</span>
-                <span class='tab__price'>{copy.from} {price(prices.babySwimming.pool.single[0].price)}</span>
-              </button>
-            </div>
-          </div>
-
-          <div class='pricing__content tab__panels'>
-            <div
-              id='swimming-station__section'
-              class='pricing__section tab__panel active'
-              role='tabpanel'
-              aria-labelledby='tab-natation'
-            >
-              <Title level='3'>{copy.swimmingHeading}</Title>
-              <p class='desc' set:html={copy.swimmingDescHtml} />
-              <div class='pricing__wrapper'>
-                <SwimmingPrices />
-              </div>
-            </div>
-
-            <div
-              id='baby-swimming__section'
-              class='pricing__section tab__panel'
-              role='tabpanel'
-              aria-labelledby='tab-bebe'
-              aria-hidden='true'
-            >
-              <Title level='3'>{copy.babyHeading}</Title>
-              <p class='desc' set:html={copy.babyDescHtml} />
+          <div class='pricing__intro'>
+            <p class='pricing__lead'>{copy.intro}</p>
+            <nav class='pricing__nav' aria-label={copy.navLabel}>
               <ul>
-                {copy.babyRulesHtml.map((rule) => <li set:html={rule} />)}
+                {sections.map((section) => (
+                  <li><a href={`#${section.id}`}>{section.label}</a></li>
+                ))}
               </ul>
-              <div class='pricing__wrapper'>
-                <BabySwimmingPrices />
-              </div>
-            </div>
+            </nav>
           </div>
 
-          <!-- Section événements : Surveillance + Aquaversaire -->
-          <div class='pricing__events'>
-            <Title level='3' class='pricing__events-title'>{copy.eventsHeading}</Title>
-            <p class='pricing__events-intro'>{copy.eventsIntro}</p>
-            <div class='pricing__events-grid'>
+          <section id='bassin' class='pricing__section' aria-labelledby='bassin-titre'>
+            <Title level='2' id='bassin-titre'>{t.prices.inPool}</Title>
+            <p class='pricing__for'>
+              <span class='pricing__for-label'>{copy.appliesTo}</span>
+              {audiences.map((a) => (
+                <span class='pricing__for-item'>
+                  <Icon name={a.icon} aria-hidden='true' />
+                  <span><strong>{a.label}</strong> <span class='pricing__for-age'>{a.age}</span></span>
+                </span>
+              ))}
+            </p>
+            <p class='pricing__desc' set:html={copy.poolDescHtml} />
+            <div class='pricing__pool'>
+            <div class='packages-container'>
+              <div class='packages packages--carousel' data-carousel>
+                <PoolPackages pool={pool} level='3' />
+              </div>
+            </div>
 
+            <aside class='pricing__note' aria-labelledby='bebe-titre'>
+              <Icon name='baby' aria-hidden='true' />
+              <div>
+                <Title level='3' id='bebe-titre' class='pricing__note-title'>{copy.babyRulesTitle}</Title>
+                <ul>
+                  {copy.babyRulesHtml.map((rule) => <li set:html={rule} />)}
+                </ul>
+              </div>
+            </aside>
+            </div>
+
+            <DiplomaPrices />
+          </section>
+
+          <section id='domicile' class='pricing__section' aria-labelledby='domicile-titre'>
+            <Title level='2' id='domicile-titre'>{t.prices.atHome}</Title>
+            <p class='pricing__for'>
+              <span class='pricing__for-label'>{copy.appliesTo}</span>
+              {audiences.map((a) => (
+                <span class='pricing__for-item'>
+                  <Icon name={a.icon} aria-hidden='true' />
+                  <span><strong>{a.label}</strong> <span class='pricing__for-age'>{a.age}</span></span>
+                </span>
+              ))}
+            </p>
+            <p class='pricing__desc'>{copy.homeDesc}</p>
+            <div class='packages-container'>
+              <div class='packages'>
+                <div class='package package--wide'>
+                  <div class='package__table-wrapper'>
+                    <table class='package__table'>
+                      <caption class='sr-only'>{t.prices.homeTableCaption}</caption>
+                      <thead>
+                        <tr>
+                          <th scope='col'><span class='sr-only'>{t.prices.swimmersCount}</span></th>
+                          <th scope='col'>30 min<span class='pricing__col-for'>{copy.homeShortFor}</span></th>
+                          <th scope='col'>1 h<span class='pricing__col-for'>{copy.homeLongFor}</span></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {homeRows.map((row) => (
+                          <tr>
+                            <th scope='row'>{row.name}</th>
+                            <td>
+                              <span class='package__price'>{price(row.short)}</span>
+                              {row.shortExtra && <span class='package__extra-desc'>{row.shortExtra}</span>}
+                            </td>
+                            <td>
+                              {typeof row.long === 'number' ? (
+                                <>
+                                  <span class='package__price'>{price(row.long)}</span>
+                                  {row.longExtra && <span class='package__extra-desc'>{row.longExtra}</span>}
+                                </>
+                              ) : (
+                                <>
+                                  <span aria-hidden='true'>–</span>
+                                  <span class='sr-only'>{t.prices.notOffered}</span>
+                                </>
+                              )}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  <p class='package__info'>
+                    <Icon name='warning' aria-hidden='true' /> {copy.homeBabyNote}
+                  </p>
+                  <Button href={reservationLink} class='btn btn__regular' newTab>{t.prices.book}</Button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id='evenements' class='pricing__section pricing__events' aria-labelledby='evenements-titre'>
+            <Title level='2' id='evenements-titre'>{copy.eventsHeading}</Title>
+            <p class='pricing__desc'>{copy.eventsIntro}</p>
+            <div class='pricing__events-grid'>
               <div class='package'>
                 <div class='event-header'>
                   <Icon name='event' aria-hidden='true' />
-                  <Title level='4' class='package__title'>{copy.lifeguardTitle}</Title>
+                  <Title level='3' class='package__title'>{copy.lifeguardTitle}</Title>
                 </div>
                 <p>{copy.lifeguardDesc}</p>
                 <ul class='package__list'>
@@ -140,7 +227,7 @@ const page = {
               <div class='package'>
                 <div class='event-header'>
                   <Icon name='aquaversaire' aria-hidden='true' />
-                  <Title level='4' class='package__title'>{copy.birthdayTitle}</Title>
+                  <Title level='3' class='package__title'>{copy.birthdayTitle}</Title>
                 </div>
                 <p>{prices.aquaversaire.desc}</p>
                 <ul class='package__list'>
@@ -153,18 +240,12 @@ const page = {
                     <span class='package__price'>{price(prices.aquaversaire.extra.price)}</span>
                   </li>
                 </ul>
-                <Button
-                  href={`${l('/contact')}?option=organiser-un-aquaversaire`}
-                  class='btn btn__regular'
-                  newTab
-                >
+                <Button href={`${l('/contact')}?option=organiser-un-aquaversaire`} class='btn btn__regular'>
                   {t.prices.quote}
                 </Button>
               </div>
-
             </div>
-          </div>
-
+          </section>
         </div>
       </div>
     </section>
@@ -177,145 +258,215 @@ const page = {
     display: grid;
     // minmax(0, …) : la colonne ne s'élargit pas au contenu (carrousel bord à bord) et reste centrée.
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-md);
+    gap: var(--space-xl);
 
-    .tab {
-      &__title {
-        display: none;
-        opacity: 0;
-        padding: var(--space-md);
-        justify-content: center;
-        font-family: var(--ff-pacifico);
-        font-size: var(--fs-sm);
-
-        @media screen and (max-width: 576px) {
-          opacity: 1;
-          display: flex;
-        }
-      }
-      &__panels {
-        padding-block: var(--space-md);
-      }
-      &__panel {
-        position: relative;
-        width: 100%;
-        max-height: 0;
-        opacity: 0;
-        visibility: hidden;
-        transition:
-          opacity 0.3s ease-in-out,
-          max-height 0s linear 0.3s;
-
-        p {
-          margin-block: 0;
-        }
-        &.active {
-          max-height: 100%;
-          opacity: 1;
-          visibility: visible;
-          transition-delay: 0.3s;
-        }
-        &.previous {
-          position: absolute;
-          top: 0;
-          left: 0;
-          width: 100%;
-          height: auto;
-          opacity: 0;
-          visibility: hidden;
-          transition:
-            opacity 0.3s ease-in-out,
-            height 0s linear;
-        }
-      }
-      &__buttons {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: var(--space-sm);
-      }
-      &__button {
-        padding: var(--space-xs);
-        border: none;
-        border-radius: var(--regular-border-radius);
-        background-color: var(--color-bg-light);
-        cursor: pointer;
-        color: var(--color-black);
-        font-size: var(--fs-base);
-        transition: all 0.2s ease-in-out;
-        box-shadow:
-          0 10px 15px -3px hsla(var(--link-color-primary-hsl), 0.3),
-          0 4px 6px -4px hsla(var(--link-color-primary-hsl), 0.3);
-
-        &:hover {
-          color: var(--color-primary);
-          background-color: var(--color-secondary);
-        }
-        &.active {
-          color: var(--color-white);
-          box-shadow: none;
-          background-color: var(--color-primary);
-          cursor: default;
-        }
-        svg {
-          width: 2.5rem;
-          height: 2.5rem;
-          max-width: var(--space-xl);
-          margin-bottom: var(--space-2xs);
-          display: block;
-          margin-inline: auto;
-          flex-shrink: 0;
-        }
-      }
+    &__intro {
+      display: grid;
+      gap: var(--space-sm);
+      justify-items: center;
+      text-align: center;
     }
 
-    &__content {
-      .highlight-price {
-        font-size: var(--fs-xs);
-        font-weight: bold;
-      }
+    &__lead {
+      max-width: 60ch;
+      margin: 0;
+      font-size: var(--fs-sm);
+      text-wrap: balance;
     }
 
-    // Pas de marge latérale : les grilles tarifaires s'alignent sur la grille « Événements ».
-    &__wrapper {
-      padding-block: var(--space-md);
+    &__nav ul {
       display: flex;
+      flex-wrap: wrap;
       justify-content: center;
-      flex-direction: column;
+      gap: 0 var(--space-md);
+      margin: 0;
+      padding: 0;
+      list-style: none;
     }
 
-    &__events {
-      padding-top: var(--space-lg);
-      border-top: 1px solid hsla(var(--link-color-primary-hsl), 0.1);
+    // Liens d'ancre : style de lien souligné, pour ne pas les confondre avec les étiquettes « Mêmes tarifs pour ».
+    &__nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-weight: 600;
+      color: var(--color-primary);
+      text-decoration: underline;
+      text-decoration-color: hsla(var(--link-color-secondary-hsl), 0.6);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.3em;
+      transition: text-decoration-color 0.2s ease;
+
+      &:hover {
+        text-decoration-color: var(--color-primary);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+        border-radius: var(--small-border-radius);
+      }
+    }
+
+    &__section {
+      display: grid;
+      gap: var(--space-md);
+      // Le style global des <section> ajoute 4rem en haut et en bas : ici, l'écart vient de la grille .pricing.
+      padding-block: 0;
+      // En-tête fixe (80 px max) : le titre reste visible quand on arrive par un lien du haut de page.
+      scroll-margin-top: calc(var(--space-2xl) + var(--space-sm));
+
+      // Les titres h2 des sections reprennent le centrage de l'ancienne page.
+      > :global(h2) {
+        margin: 0;
+        text-align: center;
+      }
+    }
+
+    // La section gère l'espacement : pas de marge propre au bloc diplôme.
+    &__section > :global(.diploma) {
+      margin-top: 0;
+    }
+
+    // « Mêmes tarifs pour » : les deux prestations concernées, juste sous le titre du lieu.
+    &__for {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-2xs) var(--space-xs);
+      margin: 0;
+    }
+
+    &__for-label {
+      flex-basis: 100%;
+      text-align: center;
+      color: var(--color-black-a75);
+    }
+
+    &__for-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2xs);
+      padding: var(--space-3xs) var(--space-sm) var(--space-3xs) var(--space-xs);
+      color: var(--color-primary);
+      background-color: var(--color-bg-light);
+      border: 1px solid hsla(var(--link-color-secondary-hsl), 0.35);
+      border-radius: var(--border-radius);
+
+      svg {
+        flex-shrink: 0;
+        width: 1.75rem;
+        height: 1.75rem;
+      }
+    }
+
+    &__for-age {
+      color: var(--color-black-a75);
+    }
+
+    &__desc {
+      max-width: 65ch;
+      margin: 0 auto;
+      text-align: center;
+      color: var(--color-black-a75);
+    }
+
+    // Le tableau à domicile prend toute la colonne, comme les cartes « En bassin ».
+    &__section :global(.packages > .package--wide:only-child) {
+      flex-basis: 100%;
+    }
+
+    &__col-for {
+      display: block;
+      font-size: var(--fs-base);
+      font-weight: 400;
+      color: var(--color-black-a75);
+    }
+
+    // Sur ordinateur, les règles bébé nageur se placent sous la carte « unité », plus courte que
+    // celle des formules : les conteneurs du carrousel s'effacent (display: contents) pour que
+    // les deux cartes et l'encadré partagent la même grille. Sur mobile, carrousel puis encadré.
+    &__pool {
+      display: grid;
+      gap: var(--space-md);
+
+      @media screen and (min-width: 769px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+
+        > :global(.packages-container),
+        > :global(.packages-container > .packages) {
+          display: contents;
+        }
+
+        :global(.package:first-child) {
+          grid-area: 1 / 1;
+        }
+
+        :global(.package:last-child) {
+          grid-area: 1 / 2 / span 2;
+        }
+
+        .pricing__note {
+          grid-area: 2 / 1;
+        }
+      }
+    }
+
+    // Règles bébé nageur : encadré discret sous la grille commune.
+    &__note {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: flex-start;
+      padding: var(--space-md);
+      background-color: var(--color-bg-light);
+      border-radius: var(--regular-border-radius);
+
+      > svg {
+        flex-shrink: 0;
+        width: 2.5rem;
+        height: 2.5rem;
+        color: var(--color-primary);
+      }
+
+      ul {
+        margin: var(--space-2xs) 0 0;
+        padding-left: var(--space-sm);
+      }
+
+      li + li {
+        margin-top: var(--space-4xs);
+      }
+
+      @media screen and (max-width: 576px) {
+        gap: var(--space-2xs);
+        padding: var(--space-sm);
+
+        > svg {
+          width: 1.75rem;
+          height: 1.75rem;
+        }
+      }
+    }
+
+    &__note-title {
+      margin: 0;
+      font-family: var(--ff-pacifico);
+      font-size: var(--fs-sm);
+      font-weight: 400;
+      color: var(--color-primary);
     }
 
     &__events-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: var(--space-md);
-      margin-top: var(--space-md);
 
       @media screen and (max-width: 768px) {
         grid-template-columns: 1fr;
       }
     }
-  }
-
-  .tab__price {
-    display: block;
-    font-size: var(--fs-base);
-    opacity: 0.75;
-    margin-top: var(--space-5xs);
-  }
-
-  .pricing__events-title {
-    text-align: center;
-  }
-
-  .pricing__events-intro {
-    text-align: center;
-    color: var(--color-black-a75);
-    margin-top: var(--space-2xs);
-    margin-bottom: 0;
   }
 
   .pricing__events-grid .package {
@@ -355,94 +506,13 @@ const page = {
     }
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .pricing__nav a {
+      transition: none;
+    }
+  }
 </style>
 
 <script>
-  const pricesSetup = () => {
-    const tabButtons = document.querySelectorAll<HTMLButtonElement>('.tab__button');
-    const tabPanels = document.querySelectorAll<HTMLDivElement>('.tab__panel');
-
-    if (!tabButtons.length || !tabPanels.length) return;
-
-    function showPanel(panelIndex: number): void {
-      const newPanel = tabPanels[panelIndex];
-      if (!newPanel) return;
-
-      const currentPanel = document.querySelector<HTMLDivElement>(
-        '.pricing__section.previous, .pricing__section.active'
-      );
-
-      if (currentPanel) {
-        currentPanel.classList.remove('active');
-        currentPanel.classList.add('previous');
-        currentPanel.setAttribute('aria-hidden', 'true');
-      }
-      newPanel.classList.add('active');
-      newPanel.classList.remove('previous');
-      newPanel.setAttribute('aria-hidden', 'false');
-
-      tabButtons.forEach((button) => {
-        button.classList.remove('active');
-        button.setAttribute('aria-selected', 'false');
-        button.setAttribute('tabindex', '-1');
-      });
-
-      tabPanels.forEach((panel) => {
-        if (panel !== currentPanel && panel !== newPanel) {
-          panel.classList.remove('active', 'previous');
-          panel.setAttribute('aria-hidden', 'true');
-        }
-      });
-
-      const selectedButton = tabButtons[panelIndex];
-      if (selectedButton) {
-        selectedButton.classList.add('active');
-        selectedButton.setAttribute('aria-selected', 'true');
-        selectedButton.setAttribute('tabindex', '0');
-
-        const labelText = selectedButton.querySelector<HTMLSpanElement>('span:not(.tab__price)')?.innerHTML;
-        if (labelText) {
-          const tabTitle = document.querySelector<HTMLElement>('.tab__title');
-          if (tabTitle) tabTitle.innerHTML = labelText;
-        }
-
-        const option = selectedButton.getAttribute('data-option') || '';
-        const url = new URL(window.location.href);
-        url.searchParams.set('option', option);
-        window.history.replaceState({}, '', url.toString());
-      }
-    }
-
-    const urlOption = new URLSearchParams(window.location.search).get('option');
-    const initialIndex = urlOption
-      ? Array.from(tabButtons).findIndex((btn) => btn.getAttribute('data-option') === urlOption)
-      : -1;
-    showPanel(initialIndex !== -1 ? initialIndex : 0);
-
-    tabButtons.forEach((button, index) => {
-      button.addEventListener('click', () => showPanel(index));
-    });
-
-    const tabList = document.querySelector('[role="tablist"]');
-    tabList?.addEventListener('keydown', (e) => {
-      const ke = e as KeyboardEvent;
-      const currentIndex = Array.from(tabButtons).findIndex(
-        (btn) => btn.getAttribute('aria-selected') === 'true'
-      );
-      let next = currentIndex;
-
-      if (ke.key === 'ArrowRight') next = (currentIndex + 1) % tabButtons.length;
-      else if (ke.key === 'ArrowLeft') next = (currentIndex - 1 + tabButtons.length) % tabButtons.length;
-      else if (ke.key === 'Home') next = 0;
-      else if (ke.key === 'End') next = tabButtons.length - 1;
-      else return;
-
-      ke.preventDefault();
-      showPanel(next);
-      tabButtons[next].focus();
-    });
-  };
-
-  pricesSetup();
-  document.addEventListener('astro:after-swap', pricesSetup);
+  import '@assets/scripts/packagesCarousel';
 </script>

@@ -113,8 +113,8 @@
               },
               "price": 50,
               "extraDesc": {
-                "fr": "Soit 25 € les 30 minutes par baigneur",
-                "en": "That is €25 per swimmer for 30 minutes"
+                "fr": "Soit 25 € par baigneur",
+                "en": "That is €25 per swimmer"
               }
             },
             {
@@ -124,8 +124,8 @@
               },
               "price": 50,
               "extraDesc": {
-                "fr": "Soit 16,70 € les 30 minutes par baigneur",
-                "en": "That is €16.70 per swimmer for 30 minutes"
+                "fr": "Soit 16,70 € par baigneur",
+                "en": "That is €16.70 per swimmer"
               }
             }
           ],
@@ -148,8 +148,8 @@
               },
               "price": 90,
               "extraDesc": {
-                "fr": "Soit 45 € l'heure par baigneur",
-                "en": "That is €45 per swimmer per hour"
+                "fr": "Soit 45 € par baigneur",
+                "en": "That is €45 per swimmer"
               }
             },
             {
@@ -159,8 +159,8 @@
               },
               "price": 90,
               "extraDesc": {
-                "fr": "Soit 30 € l'heure par baigneur",
-                "en": "That is €30 per swimmer per hour"
+                "fr": "Soit 30 € par baigneur",
+                "en": "That is €30 per swimmer"
               }
             }
           ]

@@ -1,26 +1,103 @@
 ---
-import { i18n } from "@i18n/index";
-import { getPrices } from "@assets/data/prices.ts";
-import Title from "@components/ui/Title.astro";
-import { formatPrice } from "@utils/formatPrice";
+/**
+ * Diplôme 50 m et test d'aisance aquatique : bloc affiché sous les tarifs des cours de natation
+ * (page Cours de natation et page Tarifs).
+ */
+import { formatPrice } from '@utils/formatPrice';
+import { i18n } from '@i18n/index';
+import { getPrices } from '@assets/data/prices.ts';
 
-const { locale } = i18n(Astro);
-const prices = getPrices(locale);
+const { locale, t } = i18n(Astro);
+const diploma = getPrices(locale).diploma;
 const price = (value: number) => formatPrice(value, locale);
-const diploma = prices.diploma;
 ---
 
-<div class="packages-container diploma">
-  <div class="packages">
-    <div class="package">
-      <Title level="4" class="package__title">{diploma.name}</Title>
-      <Title level="5" class="package__title--alt">{diploma.name_2}</Title>
-      <ul class="package__list">
-        <li class="package__item">
-          {diploma.distance}
-          <span class="package__price">{price(diploma.price)}</span>
-        </li>
-      </ul>
-    </div>
-  </div>
+<div class='diploma'>
+  <p class='diploma__name diploma__name--fifty'>{t.prices.diploma50}</p>
+  <p class='diploma__name diploma__name--ease'>{t.prices.diplomaEase}</p>
+  <p class='diploma__desc diploma__desc--fifty'>{t.prices.diploma50Desc}</p>
+  <p class='diploma__desc diploma__desc--ease'>{t.prices.diplomaEaseDesc}</p>
+  <p class='diploma__price'>
+    <span class='package__price'>{price(diploma.price)}</span>
+  </p>
 </div>
+
+<style lang='scss'>
+  .diploma {
+    display: grid;
+    // Prix à droite des deux épreuves plutôt que sur une ligne à lui.
+    grid-template-columns: 1fr 1fr auto;
+    grid-template-areas:
+      'fifty ease price'
+      'fifty-desc ease-desc price';
+    column-gap: var(--space-lg);
+    row-gap: var(--space-2xs);
+    align-items: start;
+    width: 100%;
+    margin-top: var(--space-lg);
+    margin-inline: auto;
+    padding: var(--space-md);
+    text-align: left;
+    background-color: var(--color-bg-light);
+    border-radius: var(--regular-border-radius);
+
+    &__name {
+      margin: 0;
+      font-family: var(--ff-pacifico);
+      font-size: var(--fs-sm);
+      line-height: 1.15;
+      color: var(--color-primary);
+      text-wrap: balance;
+
+      &--fifty {
+        grid-area: fifty;
+      }
+
+      &--ease {
+        grid-area: ease;
+      }
+    }
+
+    &__desc {
+      margin: 0;
+      font-size: var(--fs-base);
+      line-height: 1.5;
+      color: var(--color-black-a75);
+
+      &--fifty {
+        grid-area: fifty-desc;
+      }
+
+      &--ease {
+        grid-area: ease-desc;
+      }
+    }
+
+    &__price {
+      grid-area: price;
+      align-self: center;
+      margin: 0;
+    }
+
+    @media screen and (max-width: 768px) {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        'fifty'
+        'fifty-desc'
+        'ease'
+        'ease-desc'
+        'price';
+
+      .diploma__price {
+        justify-self: end;
+        margin-top: var(--space-xs);
+      }
+      width: 100%;
+      padding: var(--space-sm);
+
+      &__name--ease {
+        margin-top: var(--space-sm);
+      }
+    }
+  }
+</style>

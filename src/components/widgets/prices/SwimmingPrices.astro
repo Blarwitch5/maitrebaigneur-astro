@@ -3,6 +3,7 @@ import Button from '@components/ui/Button.astro';
 import Title from '@components/ui/Title.astro';
 import LocationToggle from './LocationToggle.astro';
 import PoolPackages from './PoolPackages.astro';
+import DiplomaPrices from './DiplomaPrices.astro';
 import { formatPrice } from '@utils/formatPrice';
 import { reservationLink } from '@assets/data/data.json';
 import { i18n } from '@i18n/index';
@@ -12,7 +13,6 @@ const { locale, t } = i18n(Astro);
 const prices = getPrices(locale);
 const price = (value: number) => formatPrice(value, locale);
 const swimmingPrices = prices.swimmingLessons;
-const diploma = prices.diploma;
 
 type HomeFormulaItem = { name: string; price: number; extraDesc?: string };
 type HomeFormula = {
@@ -111,90 +111,7 @@ const homeRows = homeFormula30.map((item30, index) => {
   </div>
 </div>
 
-<div class='diploma'>
-  <p class='diploma__name diploma__name--fifty'>{t.prices.diploma50}</p>
-  <p class='diploma__name diploma__name--ease'>{t.prices.diplomaEase}</p>
-  <p class='diploma__desc diploma__desc--fifty'>{t.prices.diploma50Desc}</p>
-  <p class='diploma__desc diploma__desc--ease'>{t.prices.diplomaEaseDesc}</p>
-  <p class='diploma__price'>
-    <span class='package__price'>{price(diploma.price)}</span>
-  </p>
-</div>
-
-<style lang='scss'>
-  .diploma {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-areas:
-      'fifty ease'
-      'fifty-desc ease-desc'
-      'price price';
-    column-gap: var(--space-lg);
-    row-gap: var(--space-2xs);
-    align-items: start;
-    width: 100%;
-    margin-top: var(--space-lg);
-    margin-inline: auto;
-    padding: var(--space-md);
-    text-align: left;
-    background-color: var(--color-bg-light);
-    border-radius: var(--regular-border-radius);
-
-    &__name {
-      margin: 0;
-      font-family: var(--ff-pacifico);
-      font-size: var(--fs-sm);
-      line-height: 1.15;
-      color: var(--color-primary);
-      text-wrap: balance;
-
-      &--fifty {
-        grid-area: fifty;
-      }
-
-      &--ease {
-        grid-area: ease;
-      }
-    }
-
-    &__desc {
-      margin: 0;
-      font-size: var(--fs-base);
-      line-height: 1.5;
-      color: var(--color-black-a75);
-
-      &--fifty {
-        grid-area: fifty-desc;
-      }
-
-      &--ease {
-        grid-area: ease-desc;
-      }
-    }
-
-    &__price {
-      grid-area: price;
-      justify-self: end;
-      margin: var(--space-xs) 0 0;
-    }
-
-    @media screen and (max-width: 768px) {
-      grid-template-columns: 1fr;
-      grid-template-areas:
-        'fifty'
-        'fifty-desc'
-        'ease'
-        'ease-desc'
-        'price';
-      width: 100%;
-      padding: var(--space-sm);
-
-      &__name--ease {
-        margin-top: var(--space-sm);
-      }
-    }
-  }
-</style>
+<DiplomaPrices />
 
 <script>
   import '@assets/scripts/packagesCarousel';

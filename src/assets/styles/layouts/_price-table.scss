@@ -202,10 +202,13 @@ $price-carousel: $price-mobile;
 
     svg {
       flex-shrink: 0;
-      width: 2.5rem;
+      width: 1.75rem;
+      height: 1.75rem;
+      color: var(--color-primary);
 
       @media screen and (max-width: $price-mobile) {
         width: 1.5rem;
+        height: 1.5rem;
       }
     }
   }
@@ -292,34 +295,61 @@ $price-carousel: $price-mobile;
     border-radius: var(--border-radius);
   }
 
-  &__total {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: var(--space-4xs);
+  // Échelle du prix par séance : la piste entière vaut la séance à l'unité,
+  // la partie remplie le prix par séance du pack ; le reste, c'est l'économie.
+  &__gauge-legend {
+    margin: 0;
+    font-size: calc(var(--fs-base) * 0.875);
+    color: var(--color-black-a75);
   }
 
-  // Prix par séance + économie sur une seule ligne
-  &__unit {
+  &__gauge-row {
+    grid-column: 1 / -1;
     display: flex;
     align-items: center;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-    gap: var(--space-4xs) var(--space-3xs);
+    gap: var(--space-2xs);
+    margin-top: var(--space-2xs);
+  }
+
+  &__gauge {
+    display: flex;
+    flex: 1;
+    align-items: stretch;
+    min-height: var(--space-md);
+    background-color: var(--color-white);
+    // Bord à 3:1 minimum : la fin de la piste marque le prix de la séance à l'unité.
+    border: 1px dashed hsla(var(--link-color-primary-hsl), 0.55);
+    border-radius: var(--small-border-radius);
+    overflow: hidden;
+  }
+
+  &__gauge-fill {
+    display: flex;
+    align-items: center;
+    flex: 0 0 calc(var(--share, 1) * 100%);
+    padding-inline: var(--space-2xs);
+    background-color: hsla(var(--link-color-secondary-hsl), 0.22);
+  }
+
+  &__item--featured &__gauge-fill {
+    background-color: hsla(var(--link-color-secondary-hsl), 0.38);
   }
 
   &__per-session {
     font-size: calc(var(--fs-base) * 0.875);
-    font-style: italic;
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
 
   &__savings {
+    flex: 0 0 auto;
+    min-width: 4.5ch;
     padding: 0 var(--space-3xs);
     font-size: calc(var(--fs-base) * 0.875);
     font-weight: 700;
     font-variant-numeric: tabular-nums;
+    text-align: center;
     white-space: nowrap;
     color: var(--color-primary);
     background-color: var(--color-success);

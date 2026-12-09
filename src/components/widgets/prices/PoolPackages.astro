@@ -25,15 +25,18 @@ interface Props {
     single: SingleItem[];
     formula: FormulaItem[];
   };
+  /** Niveau des titres de cartes (le sous-titre prend le niveau suivant). */
+  level?: '3' | '4';
 }
 
-const { pool } = Astro.props;
+const { pool, level = '4' } = Astro.props;
+const subLevel = level === '3' ? '4' : '5';
 const { locale, t } = i18n(Astro);
 const price = (value: number) => formatPrice(value, locale);
 ---
 
 <div class='package'>
-  <Title level='4' class='package__title'>{t.prices.single}</Title>
+  <Title level={level} class='package__title'>{t.prices.single}</Title>
   <ul class='package__list'>
     {
       pool.single.map((item) => (
@@ -48,8 +51,11 @@ const price = (value: number) => formatPrice(value, locale);
 </div>
 
 <div class='package'>
-  <Title level='4' class='package__title'>{t.prices.formulas}</Title>
-  <Title level='5' class='package__subtitle'>{t.prices.formulasSub}</Title>
+  <Title level={level} class='package__title'>{t.prices.formulas}</Title>
+  <Title level={subLevel} class='package__subtitle'>{t.prices.formulasSub}</Title>
+  <p class='package__gauge-legend'>
+    {t.prices.gaugeLegend.replace('{ref}', price(pool.referencePrice))}
+  </p>
   <ul class='package__list'>
     {
       pool.formula.map((item) => {
@@ -60,24 +66,22 @@ const price = (value: number) => formatPrice(value, locale);
               {item.name}
               {item.badge && <span class='package__badge'>{item.badge}</span>}
             </span>
-            <span class='package__total'>
-              <span class='package__price'>{price(item.totalPrice ?? item.price)}</span>
-              {(item.totalPrice || savings > 0) && (
-                <span class='package__unit'>
-                  {item.totalPrice && (
+            <span class='package__price'>{price(item.totalPrice ?? item.price)}</span>
+            {savings > 0 && (
+              <span class='package__gauge-row'>
+                <span class='package__gauge' style={`--share: ${(item.price / pool.referencePrice).toFixed(3)}`}>
+                  <span class='package__gauge-fill'>
                     <span class='package__per-session'>{price(item.price)}{t.prices.perSession}</span>
-                  )}
-                  {savings > 0 && (
-                    <span class='package__savings'>
-                      <span aria-hidden='true'>−{savings} %</span>
-                      <span class='sr-only'>
-                        {t.prices.savingsSr.replace('{pct}', String(savings)).replace('{ref}', price(pool.referencePrice))}
-                      </span>
-                    </span>
-                  )}
+                  </span>
                 </span>
-              )}
-            </span>
+                <span class='package__savings'>
+                  <span aria-hidden='true'>−{savings} %</span>
+                  <span class='sr-only'>
+                    {t.prices.savingsSr.replace('{pct}', String(savings)).replace('{ref}', price(pool.referencePrice))}
+                  </span>
+                </span>
+              </span>
+            )}
             {item.validity && <span class='package__validity'>{item.validity}</span>}
             {item.installments && <span class='package__installments'>{item.installments}</span>}
           </li>

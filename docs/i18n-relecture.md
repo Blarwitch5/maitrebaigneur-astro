@@ -282,11 +282,11 @@ Corriger : note la correction dans la colonne EN (ou en dessous) et renvoie-moi 
 | 50 € | €50 |
 | 90 € | €90 |
 | 2 baigneurs | 2 swimmers |
-| Soit 25 € les 30 minutes par baigneur | That is €25 per swimmer for 30 minutes |
-| Soit 45 € l'heure par baigneur | That is €45 per swimmer per hour |
+| Soit 25 € par baigneur | That is €25 per swimmer |
+| Soit 45 € par baigneur | That is €45 per swimmer |
 | 3 baigneurs | 3 swimmers |
-| Soit 16,70 € les 30 minutes par baigneur | That is €16.70 per swimmer for 30 minutes |
-| Soit 30 € l'heure par baigneur | That is €30 per swimmer per hour |
+| Soit 16,70 € par baigneur | That is €16.70 per swimmer |
+| Soit 30 € par baigneur | That is €30 per swimmer |
 | Diplôme 50m | 50 m certificate |
 | Test d'aisance aquatique | Water confidence test |
 | Nager 50 mètres sans s'arrêter, avec une technique correcte. Demandé pour certaines écoles, l'armée et le concours de professeur des écoles. | Swim 50 metres without stopping, with correct technique. Required by some French schools, the army and the primary teacher exam. |
@@ -404,29 +404,35 @@ Corriger : note la correction dans la colonne EN (ou en dessous) et renvoie-moi 
 
 ## /tarifs → /en/prices
 
-> Questions et réponses alignées bloc par bloc ; la liste des bassins (identique dans les deux langues) est omise.
+> Page refondue en décembre 2026 : une grille commune natation et bébé nageur, par lieu (bassin, domicile).
 
 | Français | English |
 | --- | --- |
 | [title] Tarifs et formules : natation, bébé nageur, événements \| Maître-Baigneur | [title] Prices and packs: swimming, baby swimming, events \| Maître-Baigneur |
 | [description] Consultez les tarifs des cours de natation, bébé nageur, aquaversaire et surveillance d'événements de Maître-Baigneur à Aix-en-Provence. Formules adaptées à tous les niveaux. | [description] Prices for Maître-Baigneur swimming lessons, baby swimming, pool birthday parties and event lifeguarding in Aix-en-Provence. Packs for every level. |
-| Choisissez votre formule | Choose your pack |
-| Que vous soyez à la recherche de leçons de natation en bassin ou à domicile, de cours bébé nageur, ou d'une animation aquatique pour un événement, nous avons ce qu'il vous faut. | Whether you are looking for swimming lessons in a pool or at home, baby swimming, or water activities for an event, we have what you need. |
-| dès 20 € | from €20 |
-| Bébé nageur | Baby swimming |
-| Tarifs des cours de natation | Swimming lesson prices |
-| Cours pour tous les niveaux, du débutant au nageur avancé, en bassin d'apprentissage ou à domicile. Individuels ou en petit groupe, avec un maître-nageur diplômé d'État. Séances de | Lessons for every level, from beginners to advanced swimmers, in a partner pool or at your home. One-to-one or in a small group, with a state-qualified swimming instructor. |
-| 30 minutes | 30-minute |
-| en bassin, de 30 minutes ou 1 heure à domicile, à partir de | sessions in a pool, 30 minutes or 1 hour at home, from |
-| Tarifs des cours bébé nageur | Baby swimming prices |
-| Cours dédiés aux enfants de 3 mois à 3 ans pour les initier à l'eau en douceur. Séances de | Lessons for children aged 3 months to 3 years, a gentle first contact with the water. |
-| , à partir de | sessions, from |
-| Les cours sont exclusivement réservés aux bébés. | These lessons are for babies only. |
-| couche aquatique est obligatoire | under their swimsuit. |
-| , portée sous le maillot de bain. | One or two parents can join their child, in the swimwear of their choice. |
-| Le port du bonnet et des lunettes n'est pas obligatoire. | [aria-label] Where the sessions take place |
+| Les cours de natation et les cours bébé nageur ont les mêmes tarifs. Le prix dépend du lieu, en bassin ou chez vous, et de la formule : à l'unité ou en pack. | Swimming lessons and baby swimming cost the same. The price depends on where the lesson takes place, in a pool or at your home, and on whether you book single sessions or a pack. |
+| [aria-label] Sur cette page | [aria-label] On this page |
+| En bassin | In a pool |
+| À domicile | At your home |
 | Événements aquatiques | Pool events |
-| Sécurité et animation pour vos événements privés en piscine à Aix-en-Provence — maître-nageur diplômé d'État, matériel de premiers secours inclus. | Safety and activities for your private pool events in Aix-en-Provence, with a state-qualified swimming instructor and first-aid kit included. |
+| Mêmes tarifs pour | Same prices for |
+| Cours de natation | Swimming lessons |
+| dès 2 ans et demi | from age 2½ |
+| Bébé nageur | Baby swimming |
+| de 3 mois à 3 ans | 3 months to 3 years |
+| Séances de **30 minutes** dans nos bassins d'apprentissage, avec un maître-nageur diplômé d'État. | **30-minute** sessions in our partner pools, with a state-qualified swimming instructor. |
+| Cours de natation uniquement | Swimming lessons only |
+| Prix par séance, comparé à la séance à 25 € (aussi sur les pages Cours de natation et Bébé nageur) | Price per session, compared with a €25 single session (also on the Swimming lessons and Baby swimming pages) |
+| Bébé nageur : bon à savoir | Baby swimming: good to know |
+| Les cours sont exclusivement réservés aux bébés. | These lessons are for babies only. |
+| Pour ceux qui ne sont **pas encore totalement propres**, une **couche aquatique est obligatoire**, portée sous le maillot de bain. | Babies who are **not yet fully potty-trained** **must wear a swim nappy** under their swimsuit. |
+| Les parents peuvent accompagner leur enfant seul ou à deux, avec le maillot de bain de leur choix. | One or two parents can join their child, in the swimwear of their choice. |
+| Le port du bonnet et des lunettes n'est pas obligatoire. | Swim caps and goggles are optional. |
+| Le maître-nageur vient dans votre piscine. Vous payez la séance, que vous soyez un, deux ou trois baigneurs. | The instructor comes to your own pool. You pay per session, whether there are one, two or three swimmers. |
+| Natation ou bébé nageur | Swimming or baby swimming |
+| Natation | Swimming |
+| Bébé nageur à domicile : l'eau de la piscine doit être à 30 °C minimum. | Baby swimming at home: the pool water must be at least 30°C. |
+| Sécurité et animation pour vos événements privés en piscine à Aix-en-Provence, avec un maître-nageur diplômé d'État et le matériel de premiers secours. | Safety and activities for your private pool events in Aix-en-Provence, with a state-qualified swimming instructor and first-aid kit included. |
 | Maître-nageur diplômé d'État pour sécuriser vos événements privés en piscine, de jour comme de nuit. Matériel de premiers secours inclus. | A state-qualified swimming instructor to keep your private pool events safe, day or night. First-aid kit included. |
 
 ## /faq → /en/faq

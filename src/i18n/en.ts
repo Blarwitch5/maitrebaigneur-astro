@@ -226,6 +226,7 @@ const en: Dictionary = {
     formulas: 'Our packs',
     formulasSub: 'For you alone or to share',
     book: 'Book',
+    gaugeLegend: 'Price per session, compared with a {ref} single session',
     perSession: '/session',
     savingsSr: 'a saving of {pct}% compared with a {ref} single session',
     homeTableCaption: 'Prices for lessons at home by number of swimmers and length',
@@ -247,24 +248,29 @@ const en: Dictionary = {
       'Prices for Maître-Baigneur swimming lessons, baby swimming, pool birthday parties and event lifeguarding in Aix-en-Provence. Packs for every level.',
     title: 'Our prices',
     imageAlt: 'Child on an inflatable ring wearing sunglasses and making a rock ’n’ roll hand sign',
-    heading: 'Choose your pack',
     intro:
-      'Whether you are looking for swimming lessons in a pool or at home, baby swimming, or water activities for an event, we have what you need.',
-    tabSwimming: 'Swimming lessons',
-    tabBaby: 'Baby swimming',
-    from: 'from',
-    swimmingHeading: 'Swimming lesson prices',
-    swimmingDescHtml:
-      'Lessons for every level, from beginners to advanced swimmers, in a partner pool or at your home. One-to-one or in a small group, with a state-qualified swimming instructor. <strong>30-minute</strong> sessions in a pool, 30 minutes or 1 hour at home, from <span class="highlight-price">€20</span>.',
-    babyHeading: 'Baby swimming prices',
-    babyDescHtml:
-      'Lessons for children aged 3 months to 3 years, a gentle first contact with the water. <strong>30-minute</strong> sessions, from <span class="highlight-price">€20</span>.',
+      'Swimming lessons and baby swimming cost the same. The price depends on where the lesson takes place, in a pool or at your home, and on whether you book single sessions or a pack.',
+    navLabel: 'On this page',
+    poolDescHtml:
+      '<strong>30-minute</strong> sessions in our partner pools, with a state-qualified swimming instructor.',
+    appliesTo: 'Same prices for',
+    forSwimming: 'Swimming lessons',
+    forSwimmingAge: 'from age 2½',
+    forBaby: 'Baby swimming',
+    forBabyAge: '3 months to 3 years',
+    swimmingOnly: 'Swimming lessons only',
+    babyRulesTitle: 'Baby swimming: good to know',
     babyRulesHtml: [
       'These lessons are for babies only.',
       'Babies who are <strong>not yet fully potty-trained</strong> <strong>must wear a swim nappy</strong> under their swimsuit.',
       'One or two parents can join their child, in the swimwear of their choice.',
       'Swim caps and goggles are optional.',
     ],
+    homeDesc:
+      'The instructor comes to your own pool. You pay per session, whether there are one, two or three swimmers.',
+    homeShortFor: 'Swimming or baby swimming',
+    homeLongFor: 'Swimming',
+    homeBabyNote: 'Baby swimming at home: the pool water must be at least 30°C.',
     eventsHeading: 'Pool events',
     eventsIntro:
       'Safety and activities for your private pool events in Aix-en-Provence, with a state-qualified swimming instructor and first-aid kit included.',
