@@ -51,6 +51,17 @@ const isSingleImage = galleryImages.length === 1;
 
 const poolServices = poolsData.find((p) => p.slug === poolSlug)?.services ?? [];
 const poolAddress = poolData.data.pool.address;
+
+// Photos du lieu pour le JSON-LD : bandeau (16:9) et vignette (4:3), en URL absolue.
+// Seules les photos propres au bassin (fichiers <slug>-…) sont gardées, pas les images génériques.
+const poolCard = poolsData.find((p) => p.slug === poolSlug)?.image.path;
+const schemaImages = (
+  await Promise.all(
+    [pool.image.path, poolCard]
+      .filter((src): src is ImageMetadata => !!src && src.src.includes(`/${poolSlug}-`))
+      .map((src) => getImage({ src, format: 'jpg', width: src.width, quality: 80 }))
+  )
+).map((img) => new URL(img.src, Astro.site).href);
 const poolSchema = poolAddress
   ? {
       "@context": "https://schema.org",
@@ -59,6 +70,7 @@ const poolSchema = poolAddress
       "url": `https://www.maitrebaigneur.com${l(`/bassins/${poolSlug}`)}`,
       "inLanguage": t.meta.htmlLang,
       "priceRange": "€20-€90",
+      ...(schemaImages.length ? { "image": schemaImages } : {}),
       "address": {
         "@type": "PostalAddress",
         "streetAddress": poolAddress,
@@ -67,7 +79,8 @@ const poolSchema = poolAddress
       "parentOrganization": {
         "@type": "LocalBusiness",
         "name": "Maître-Baigneur",
-        "url": "https://www.maitrebaigneur.com"
+        "url": "https://www.maitrebaigneur.com",
+        "image": "https://www.maitrebaigneur.com/images/og/og-default.jpg"
       }
     }
   : null;
