@@ -368,38 +368,37 @@ Corriger : note la correction dans la colonne EN (ou en dessous) et renvoie-moi 
 | --- | --- |
 | [title] Cours bébé nageur à Aix-en-Provence dès 3 mois \| Maître-Baigneur | [title] Baby swimming in Aix-en-Provence from 3 months \| Maître-Baigneur |
 | [description] Cours bébé nageur à Aix-en-Provence dès 3 mois avec Maître-Baigneur. Séances en petit groupe le week-end, encadrées par un maître-nageur diplômé d'État. | [description] Baby swimming lessons in Aix-en-Provence from 3 months with Maître-Baigneur. Small-group sessions at weekends, led by a state-qualified swimming instructor. |
-| [aria-label] Informations concernant la section bébé nageur | [aria-label] About baby swimming |
-| Qu’est-ce que le bébé-nageur avec Maître-Baigneur ? | What is baby swimming with Maître-Baigneur? |
-| Offrez à votre bébé un moment privilégié d'éveil et de motricité dans une eau chaude et une ambiance ludique. Nos cours de bébé nageur sont conçus pour : | Give your baby a special time to explore and move in warm water, in a playful setting. Our baby swimming lessons are designed to: |
-| Favoriser le bien-être et l'amusement de votre enfant | Support your child’s well-being and enjoyment |
-| Respecter notre pédagogie axée sur la découverte | Follow our discovery-based teaching approach |
-| Mettre en place des activités favorisant la motricité et la découverte | Offer activities that build motor skills and curiosity |
-| Proposer une ambiance propice au développement | Create a setting that supports development |
-| Accompagner les parents et le bébé dans une expérience unique de complicité | Share a unique bonding experience between parent and baby |
-| Nos maîtres-nageurs diplômés d'État sont formés pour vous accompagner dans cette nouvelle expérience. Découvrez dès maintenant notre programme pour le développement de votre bébé dans une ambiance propice à l'épanouissement. | Our state-qualified swimming instructors are trained to guide you through this new experience. Discover our programme for your baby’s development in a nurturing setting. |
+| Le bébé nageur avec Maître-Baigneur | Baby swimming with Maître-Baigneur |
+| Votre bébé découvre l’eau avec vous, dans une eau chaude et une ambiance de jeu. Un maître-nageur diplômé d’État encadre chaque séance et vous accompagne dans cette première expérience. | Your baby discovers the water with you, in warm water and a playful setting. A state-qualified swimming instructor leads every session and guides you through this first experience. |
+| Des activités d’éveil qui font travailler sa motricité | Early-learning activities that build motor skills |
+| Une pédagogie fondée sur la découverte | A discovery-based teaching approach |
+| Un moment de complicité entre vous et votre bébé | A shared moment between you and your baby |
+| Réserver une séance | Book a session |
+| Voir les tarifs | See prices |
 | [alt] Bébé dans les bras du maître-nageur, un jouet à la main | [alt] Baby in the instructor’s arms, holding a toy |
 | [alt] Bébé installé sur des frites aux côtés de sa maman | [alt] Baby resting on pool noodles next to their mother |
 | [alt] Maman immergeant doucement son bébé dans l’eau | [alt] Mother gently dipping her baby into the water |
 | [alt] Bébé mordillant un jouet dans les bras de sa maman | [alt] Baby chewing a toy in their mother’s arms |
 | [alt] Maman et son bébé nageant ensemble dans la piscine | [alt] Mother and baby swimming together in the pool |
-| Informations importantes | Good to know |
-| Les cours durent | Lessons last |
-| Les cours sont réservés aux bébés de 3 à 36 mois. | Lessons are for babies aged 3 to 36 months. |
-| Pour ceux qui ne sont | Babies who are |
-| pas encore totalement propres | not yet fully potty-trained |
-| , une | must wear a swim nappy |
-| couche aquatique est obligatoire | under the swimsuit of your choice, so it stays in place. |
-| , portée sous le maillot de bain de leur choix, afin d'assurer un bon maintien. | One or two parents can join their child, in the swimwear of their choice. |
-| Les parents peuvent accompagner leur enfant seul ou à deux, avec le maillot de bain de leur choix. | Swim caps and goggles are optional. |
-| Le port du bonnet et des lunettes de piscine n’est pas obligatoire. | Lessons at |
-| Cours le | weekends |
-| week-end | , depending on the pool |
-| , selon le bassin | Two levels to choose from |
-| Deux choix de niveaux | Level 1 |
-| Niveau 1 | : my baby is a beginner and has never been under water. We are starting with immersions |
-| : Mon bébé est débutant, il n'est jamais allé sous l'eau. Nous en sommes au début des immersions | Level 2 |
-| Niveau 2 | : my baby is comfortable with immersions, and we are starting life-saving reflexes |
-| : Mon bébé maîtrise les immersions, je commence les réflexes anti-noyade | Baby swimming prices |
+| La séance | The session |
+| 30 minutes | 30 minutes |
+| De 3 à 36 mois | Ages 3 to 36 months |
+| Le week-end, selon le bassin | At weekends, depending on the pool |
+| Un parent ou les deux accompagnent l’enfant | One or both parents join their child |
+| À prévoir | What to bring |
+| Un maillot de bain pour votre bébé et pour vous | Swimwear for your baby and for you |
+| Une couche aquatique sous le maillot, obligatoire si votre enfant n’est pas encore propre | A swim nappy under the swimsuit, required if your child is not yet potty-trained |
+| Bonnet et lunettes : facultatifs | Swim cap and goggles: optional |
+| Deux niveaux | Two levels |
+| Choisissez celui qui correspond à votre bébé. | Choose the one that fits your baby. |
+| Niveau 1 | Level 1 |
+| Mon bébé débute : il n’est jamais allé sous l’eau. On commence les immersions. | My baby is a beginner and has never been under water. We start with immersions. |
+| Niveau 2 | Level 2 |
+| Mon bébé maîtrise les immersions : on aborde les réflexes anti-noyade. | My baby is comfortable with immersions. We work on life-saving reflexes. |
+| Et ensuite | What comes next |
+| Dès 2 ans et demi | From 2½ years old |
+| Pour continuer après le bébé nageur, le premier groupe de nos cours de natation. | To carry on after baby swimming, the first group in our swimming lessons. |
+| Voir le parcours natation | See the swimming pathway |
 | Tarifs bébé nageur | [aria-label] Where the sessions take place |
 | [aria-label] Lieu des séances | In a pool |
 | En bassin | At your home |

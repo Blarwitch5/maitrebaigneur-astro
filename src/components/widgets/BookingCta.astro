@@ -30,10 +30,10 @@ const isLight = variant === 'light';
       <Picture
         src={joinus}
         alt={t.booking.imgAlt}
-        width={600}
-        height={800}
+        width={800}
+        height={600}
         formats={['avif', 'webp']}
-        sizes="(max-width: 768px) 0px, (max-width: 992px) 40vw, 33vw"
+        sizes="(max-width: 768px) 90vw, (max-width: 992px) 40vw, 33vw"
       />
     </div>
     <div class:list={['booking__content', { 'booking__content--light': isLight }]} data-aos='zoom-in'>
@@ -87,6 +87,13 @@ const isLight = variant === 'light';
       height: 100%;
       max-height: 370px;
       object-fit: contain;
+
+      // Sur mobile, la photo s'affiche en entier, à ses proportions d'origine (4:3).
+      @media screen and (max-width: 768px) {
+        width: 100%;
+        height: auto;
+        max-height: none;
+      }
     }
   }
 

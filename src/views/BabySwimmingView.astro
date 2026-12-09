@@ -9,6 +9,8 @@ import SkipToContent from '@components/ui/SkipToContent.astro';
 import BabySwimmingPrices from '@components/widgets/prices/BabySwimmingPrices.astro';
 import PoolsByService from '@components/widgets/PoolsByService.astro';
 import Title from '@components/ui/Title.astro';
+import Waves from '@components/ui/shapes/Waves.astro';
+import Button from '@components/ui/Button.astro';
 import { Image } from 'astro:assets';
 
 import bebenageur from '@assets/images/bandeaux/bandeau-bebe-nageur.jpg';
@@ -18,10 +20,18 @@ import bebenageur2 from '@assets/images/prestations/bebe-nageur/bebe-nageur-02-i
 import bebenageur3 from '@assets/images/prestations/bebe-nageur/bebe-nageur-03-frites-avec-maman.jpg';
 import bebenageur4 from '@assets/images/prestations/bebe-nageur/bebe-nageur-04-jouet-avec-maman.jpg';
 import bebenageur5 from '@assets/images/prestations/bebe-nageur/bebe-nageur-05-nage-avec-maman.jpg';
+import { reservationLink } from '@assets/data/data.json';
+import { getLevels } from '@assets/data/levels.ts';
 import { i18n } from '@i18n/index';
 
-const { t, l } = i18n(Astro);
+const { locale, t, l } = i18n(Astro);
 const copy = t.babyPage;
+
+// Suite possible du bébé nageur : le premier groupe du parcours enfant (nom et âge lus dans levels.ts).
+const NEXT_SLUG = 'baigneur-en-douceur';
+const nextLevel = getLevels(locale).find((level) => level.slug === NEXT_SLUG);
+// Les noms des groupes restent en français (noms de marque) : balisés comme tels en anglais.
+const nameLang = locale === 'en' ? 'fr' : undefined;
 
 //data
 const page = {
@@ -85,140 +95,165 @@ const serviceSchema = {
   <Header />
   <PageTitle pageTitle={page.title} pageImagePath={page.image.path} pageImageAlt={page.image.alt} />
   <Main>
-    <section class='baby-swimmer' aria-label={copy.sectionLabel}>
-      <div class='container'>
-        <div class='baby-swimmer__wrapper'>
-          <Title animate level='2' class='baby-swimmer__title'>
-            {copy.heading}
-          </Title>
-          <div class='baby-swimmer__txt'>
-            <p>{copy.intro}</p>
-              <ul>
-                {copy.goals.map((goal) => <li>{goal}</li>)}
-              </ul>
-            <p>{copy.outro}</p>
+    <section class='baby-intro' aria-labelledby='baby-heading'>
+      <div class='container baby-intro__grid'>
+        <div class='baby-intro__txt'>
+          <Title animate level='2' id='baby-heading'>{copy.heading}</Title>
+          <p>{copy.intro}</p>
+          <ul class='baby-intro__points'>
+            {copy.points.map((point) => <li>{point}</li>)}
+          </ul>
+          <div class='baby-intro__actions'>
+            <Button class:list={['btn', 'btn__regular']} href={reservationLink} newTab aria-label={t.levels.bookLabel}>
+              {t.levels.book}
+            </Button>
+            <Button class:list={['btn', 'btn__outline']} href='#tarifs'>
+              {t.levels.seePrices}
+            </Button>
           </div>
-          <div class='baby-swimmer__images'>
-            {
-              page.gallery.map((galleryImage) => {
-                return (
-                  <Image
-                    src={galleryImage.path}
-                    alt={galleryImage.alt}
-                    width={300}
-                    height={400}
-                    format="webp"
-                    quality={70}
-                    sizes="(max-width: 768px) 80vw, 30vw"
-                  />
-                );
-              })
-            }
-          </div>
-          <div class='baby-swimmer__info'>
-            <Title level='3'>{copy.infoHeading}</Title>
-            <ul>
-              {copy.infoHtml.map((item) => <li set:html={item} />)}
-
-              <li>
-                {copy.levelsChoice}
-                <ul>
-                  {copy.levelsHtml.map((item) => <li set:html={item} />)}
-                </ul>
-              </li>
-            </ul>
-          </div>
+        </div>
+        <div class='baby-intro__images'>
+          {
+            page.gallery.map((galleryImage) => (
+              <Image
+                src={galleryImage.path}
+                alt={galleryImage.alt}
+                width={300}
+                height={400}
+                format='webp'
+                quality={70}
+                sizes='(max-width: 768px) 45vw, 25vw'
+              />
+            ))
+          }
         </div>
       </div>
     </section>
-    <section>
+
+    <section class='baby-practical bg-light-alt' aria-labelledby='baby-levels-heading'>
+      <Waves atTopOfSection />
+      <div class='container'>
+        <div class='baby-practical__facts'>
+          <div class='baby-practical__block'>
+            <Title level='3'>{copy.sessionHeading}</Title>
+            <ul>
+              {copy.sessionHtml.map((item) => <li set:html={item} />)}
+            </ul>
+          </div>
+          <div class='baby-practical__block'>
+            <Title level='3'>{copy.bringHeading}</Title>
+            <ul>
+              {copy.bringHtml.map((item) => <li set:html={item} />)}
+            </ul>
+          </div>
+        </div>
+
+        <div class='baby-path'>
+          <Title level='3' id='baby-levels-heading'>{copy.levelsHeading}</Title>
+          <p class='baby-path__intro'>{copy.levelsIntro}</p>
+          <ol class='baby-path__list'>
+            {
+              copy.levels.map((level) => (
+                <li class='baby-path__step'>
+                  <span class='baby-path__node' aria-hidden='true' />
+                  <p class='baby-path__name'>{level.name}</p>
+                  <p class='baby-path__text'>{level.text}</p>
+                </li>
+              ))
+            }
+            {
+              nextLevel && (
+                <li class='baby-path__step baby-path__step--next'>
+                  <span class='baby-path__node' aria-hidden='true' />
+                  <p class='baby-path__label'>{copy.nextLabel}</p>
+                  <p class='baby-path__name' lang={nameLang}>{nextLevel.name}</p>
+                  {nextLevel.age && <p class='baby-path__age'>{nextLevel.age}</p>}
+                  <p class='baby-path__text'>{copy.nextText}</p>
+                  <a class='baby-path__link' href={`${l('/prestations/cours-de-natation')}#${NEXT_SLUG}`}>
+                    {copy.nextLink}
+                  </a>
+                </li>
+              )
+            }
+          </ol>
+        </div>
+      </div>
+      <Waves />
+    </section>
+
+    <section id='tarifs'>
       <div class='container'>
         <Title animate level='2'>{copy.pricesHeading}</Title>
 
         <BabySwimmingPrices />
       </div>
     </section>
-    <PoolsByService serviceHref="/prestations/cours-bebe-nageur" />
+    <PoolsByService serviceHref='/prestations/cours-bebe-nageur' />
   </Main>
   <Footer />
 </BaseLayout>
 
 <style lang='scss'>
-  .baby-swimmer {
-    &__wrapper {
+  .baby-intro {
+    &__grid {
       display: grid;
-      grid-template-columns: 45% 1fr;
-      gap: var(--space-md);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
       align-items: center;
 
       @media screen and (max-width: 768px) {
         grid-template-columns: 1fr;
-        grid-auto-flow: row;
+        gap: var(--space-lg);
       }
     }
-    &__title {
-      grid-column: 1 / span 2;
 
-      @media screen and (max-width: 768px) {
-        grid-column: 1 / span 1;
-      }
-    }
-    &__info {
-      grid-column: 1 / span 2;
-      padding: var(--space-md);
-      background-color: var(--color-bg-light-alt);
-      border-radius: var(--regular-border-radius);
-
-      @media screen and (max-width: 768px) {
-        grid-column: 1 / span 1;
-      }
-    }
     &__txt {
-      ul {
+      max-width: 34rem;
+    }
+
+    &__points {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      gap: var(--space-3xs);
+
+      li {
         position: relative;
+        padding-left: calc(var(--space-sm) + var(--space-3xs));
 
-        list-style: none;
-        background-color: var(--color-bg-light);
-        padding: var(--space-md);
-        border-radius: var(--regular-border-radius);
-
-        &::after {
+        // Même pastille que les repères de la frise des niveaux.
+        &::before {
           content: '';
           position: absolute;
-          top: 0;
           left: 0;
-          width: 100%;
-          height: 100%;
-          border-radius: var(--regular-border-radius);
-          background-image: url('../../assets/images/icons/baby.svg');
-          background-repeat: no-repeat;
-          background-size: contain;
-          background-position: bottom right;
-          opacity: 0.05;
-        }
-        & > li {
-          &::before {
-            content: '✓';
-            margin-right: var(--space-sm);
-          }
+          top: 0.45em;
+          width: 0.7em;
+          height: 0.7em;
+          border-radius: 50%;
+          background-color: var(--color-secondary);
         }
       }
     }
+
+    &__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+    }
+
     &__images {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       grid-template-rows: repeat(5, 75px);
-      grid-gap: var(--space-sm);
+      gap: var(--space-2xs);
 
       img {
-        overflow: hidden;
         border-radius: var(--regular-border-radius);
-        box-shadow:
-          0 10px 15px -3px hsla(var(--link-color-primary-hsl), 0.1),
-          0 4px 6px -4px hsla(var(--link-color-primary-hsl), 0.1);
         object-fit: cover;
         width: 100%;
         height: 100%;
+
         &:nth-child(1) {
           grid-column: 2 / 4;
           grid-row: 1 / 3;
@@ -239,6 +274,138 @@ const serviceSchema = {
           grid-row: 5 / 6;
           grid-column: 2 / 3;
         }
+      }
+    }
+  }
+
+  .baby-practical {
+    &__facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+
+      @media screen and (max-width: 768px) {
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+      }
+    }
+
+    // Les deux titres partent de la même ligne.
+    &__block > :first-child {
+      margin-top: 0;
+    }
+
+    &__block ul {
+      padding-left: var(--space-sm);
+      display: grid;
+      gap: var(--space-3xs);
+    }
+  }
+
+  // Mini-frise : mêmes repères que la frise des niveaux de natation (piste pointillée, pastilles).
+  .baby-path {
+    --bp-line: hsla(var(--link-color-primary-hsl), 0.25);
+    --bp-node: 1.25rem;
+    --bp-gap: var(--space-md);
+    --bp-muted: hsla(var(--link-color-txt-hsl), 0.74);
+
+    margin-top: var(--space-xl);
+
+    &__intro {
+      color: var(--bp-muted);
+    }
+
+    &__list {
+      list-style: none;
+      padding: 0;
+      margin-top: var(--space-md);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--bp-gap);
+    }
+
+    &__step {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3xs);
+
+      p {
+        margin: 0;
+      }
+
+      // Piste pointillée jusqu'au repère suivant.
+      &:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        top: calc(var(--bp-node) / 2 - 1px);
+        left: calc(var(--bp-node) + 4px);
+        width: calc(100% + var(--bp-gap) - var(--bp-node) - 8px);
+        height: 3px;
+        background: repeating-linear-gradient(90deg, var(--bp-line) 0 8px, transparent 8px 13px);
+      }
+    }
+
+    &__node {
+      display: block;
+      width: var(--bp-node);
+      height: var(--bp-node);
+      margin-bottom: var(--space-2xs);
+      border-radius: 50%;
+      border: 2px solid var(--color-secondary);
+      background-color: var(--color-secondary);
+    }
+
+    // La suite possible sort du bébé nageur : repère vide, comme une étape à venir.
+    &__step--next .baby-path__node {
+      border-color: var(--color-primary);
+      background-color: var(--color-white);
+    }
+
+    &__name {
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+    &__label,
+    &__age {
+      color: var(--bp-muted);
+    }
+
+    &__link {
+      align-self: flex-start;
+      margin-top: var(--space-2xs);
+      color: var(--color-primary);
+      font-weight: 600;
+
+      &:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 3px;
+        border-radius: 2px;
+      }
+    }
+
+    // Sur mobile, la frise devient verticale, comme celle des niveaux de natation.
+    @media screen and (max-width: 768px) {
+      &__list {
+        grid-template-columns: 1fr;
+        padding-left: calc(var(--bp-node) + var(--space-sm));
+      }
+
+      &__node {
+        position: absolute;
+        top: 0.2em;
+        left: calc((var(--bp-node) + var(--space-sm)) * -1);
+        margin: 0;
+      }
+
+      &__step:not(:last-child)::after {
+        top: calc(0.2em + var(--bp-node) + 4px);
+        left: calc((var(--bp-node) + var(--space-sm)) * -1 + var(--bp-node) / 2 - 1px);
+        width: 3px;
+        height: calc(100% + var(--bp-gap) - var(--bp-node) - 8px);
+        background: repeating-linear-gradient(180deg, var(--bp-line) 0 8px, transparent 8px 13px);
       }
     }
   }
