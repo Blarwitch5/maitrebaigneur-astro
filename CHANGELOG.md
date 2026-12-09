@@ -2,6 +2,12 @@
 
 Toutes les versions du site Maître-Baigneur.
 
+## [2.3.1] - 2026-12-09
+
+Version corrective : Prix des pages Cours de natation et Bébé nageur : sélecteur corrigé, lien vers les tarifs, diplôme affiché une seule fois
+
+- Prix des pages Cours de natation et Bébé nageur : sélecteur « En bassin / À domicile » en Raleway et aligné à gauche sous le titre, titres des cartes en h3. Sur ordinateur, un lien « Voir tous les tarifs » se place sous la carte à l'unité (mise en page commune avec la page Tarifs, dans _price-table.scss). Bloc diplôme et test d'aisance sorti des onglets sur la page natation, affiché une seule fois sous le sélecteur, et adapté à la largeur disponible. Pourcentage d'économie écrit « −8% » en anglais. Textes FR et EN, document de relecture mis à jour.
+
 ## [2.3.0] - 2026-12-09
 
 Version mineure : Page Tarifs refondue : grille commune natation et bébé nageur par lieu, jauge du prix par séance dans les formules
