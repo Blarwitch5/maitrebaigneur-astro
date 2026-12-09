@@ -195,7 +195,7 @@ import "../assets/styles/main.scss";
   <body>
     <slot />
     <!-- Pas encore de mentions légales en anglais : le lien mène à la page française. -->
-    <ChatWidget client:idle locale={locale} labels={t.chat} privacyHref='/mentions-legales#chatbot' />
+    <ChatWidget client:idle locale={locale} labels={t.chat} privacyHref={`${localizePath('/mentions-legales', locale)}#chatbot`} />
     <Analytics />
     <script src="../assets/scripts/navbar.js"></script>
     <script>
