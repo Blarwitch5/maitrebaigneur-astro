@@ -392,7 +392,7 @@ Corriger : note la correction dans la colonne EN (ou en dessous) et renvoie-moi 
 | Deux niveaux | Two levels |
 | Choisissez celui qui correspond à votre bébé. | Choose the one that fits your baby. |
 | Niveau 1 | Level 1 |
-| Mon bébé débute : il n’est jamais allé sous l’eau. On commence les immersions. | My baby is a beginner and has never been under water. We start with immersions. |
+| Mon bébé débute : il n’est jamais allé sous l’eau. On commence les immersions en douceur. | My baby is a beginner and has never been under water. We start gently with immersions. |
 | Niveau 2 | Level 2 |
 | Mon bébé maîtrise les immersions : on aborde les réflexes anti-noyade. | My baby is comfortable with immersions. We work on life-saving reflexes. |
 | Et ensuite | What comes next |
@@ -517,30 +517,29 @@ Corriger : note la correction dans la colonne EN (ou en dessous) et renvoie-moi 
 | Français | English |
 | --- | --- |
 | [title] L'équipe Maître-Baigneur \| Maître-Baigneur | [title] The Maître-Baigneur team \| Maître-Baigneur |
-| [description] Découvrez Maître-Baigneur et notre approche pédagogique innovante pour l'apprentissage de la natation en petits groupes. Apprenez les avantages de notre méthode en termes de sécurité, de développement des compétences sociales et physiques | [description] Meet Maître-Baigneur and our approach to teaching swimming in small groups, and find out what our method brings in terms of safety and of social and physical skills. |
-| [aria-label] Maître-Baigneur en trois mots | [aria-label] Maître-Baigneur in three words |
+| [description] Maître-Baigneur, école de natation fondée par Quentin Vander Meulen près d'Aix-en-Provence : cours en petits groupes, pédagogie ludique, maîtres-nageurs diplômés d'État. | [description] Maître-Baigneur, a swimming school near Aix-en-Provence founded by Quentin Vander Meulen: small-group lessons, playful teaching, state-qualified instructors. |
 | Collaboration | Teamwork |
-| Maître-Baigneur travaille main dans la main avec ses bassins partenaires et avec les familles. Ensemble, nous nous engageons à créer des expériences mémorables et adaptées à chaque participant. | Maître-Baigneur works hand in hand with its partner pools and with families. Together, we create memorable experiences tailored to each participant. |
+| Nous travaillons main dans la main avec nos bassins partenaires et avec les familles, pour que chaque séance convienne à celui ou celle qui nage. | We work hand in hand with our partner pools and with families, so that each session suits the person swimming. |
 | Pédagogie | Teaching |
-| Nos maîtres-nageurs partagent des valeurs pédagogiques communes, garantissant cohérence et harmonisation dans l'enseignement. Nous visons l'excellence pour satisfaire les besoins de chacun de nos clients. | Our instructors share the same teaching values, so lessons are consistent from one instructor to the next. We aim for excellence to meet the needs of every client. |
+| Tous nos maîtres-nageurs suivent la même pédagogie : d'une séance à l'autre, les nageurs retrouvent les mêmes repères. | All our instructors follow the same way of teaching, so swimmers find the same routines from one session to the next. |
 | Sécurité | Safety |
-| Chaque maître-nageur est diplômé d'État et régulièrement formé aux premiers secours, assurant ainsi sécurité et compétence lors de nos activités aquatiques. | Every instructor holds the French state diploma and is regularly trained in first aid, so our water activities are safe and expertly run. |
-| [aria-label] La philosophie Maître-Baigneur | [aria-label] The Maître-Baigneur philosophy |
-| La philosophie Maître-Baigneur | The Maître-Baigneur philosophy |
+| Chaque maître-nageur est diplômé d'État et se forme régulièrement aux premiers secours. | Every instructor holds the French state diploma and keeps their first-aid training up to date. |
 | [alt] Maître-nageur donnant les consignes à deux enfants lors d’un cours en petit groupe | [alt] Swimming instructor giving instructions to two children during a small-group lesson |
 | [alt] Deux enfants nageant sur le dos avec des frites près du maître-nageur | [alt] Two children swimming on their backs with pool noodles near the instructor |
 | [alt] Maître-nageur accompagnant un enfant pendant qu’une fillette nage avec une frite | [alt] Swimming instructor helping a child while a little girl swims with a pool noodle |
 | [alt] Maître-nageur expliquant l’exercice à trois enfants debout au bord de la piscine | [alt] Swimming instructor explaining an exercise to three children standing at the poolside |
 | [alt] Maître-nageur aidant un enfant à nager, un autre attend avec sa frite | [alt] Swimming instructor helping a child swim while another waits with a pool noodle |
-| [alt] Fillette souriante avec une planche, accompagnée du maître-nageur | [alt] Smiling little girl with a kickboard, alongside the swimming instructor |
 | Nager en groupe | Swimming in a group |
-| Notre pédagogie en petits groupes combine plaisir et progression : chaque séance renforce les acquis tout en développant des qualités qui dépassent la seule natation. | Our small-group teaching combines fun and progress: each session builds on what has been learnt while developing qualities that go beyond swimming alone. |
-| Esprit d'équipe, solidarité et confiance en soi. | Team spirit, solidarity and self-confidence. |
-| Sécurité renforcée et bons réflexes aquatiques. | Greater safety and good reflexes in the water. |
-| Développement de la coordination et des compétences sociales. | Better coordination and social skills. |
-| Amélioration des capacités cognitives et de la condition physique. | Improved cognitive abilities and physical fitness. |
-| La régularité est clé : une progression stable s'obtient en maintenant le rythme des séances sans interruptions prolongées. | Regularity is key: steady progress comes from keeping up the rhythm of sessions without long breaks. |
-| [aria-label] Le mot du patron, Quentin Vander Meulen | [aria-label] A word from the boss, Quentin Vander Meulen |
+| On apprend en petit groupe : on joue, on progresse, et chaque séance s’appuie sur la précédente. Le groupe apporte aussi ce que la natation seule n’apporte pas. | We learn in small groups: we play, we make progress, and each session builds on the last. The group also brings what swimming alone does not. |
+| Ensemble | Together |
+| Esprit d’équipe et solidarité : on s’encourage, on s’attend, on prend confiance. | Team spirit and solidarity: swimmers cheer each other on, wait for each other and grow in confidence. |
+| Sécurité | Safety |
+| Les bons réflexes dans l’eau, appris tôt et répétés à chaque séance. | The right reflexes in the water, learnt early and practised every session. |
+| Côte à côte | Side by side |
+| La coordination des mouvements, et l’habitude d’apprendre avec les autres. | Coordinated movements, and the habit of learning alongside other people. |
+| La tête et les jambes | Mind and body |
+| Concentration et condition physique progressent ensemble. | Concentration and fitness improve together. |
+| Pour progresser sans à-coups, gardez le rythme des séances et évitez les longues coupures. | To make steady progress, keep up the rhythm of sessions and avoid long breaks. |
 | Le mot du patron | A word from the boss |
 | [alt] Quentin Vander Meulen - Fondateur et directeur de Maître-Baigneur | [alt] Quentin Vander Meulen - Founder and director of Maître-Baigneur |
 | Je me souviens du plaisir que j’avais enfant à passer des heures à m’amuser dans l’eau. Aujourd’hui, près de 30 ans après, j’en ai fait mon métier : athlète de haut niveau, joueur professionnel de water-polo et maître-nageur. Au fil des années, j’ai ressenti le besoin d’inventer ma pédagogie, en créant ma propre école, Maître-Baigneur. Un souhait profond, celui d’allier mes différentes expériences et de transmettre mon savoir au travers d’une pédagogie ludique, pour que chaque baigneur puisse avoir le plaisir de nager en toute sécurité. | I remember how much I loved spending hours playing in the water as a child. Today, nearly 30 years later, it has become my job: high-level athlete, professional water polo player and swimming instructor. Over the years, I felt the need to invent my own way of teaching by creating my own school, Maître-Baigneur. It comes from a deep wish to bring my different experiences together and pass on what I know through playful teaching, so that every swimmer can enjoy swimming in complete safety. |

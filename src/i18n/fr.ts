@@ -98,15 +98,15 @@ const fr = {
     items: [
       {
         name: 'Collaboration',
-        txt: "Maître-Baigneur travaille main dans la main avec ses bassins partenaires et avec les familles. Ensemble, nous nous engageons à créer des expériences mémorables et adaptées à chaque participant.",
+        txt: "Nous travaillons main dans la main avec nos bassins partenaires et avec les familles, pour que chaque séance convienne à celui ou celle qui nage.",
       },
       {
         name: 'Pédagogie',
-        txt: "Nos maîtres-nageurs partagent des valeurs pédagogiques communes, garantissant cohérence et harmonisation dans l'enseignement. Nous visons l'excellence pour satisfaire les besoins de chacun de nos clients.",
+        txt: "Tous nos maîtres-nageurs suivent la même pédagogie : d'une séance à l'autre, les nageurs retrouvent les mêmes repères.",
       },
       {
         name: 'Sécurité',
-        txt: "Chaque maître-nageur est diplômé d'État et régulièrement formé aux premiers secours, assurant ainsi sécurité et compétence lors de nos activités aquatiques.",
+        txt: "Chaque maître-nageur est diplômé d'État et se forme régulièrement aux premiers secours.",
       },
     ],
   },
@@ -336,7 +336,7 @@ const fr = {
     levelsHeading: "Deux niveaux",
     levelsIntro: "Choisissez celui qui correspond à votre bébé.",
     levels: [
-      { name: "Niveau 1", text: "Mon bébé débute : il n’est jamais allé sous l’eau. On commence les immersions." },
+      { name: "Niveau 1", text: "Mon bébé débute : il n’est jamais allé sous l’eau. On commence les immersions en douceur." },
       { name: "Niveau 2", text: "Mon bébé maîtrise les immersions : on aborde les réflexes anti-noyade." },
     ],
     nextLabel: "Et ensuite",

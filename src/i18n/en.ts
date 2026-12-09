@@ -98,15 +98,15 @@ const en: Dictionary = {
     items: [
       {
         name: 'Teamwork',
-        txt: 'Maître-Baigneur works hand in hand with its partner pools and with families. Together, we create memorable experiences tailored to each participant.',
+        txt: 'We work hand in hand with our partner pools and with families, so that each session suits the person swimming.',
       },
       {
         name: 'Teaching',
-        txt: 'Our instructors share the same teaching values, so lessons are consistent from one instructor to the next. We aim for excellence to meet the needs of every client.',
+        txt: 'All our instructors follow the same way of teaching, so swimmers find the same routines from one session to the next.',
       },
       {
         name: 'Safety',
-        txt: 'Every instructor holds the French state diploma and is regularly trained in first aid, so our water activities are safe and expertly run.',
+        txt: 'Every instructor holds the French state diploma and keeps their first-aid training up to date.',
       },
     ],
   },
@@ -336,7 +336,7 @@ const en: Dictionary = {
     levelsHeading: "Two levels",
     levelsIntro: "Choose the one that fits your baby.",
     levels: [
-      { name: "Level 1", text: "My baby is a beginner and has never been under water. We start with immersions." },
+      { name: "Level 1", text: "My baby is a beginner and has never been under water. We start gently with immersions." },
       { name: "Level 2", text: "My baby is comfortable with immersions. We work on life-saving reflexes." },
     ],
     nextLabel: "What comes next",

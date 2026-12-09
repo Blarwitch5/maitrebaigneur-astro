@@ -9,14 +9,14 @@ const qualities = t.qualities.items.map((item, index) => ({ ...item, icon: icons
 ---
 
 <div class="container">
-  <Title level="2" class="qualities__title" data-aos="zoom-in">
+  <Title level="2" class="qualities__title">
     {t.qualities.title}
   </Title>
   <ul class="qualities__list">
     {
       qualities.map((quality) => (
-        <li class="quality" data-aos="fade-up">
-          <Icon name={quality.icon} class="quality__icon" />
+        <li class="quality">
+          <Icon name={quality.icon} class="quality__icon" aria-hidden="true" />
           <h3 class="quality__title">{quality.name}</h3>
           <p class="quality__txt">{quality.txt}</p>
         </li>
@@ -29,6 +29,7 @@ const qualities = t.qualities.items.map((item, index) => ({ ...item, icon: icons
   .qualities {
     &__title {
       text-align: center;
+      text-wrap: balance;
       @media screen and (max-width: 768px) {
         text-align: left;
       }
@@ -48,7 +49,6 @@ const qualities = t.qualities.items.map((item, index) => ({ ...item, icon: icons
       .quality {
         color: var(--color-primary);
         display: grid;
-        justify-content: center;
         align-content: flex-start;
         gap: var(--space-base);
 
@@ -60,9 +60,9 @@ const qualities = t.qualities.items.map((item, index) => ({ ...item, icon: icons
 
         &__icon {
           display: block;
-          width: 100px;
-          height: 100px;
-          margin: 0 auto;
+          width: 72px;
+          height: 72px;
+          margin: 0;
           padding: var(--space-base);
           background-size: contain;
           background-repeat: no-repeat;
@@ -85,7 +85,7 @@ const qualities = t.qualities.items.map((item, index) => ({ ...item, icon: icons
 
         &__title {
           margin: 0;
-          text-align: center;
+          text-align: left;
           font-size: clamp(1.6rem, 2vw + 1rem, 2rem);
           font-family: var(--ff-pacifico);
 
@@ -96,7 +96,8 @@ const qualities = t.qualities.items.map((item, index) => ({ ...item, icon: icons
         }
         &__txt {
           color: var(--color-primary);
-          text-align: justify;
+          text-align: left;
+          margin: 0;
 
           @media screen and (max-width: 768px) {
             margin: 0;
