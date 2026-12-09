@@ -447,7 +447,6 @@ Corriger : note la correction dans la colonne EN (ou en dessous) et renvoie-moi 
 | [aria-label] Effacer la recherche | [aria-label] Clear the search |
 | Effacer | Clear |
 | Désolé, il n'y a pas de résultat pour cette recherche. | No results for this search. |
-
 | **Comment se passe un cours bébé nageur ?** | **How do baby swimming lessons work?** |
 | Arrivez au bassin 10 minutes avant le début de la séance. Les cours bébé nageur ont lieu le week-end, à Kinémouv', Le Carré d'Ô et Saint-Maximin Balnéo. Nous venons aussi chez vous, si l'eau de votre piscine est assez chaude pour bébé. | Arrive at the pool 10 minutes before the session starts. Baby swimming lessons take place at weekends, at Kinémouv', Le Carré d'Ô and Saint-Maximin Balnéo. We also come to your home, if your pool water is warm enough for a baby. |
 | La séance dure 30 minutes et commence à l'heure de votre réservation. | The session lasts 30 minutes and starts at the time you booked. |
@@ -491,6 +490,7 @@ Corriger : note la correction dans la colonne EN (ou en dessous) et renvoie-moi 
 | **Quels sont les tarifs de Maître-Baigneur ?** | **How much do Maître-Baigneur lessons cost?** |
 | En bassin, la séance découverte coûte 20 € et la séance à l'unité 25 €. Avec un pack de 5 à 50 séances, la séance revient de 23 € à 13 €. À domicile, comptez 50 € les 30 minutes, pour 1 à 3 baigneurs. | At the pool, the trial session costs €20 and a single session €25. With a pack of 5 to 50 sessions, each session costs from €23 down to €13. At your home, allow €50 for 30 minutes, for 1 to 3 swimmers. |
 | Le détail des formules est sur la page Tarifs. | See the Prices page for every pack. |
+
 ## /qui-sommes-nous → /en/about-us
 
 | Français | English |
@@ -520,7 +520,7 @@ Corriger : note la correction dans la colonne EN (ou en dessous) et renvoie-moi 
 | Concentration et condition physique progressent ensemble. | Concentration and fitness improve together. |
 | Pour progresser sans à-coups, gardez le rythme des séances et évitez les longues coupures. | To make steady progress, keep up the rhythm of sessions and avoid long breaks. |
 | Le mot du patron | A word from the boss |
-| [alt] Quentin Vander Meulen - Fondateur et directeur de Maître-Baigneur | [alt] Quentin Vander Meulen - Founder and director of Maître-Baigneur |
+| [alt] Quentin Vander Meulen, fondateur de Maître-Baigneur, souriant en casquette et polo blancs brodés du logo, dans un jardin | [alt] Quentin Vander Meulen, founder of Maître-Baigneur, smiling in a white cap and polo shirt embroidered with the logo, in a garden |
 | Je me souviens du plaisir que j’avais enfant à passer des heures à m’amuser dans l’eau. Aujourd’hui, près de 30 ans après, j’en ai fait mon métier : athlète de haut niveau, joueur professionnel de water-polo et maître-nageur. Au fil des années, j’ai ressenti le besoin d’inventer ma pédagogie, en créant ma propre école, Maître-Baigneur. Un souhait profond, celui d’allier mes différentes expériences et de transmettre mon savoir au travers d’une pédagogie ludique, pour que chaque baigneur puisse avoir le plaisir de nager en toute sécurité. | I remember how much I loved spending hours playing in the water as a child. Today, nearly 30 years later, it has become my job: high-level athlete, professional water polo player and swimming instructor. Over the years, I felt the need to invent my own way of teaching by creating my own school, Maître-Baigneur. It comes from a deep wish to bring my different experiences together and pass on what I know through playful teaching, so that every swimmer can enjoy swimming in complete safety. |
 | Fondateur et directeur de Maître-Baigneur | Founder and director of Maître-Baigneur |
 
