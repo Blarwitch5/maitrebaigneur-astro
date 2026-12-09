@@ -12,6 +12,7 @@ const diploma = getPrices(locale).diploma;
 const price = (value: number) => formatPrice(value, locale);
 ---
 
+<div class='diploma-wrap'>
 <div class='diploma'>
   <p class='diploma__name diploma__name--fifty'>{t.prices.diploma50}</p>
   <p class='diploma__name diploma__name--ease'>{t.prices.diplomaEase}</p>
@@ -21,8 +22,14 @@ const price = (value: number) => formatPrice(value, locale);
     <span class='package__price'>{price(diploma.price)}</span>
   </p>
 </div>
+</div>
 
 <style lang='scss'>
+  // Le bloc s'adapte à la place dont il dispose (pleine largeur ou colonne), pas à l'écran.
+  .diploma-wrap {
+    container-type: inline-size;
+  }
+
   .diploma {
     display: grid;
     // Prix à droite des deux épreuves plutôt que sur une ligne à lui.
@@ -79,7 +86,7 @@ const price = (value: number) => formatPrice(value, locale);
       margin: 0;
     }
 
-    @media screen and (max-width: 768px) {
+    @container (max-width: 640px) {
       grid-template-columns: 1fr;
       grid-template-areas:
         'fifty'

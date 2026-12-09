@@ -141,6 +141,62 @@ $price-carousel: $price-mobile;
   }
 }
 
+// Bloc complémentaire sous la carte « unité » (règles bébé nageur, diplôme, lien vers les tarifs) :
+// sur ordinateur, la carte « unité », plus courte, et ce bloc partagent la colonne de gauche, la carte
+// des formules occupe celle de droite. Les conteneurs du carrousel s'effacent (display: contents)
+// pour que les cartes deviennent des cases de la grille. Sur mobile : carrousel, puis le bloc.
+.pool-layout:not([hidden]) {
+  display: grid;
+  gap: var(--space-md);
+
+  @media screen and (min-width: #{$price-carousel + 1}) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    // 1re ligne à la hauteur de la carte « unité » : le surplus de la carte des formules va à la 2e.
+    grid-template-rows: auto 1fr;
+    align-items: start;
+
+    > .packages-container,
+    > .packages-container > .packages,
+    > .packages {
+      display: contents;
+    }
+
+    .packages > .package:first-child {
+      grid-area: 1 / 1;
+    }
+
+    .packages > .package:last-child {
+      grid-area: 1 / 2 / span 2;
+    }
+
+    > .pool-layout__aside {
+      grid-area: 2 / 1;
+    }
+  }
+
+  .diploma {
+    margin-top: 0;
+  }
+}
+
+// Renvoi vers la page Tarifs (page bébé nageur)
+.pool-layout__link {
+  display: grid;
+  gap: var(--space-3xs);
+  padding: var(--space-md);
+  background-color: var(--color-bg-light);
+  border-radius: var(--regular-border-radius);
+
+  a {
+    justify-self: start;
+    font-weight: 600;
+    color: var(--color-primary);
+    text-decoration-color: hsla(var(--link-color-secondary-hsl), 0.6);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+  }
+}
+
 // Carte
 .package {
   // Les cartes se partagent toute la largeur disponible ; sous ~630 px elles passent l'une sous l'autre.
@@ -430,7 +486,8 @@ $price-carousel: $price-mobile;
   grid-template-columns: repeat(2, 1fr);
   gap: var(--space-4xs);
   width: fit-content;
-  margin-inline: auto;
+  // Aligné à gauche, sous le titre de section (les titres des pages de prestations sont à gauche).
+  margin-inline: 0;
   margin-block: var(--space-block);
   padding: var(--space-4xs);
   background-color: var(--color-bg-light);
@@ -461,6 +518,8 @@ $price-carousel: $price-mobile;
     padding: var(--space-2xs) var(--space-sm);
     font-size: var(--fs-sm);
     font-weight: 500;
+    // Les boutons n'héritent pas de la police du site par défaut.
+    font-family: inherit;
     white-space: nowrap;
     color: var(--color-black);
     background-color: transparent;

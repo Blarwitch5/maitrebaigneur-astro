@@ -227,6 +227,7 @@ const fr = {
     formulasSub: 'Seul ou à partager',
     book: 'Réserver',
     gaugeLegend: 'Prix par séance, comparé à la séance à {ref}',
+    seeAllPrices: 'Voir tous les tarifs',
     perSession: '/séance',
     savingsSr: "soit {pct} % d'économie par rapport à la séance à {ref}",
     homeTableCaption: 'Tarifs des cours à domicile selon le nombre de baigneurs et la durée',

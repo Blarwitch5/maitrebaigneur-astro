@@ -122,14 +122,14 @@ const page = {
               ))}
             </p>
             <p class='pricing__desc' set:html={copy.poolDescHtml} />
-            <div class='pricing__pool'>
+            <div class='pool-layout'>
             <div class='packages-container'>
               <div class='packages packages--carousel' data-carousel>
                 <PoolPackages pool={pool} level='3' />
               </div>
             </div>
 
-            <aside class='pricing__note' aria-labelledby='bebe-titre'>
+            <aside class='pricing__note pool-layout__aside' aria-labelledby='bebe-titre'>
               <Icon name='baby' aria-hidden='true' />
               <div>
                 <Title level='3' id='bebe-titre' class='pricing__note-title'>{copy.babyRulesTitle}</Title>
@@ -324,7 +324,7 @@ const page = {
     }
 
     // La section gère l'espacement : pas de marge propre au bloc diplôme.
-    &__section > :global(.diploma) {
+    &__section :global(.diploma) {
       margin-top: 0;
     }
 
@@ -382,36 +382,6 @@ const page = {
       font-size: var(--fs-base);
       font-weight: 400;
       color: var(--color-black-a75);
-    }
-
-    // Sur ordinateur, les règles bébé nageur se placent sous la carte « unité », plus courte que
-    // celle des formules : les conteneurs du carrousel s'effacent (display: contents) pour que
-    // les deux cartes et l'encadré partagent la même grille. Sur mobile, carrousel puis encadré.
-    &__pool {
-      display: grid;
-      gap: var(--space-md);
-
-      @media screen and (min-width: 769px) {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        align-items: start;
-
-        > :global(.packages-container),
-        > :global(.packages-container > .packages) {
-          display: contents;
-        }
-
-        :global(.package:first-child) {
-          grid-area: 1 / 1;
-        }
-
-        :global(.package:last-child) {
-          grid-area: 1 / 2 / span 2;
-        }
-
-        .pricing__note {
-          grid-area: 2 / 1;
-        }
-      }
     }
 
     // Règles bébé nageur : encadré discret sous la grille commune.

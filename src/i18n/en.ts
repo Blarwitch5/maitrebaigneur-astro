@@ -227,6 +227,7 @@ const en: Dictionary = {
     formulasSub: 'For you alone or to share',
     book: 'Book',
     gaugeLegend: 'Price per session, compared with a {ref} single session',
+    seeAllPrices: 'See all prices',
     perSession: '/session',
     savingsSr: 'a saving of {pct}% compared with a {ref} single session',
     homeTableCaption: 'Prices for lessons at home by number of swimmers and length',

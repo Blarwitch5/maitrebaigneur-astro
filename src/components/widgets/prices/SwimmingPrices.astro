@@ -9,7 +9,7 @@ import { reservationLink } from '@assets/data/data.json';
 import { i18n } from '@i18n/index';
 import { getPrices } from '@assets/data/prices.ts';
 
-const { locale, t } = i18n(Astro);
+const { locale, t, l } = i18n(Astro);
 const prices = getPrices(locale);
 const price = (value: number) => formatPrice(value, locale);
 const swimmingPrices = prices.swimmingLessons;
@@ -44,16 +44,19 @@ const homeRows = homeFormula30.map((item30, index) => {
 />
 
 <div class='packages-container swimming'>
-  <div id='price-package-pool'>
+  <div id='price-package-pool' class='pool-layout'>
     <div class='packages packages--carousel' data-carousel>
-      <PoolPackages pool={swimmingPrices.pool} />
+      <PoolPackages pool={swimmingPrices.pool} level='3' />
+    </div>
+    <div class='pool-layout__aside pool-layout__link'>
+      <a href={`${l('/tarifs')}#bassin`}>{t.prices.seeAllPrices}</a>
     </div>
   </div>
 
   <div id='price-package-home' hidden>
     <div class='packages'>
       <div class='package package--wide'>
-        <Title level='4' class='package__title'>{t.prices.single}</Title>
+        <Title level='3' class='package__title'>{t.prices.single}</Title>
         {
           hasHomeComparison ? (
             <div class='package__table-wrapper'>
@@ -111,6 +114,7 @@ const homeRows = homeFormula30.map((item30, index) => {
   </div>
 </div>
 
+<!-- Commun aux cours en bassin et à domicile : affiché une fois, sous le sélecteur. -->
 <DiplomaPrices />
 
 <script>

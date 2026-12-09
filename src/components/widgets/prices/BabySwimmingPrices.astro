@@ -9,7 +9,7 @@ import { reservationLink } from '@assets/data/data.json';
 import { i18n } from '@i18n/index';
 import { getPrices } from '@assets/data/prices.ts';
 
-const { locale, t } = i18n(Astro);
+const { locale, t, l } = i18n(Astro);
 const babySwimming = getPrices(locale).babySwimming;
 const price = (value: number) => formatPrice(value, locale);
 const babySwimmingHome = babySwimming.home;
@@ -23,16 +23,19 @@ const babySwimmingHome = babySwimming.home;
 />
 
 <div class='packages-container baby-swimming'>
-  <div id='price-package-pool-baby'>
+  <div id='price-package-pool-baby' class='pool-layout'>
     <div class='packages packages--carousel' data-carousel>
-      <PoolPackages pool={babySwimming.pool} />
+      <PoolPackages pool={babySwimming.pool} level='3' />
+    </div>
+    <div class='pool-layout__aside pool-layout__link'>
+      <a href={`${l('/tarifs')}#bassin`}>{t.prices.seeAllPrices}</a>
     </div>
   </div>
 
   <div id='price-package-home-baby' hidden>
     <div class='packages'>
       <div class='package'>
-        <Title level='4' class='package__title'>{t.prices.single}</Title>
+        <Title level='3' class='package__title'>{t.prices.single}</Title>
         <p class='package__info'>
           <Icon name='warning' aria-hidden='true' /> {t.prices.babyWaterWarning}
         </p>

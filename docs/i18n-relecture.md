@@ -300,6 +300,7 @@ Corriger : note la correction dans la colonne EN (ou en dessous) et renvoie-moi 
 
 | Français | English |
 | --- | --- |
+| Voir tous les tarifs | See all prices |
 | [title] Cours bébé nageur à Aix-en-Provence dès 3 mois \| Maître-Baigneur | [title] Baby swimming in Aix-en-Provence from 3 months \| Maître-Baigneur |
 | [description] Cours bébé nageur à Aix-en-Provence dès 3 mois avec Maître-Baigneur. Séances en petit groupe le week-end, encadrées par un maître-nageur diplômé d'État. | [description] Baby swimming lessons in Aix-en-Provence from 3 months with Maître-Baigneur. Small-group sessions at weekends, led by a state-qualified swimming instructor. |
 | Le bébé nageur avec Maître-Baigneur | Baby swimming with Maître-Baigneur |
