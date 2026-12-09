@@ -2,6 +2,16 @@
 
 Toutes les versions du site Maître-Baigneur.
 
+## [2.2.0] - 2026-12-09
+
+Version mineure : FAQ revue et alignée sur le site, FAQ courte sur l'accueil, bébé nageur à domicile, niveaux revus et nouvelle photo de Quentin
+
+- Qui sommes-nous : nouvelle photo de Quentin pour le mot du fondateur (casquette et polo Maître-Baigneur, recadrée en carré), alt FR et EN décrivant la photo. Ancienne photo archivée.
+- Niveaux : nouvelle photo du Mini Baigneur (ancienne archivée) et critères revus pour Petit, Moyen et Grand Baigneur, en FR et EN. Document de relecture mis à jour.
+- Bébé nageur à domicile, si l'eau de la piscine est assez chaude : service ajouté à la fiche Domicile (pools.ts), phrase sur la fiche et ligne dans « La séance » de la page bébé nageur, en FR et EN. Document de relecture mis à jour.
+- Accueil : la FAQ n'affiche plus que quatre questions (réservation, bassins, âge, tarifs), suivies d'un bouton « Toutes les questions » vers la page FAQ. Le composant FAQ accepte une liste de questions à afficher.
+- FAQ revue et alignée sur le reste du site : bébé nageur (week-end, bassins concernés, à domicile si l'eau est assez chaude, maillot à prévoir, bonnet et lunettes facultatifs), Décathlon retiré, réservation expliquée (un compte pour plusieurs enfants sauf sur un même créneau), paiement en 6 fois, tarifs lus dans prices.json, lien vers les cours à domicile, groupe adulte. Intitulés partagés avec le JSON-LD, réponses JSON-LD mises à jour, intro plus courte avec téléphone. Recherche insensible aux accents, questions de l'accordéon en Raleway, liens soulignés dans les réponses. Textes FR et EN et document de relecture mis à jour.
+
 ## [2.1.1] - 2026-12-09
 
 Version corrective : Page qui sommes-nous refaite et sélecteur des tarifs corrigé
