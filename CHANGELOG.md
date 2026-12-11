@@ -2,6 +2,13 @@
 
 Toutes les versions du site Maître-Baigneur.
 
+## [2.3.2] - 2026-12-11
+
+Version corrective : Corrections de l'audit : contenu animé visible sans animation, lien d'évitement lisible, images de partage en URL absolue, icônes Aquaversaire et Événement, cache du chatbot
+
+- Corrections prioritaires de l'audit : contenu animé (AOS) affiché quand les animations sont réduites, au lieu de rester invisible. Lien « Aller au contenu » en blanc sur bleu nuit (la couleur utilisée n'existait pas). Images Open Graph et Twitter en URL absolue. Icônes de fond des pages Aquaversaire et Événement : chemins corrigés (404). Chatbot : seules les premières questions sont mises en cache, une relance dépendant des questions précédentes.
+- Audit du site : checklist de contrôle (SEO, accessibilité, design, UX, sécurité, performance, DRY, clean code, contenu, légal) et rapport d'audit de décembre 2026 dans docs/. Configuration « dev-server » ajoutée à .claude/launch.json pour lancer le serveur de dev depuis l'aperçu.
+
 ## [2.3.1] - 2026-12-09
 
 Version corrective : Prix des pages Cours de natation et Bébé nageur : sélecteur corrigé, lien vers les tarifs, diplôme affiché une seule fois
