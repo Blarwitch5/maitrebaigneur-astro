@@ -232,8 +232,10 @@ export const POST: APIRoute = async ({ request }) => {
     return jsonResponse({ reply: text.blocked, suggestWhatsapp: true });
   }
 
-  // Couche 5 : cache des réponses, par langue
-  const cached = await getCached(message, locale);
+  // Couche 5 : cache des réponses, par langue. Seules les premières questions sont mises en cache :
+  // une relance (« et pour les bébés ? ») dépend des questions précédentes, que la clé ne contient pas.
+  const cacheable = priorQuestions.length === 0;
+  const cached = cacheable ? await getCached(message, locale) : null;
   if (cached) {
     return jsonResponse(cached);
   }
@@ -259,7 +261,7 @@ export const POST: APIRoute = async ({ request }) => {
     const reply = sanitizeResponse(raw.replace('[WHATSAPP]', ''));
     const result = { reply, suggestWhatsapp };
 
-    await setCache(message, locale, result);
+    if (cacheable) await setCache(message, locale, result);
 
     return jsonResponse(result);
   } catch (err) {

@@ -91,3 +91,13 @@ textarea {
   font-size: 16px; /* Set a font size that is comfortable for users without zooming */
   max-width: 100%; /* Ensure input fields don't exceed the width of the viewport */
 }
+
+// Sans animation, AOS n'est pas initialisé (BaseLayout) : aos.css masquerait
+// pour toujours les éléments [data-aos]. On les affiche dans leur état final.
+@media (prefers-reduced-motion: reduce) {
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
